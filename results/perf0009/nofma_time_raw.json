@@ -1,0 +1,542 @@
+{
+ "off|e1_interleave_bicycle_c000_dof16_ours_r2_f64": [
+  [
+   9.591903686523438,
+   false
+  ],
+  [
+   9.580384254455566,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c000_dof16_ours_r2_ld_f64": [
+  [
+   9.62502384185791,
+   false
+  ],
+  [
+   9.623807907104492,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c000_dof16_ours_r4_f64": [
+  [
+   13.098719596862793,
+   false
+  ],
+  [
+   13.096480369567871,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c000_dof4_ours_r2_ld_f64": [
+  [
+   9.521439552307129,
+   false
+  ],
+  [
+   9.510592460632324,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c000_mbcam48_ours_r2_f64": [
+  [
+   8.691136360168457,
+   false
+  ],
+  [
+   8.715871810913086,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c000_mbcam48_ours_r2_ld_f64": [
+  [
+   8.543135643005371,
+   false
+  ],
+  [
+   8.565024375915527,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c000_mbcam48_ours_r4_f64": [
+  [
+   11.59398365020752,
+   false
+  ],
+  [
+   11.618271827697754,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c000_mbobj32_ours_r2_ld_f64": [
+  [
+   6.256351947784424,
+   false
+  ],
+  [
+   6.274112224578857,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c000_pinhole_ours_f64": [
+  [
+   5.44595193862915,
+   false
+  ],
+  [
+   5.441152095794678,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c050_dof16_ours_r2_f64": [
+  [
+   12.307168006896973,
+   false
+  ],
+  [
+   12.340703964233398,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c050_dof16_ours_r2_ld_f64": [
+  [
+   12.38156795501709,
+   false
+  ],
+  [
+   12.390175819396973,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c050_dof16_ours_r4_f64": [
+  [
+   17.651264190673828,
+   false
+  ],
+  [
+   17.679840087890625,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c050_dof4_ours_r2_ld_f64": [
+  [
+   11.707967758178711,
+   false
+  ],
+  [
+   11.729248046875,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c050_mbcam48_ours_r2_f64": [
+  [
+   10.619551658630371,
+   false
+  ],
+  [
+   10.648159980773926,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c050_mbcam48_ours_r2_ld_f64": [
+  [
+   10.351712226867676,
+   false
+  ],
+  [
+   10.369536399841309,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c050_mbcam48_ours_r4_f64": [
+  [
+   14.595104217529297,
+   false
+  ],
+  [
+   14.61564826965332,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c050_mbobj32_ours_r2_ld_f64": [
+  [
+   7.148352146148682,
+   false
+  ],
+  [
+   7.160192012786865,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c050_pinhole_ours_f64": [
+  [
+   6.2472639083862305,
+   false
+  ],
+  [
+   6.263455867767334,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c100_dof16_ours_r2_f64": [
+  [
+   7.193312168121338,
+   false
+  ],
+  [
+   7.202655792236328,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c100_dof16_ours_r2_ld_f64": [
+  [
+   7.183199882507324,
+   false
+  ],
+  [
+   7.190368175506592,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c100_dof16_ours_r4_f64": [
+  [
+   9.672351837158203,
+   false
+  ],
+  [
+   9.672703742980957,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c100_dof4_ours_r2_ld_f64": [
+  [
+   7.183775901794434,
+   false
+  ],
+  [
+   7.178656101226807,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c100_mbcam48_ours_r2_f64": [
+  [
+   6.622848033905029,
+   false
+  ],
+  [
+   6.603104114532471,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c100_mbcam48_ours_r2_ld_f64": [
+  [
+   6.613920211791992,
+   false
+  ],
+  [
+   6.60697603225708,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c100_mbcam48_ours_r4_f64": [
+  [
+   8.66051197052002,
+   false
+  ],
+  [
+   8.633567810058594,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c100_mbobj32_ours_r2_ld_f64": [
+  [
+   4.994207859039307,
+   false
+  ],
+  [
+   4.970751762390137,
+   false
+  ]
+ ],
+ "off|e1_interleave_bicycle_c100_pinhole_ours_f64": [
+  [
+   4.358943939208984,
+   false
+  ],
+  [
+   4.3672637939453125,
+   false
+  ]
+ ],
+ "on|e1_interleave_bicycle_c000_dof16_ours_r2_f64": [
+  [
+   6.6411519050598145,
+   true
+  ],
+  [
+   6.6242241859436035,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c000_dof16_ours_r2_ld_f64": [
+  [
+   6.638783931732178,
+   true
+  ],
+  [
+   6.626560211181641,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c000_dof16_ours_r4_f64": [
+  [
+   7.423488140106201,
+   true
+  ],
+  [
+   7.407872200012207,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c000_dof4_ours_r2_ld_f64": [
+  [
+   6.40550422668457,
+   true
+  ],
+  [
+   6.400288105010986,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c000_mbcam48_ours_r2_f64": [
+  [
+   7.0873918533325195,
+   true
+  ],
+  [
+   7.077568054199219,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c000_mbcam48_ours_r2_ld_f64": [
+  [
+   7.073311805725098,
+   true
+  ],
+  [
+   7.063680171966553,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c000_mbcam48_ours_r4_f64": [
+  [
+   7.837600231170654,
+   true
+  ],
+  [
+   7.82860803604126,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c000_mbobj32_ours_r2_ld_f64": [
+  [
+   6.4055681228637695,
+   true
+  ],
+  [
+   6.396255970001221,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c000_pinhole_ours_f64": [
+  [
+   5.451104164123535,
+   false
+  ],
+  [
+   5.434463977813721,
+   false
+  ]
+ ],
+ "on|e1_interleave_bicycle_c050_dof16_ours_r2_f64": [
+  [
+   8.091423988342285,
+   true
+  ],
+  [
+   8.054271697998047,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c050_dof16_ours_r2_ld_f64": [
+  [
+   8.144895553588867,
+   true
+  ],
+  [
+   8.09830379486084,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c050_dof16_ours_r4_f64": [
+  [
+   9.45644760131836,
+   true
+  ],
+  [
+   9.411680221557617,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c050_dof4_ours_r2_ld_f64": [
+  [
+   7.653439998626709,
+   true
+  ],
+  [
+   7.62937593460083,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c050_mbcam48_ours_r2_f64": [
+  [
+   8.424032211303711,
+   true
+  ],
+  [
+   8.395711898803711,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c050_mbcam48_ours_r2_ld_f64": [
+  [
+   8.405664443969727,
+   true
+  ],
+  [
+   8.373184204101562,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c050_mbcam48_ours_r4_f64": [
+  [
+   9.533087730407715,
+   true
+  ],
+  [
+   9.507424354553223,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c050_mbobj32_ours_r2_ld_f64": [
+  [
+   7.502687931060791,
+   true
+  ],
+  [
+   7.468832015991211,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c050_pinhole_ours_f64": [
+  [
+   6.247007846832275,
+   false
+  ],
+  [
+   6.238783836364746,
+   false
+  ]
+ ],
+ "on|e1_interleave_bicycle_c100_dof16_ours_r2_f64": [
+  [
+   5.139904022216797,
+   true
+  ],
+  [
+   5.113855838775635,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c100_dof16_ours_r2_ld_f64": [
+  [
+   5.132959842681885,
+   true
+  ],
+  [
+   5.1038079261779785,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c100_dof16_ours_r4_f64": [
+  [
+   5.647744178771973,
+   true
+  ],
+  [
+   5.618527889251709,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c100_dof4_ours_r2_ld_f64": [
+  [
+   4.96073579788208,
+   true
+  ],
+  [
+   4.935935974121094,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c100_mbcam48_ours_r2_f64": [
+  [
+   5.553279876708984,
+   true
+  ],
+  [
+   5.517792224884033,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c100_mbcam48_ours_r2_ld_f64": [
+  [
+   5.554111957550049,
+   true
+  ],
+  [
+   5.524864196777344,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c100_mbcam48_ours_r4_f64": [
+  [
+   6.054175853729248,
+   true
+  ],
+  [
+   6.024352073669434,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c100_mbobj32_ours_r2_ld_f64": [
+  [
+   5.033599853515625,
+   true
+  ],
+  [
+   5.0122880935668945,
+   true
+  ]
+ ],
+ "on|e1_interleave_bicycle_c100_pinhole_ours_f64": [
+  [
+   4.361983776092529,
+   false
+  ],
+  [
+   4.342304229736328,
+   false
+  ]
+ ]
+}

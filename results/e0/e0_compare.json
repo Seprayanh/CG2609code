@@ -1,0 +1,41 @@
+{
+ "method": "r1",
+ "tol_db": 0.3,
+ "time_band": [
+  0.9,
+  1.1
+ ],
+ "pass": false,
+ "cases": [
+  {
+   "effect": "mbcam48",
+   "camera": 0,
+   "frames": 64,
+   "method": "r1",
+   "psnr_interleaved": 34.290773713806125,
+   "shared_key": "mb_ablation_bicycle_c000_mbcam48_f64",
+   "psnr_shared": 36.70337508622971,
+   "psnr_diff": -2.4126013724235875,
+   "pass": false,
+   "psnr_v1_moment_w1": 20.78248987464655,
+   "time_ratio_vs_pinhole": 1.0278416882696786,
+   "time_ok": true,
+   "psnr_interleaved_vs_shared_image": 32.48105475537512
+  },
+  {
+   "effect": "dof16",
+   "camera": 50,
+   "frames": 64,
+   "method": "r1",
+   "psnr_interleaved": 32.734600360472086,
+   "shared_key": "t4_dof_bicycle_c050_dof16_f64",
+   "psnr_shared": 34.42845652664067,
+   "psnr_diff": -1.6938561661685867,
+   "pass": false,
+   "psnr_v1_moment_w1": 23.59753140693039,
+   "time_ratio_vs_pinhole": 1.0223311962796813,
+   "time_ok": true,
+   "psnr_interleaved_vs_shared_image": 31.17662860520964
+  }
+ ]
+}

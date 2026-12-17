@@ -1,0 +1,25 @@
+# GPS ablations on bicycle (scaled vs. fixed 1/255 cutoff, K, occlusion culling).
+name: ablation_bicycle
+scene: {model_path: data/models/bicycle, width: 1920}
+cameras: [0, 50, 100]
+resources: {gps_gb: 10, ref_gb: 8}
+gps:
+  samples_per_pixel: 1
+  supersampling_factor: 2
+  frames: [64]
+  occlusion_culling: false
+reference: {samples: 256}
+effects:
+  - {name: pinhole}
+  - name: dof16
+    dof: {focus: auto, coc_px: 16, at_depth_factor: 3.0, coc_max_px: 64}
+  - name: dof32
+    dof: {focus: auto, coc_px: 32, at_depth_factor: 3.0, coc_max_px: 128}
+variants:
+  - {name: ours}
+  - {name: fixedcut, scale_alpha_cutoff: false}
+  - {name: occl, occlusion_culling: true}
+  - {name: cocmax8, coc_max_px: 8}
+  - {name: cocmax16, coc_max_px: 16}
+  - {name: k1, reduce_point_count: false}
+  - {name: ss1, supersampling_factor: 1}

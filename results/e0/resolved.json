@@ -1,0 +1,19 @@
+{
+ "e0_interleave_parity_c000_pinhole": {
+  "median_depth": 5.213423689163706
+ },
+ "e0_interleave_parity_c000_mbcam48": {
+  "median_depth": 5.213423689163706,
+  "camera_shift_world": 0.1392686774084427
+ },
+ "e0_interleave_parity_c050_pinhole": {
+  "median_depth": 13.218218072978988
+ },
+ "e0_interleave_parity_c050_dof16": {
+  "median_depth": 13.218218072978988,
+  "aperture_radius": 0.1765522867963429,
+  "focus_distance": 13.218218072978988,
+  "coc_px_at_2zf": 11.999999999999998,
+  "coc_px_at_median": 0.0
+ }
+}

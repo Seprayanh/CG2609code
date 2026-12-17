@@ -1,0 +1,68 @@
+# Time-to-quality curves at 6.1M (bicycle) and 98.1M Gaussians (bicycle_dc_x16).
+name: e9_time_to_quality
+scene: {model_path: data/models/bicycle, width: 1920}
+cameras: [0, 50, 100]
+resources: {gps_gb: 10, gsplat_gb: 10}
+timing_rows: true
+gps:
+  samples_per_pixel: 1
+  supersampling_factor: 2
+  frames: [32]
+  warmup_frames: 8
+  occlusion_culling: false
+  hierarchical_culling: true
+  save_png: false
+reference: {samples: 1}
+effects:
+  - {name: pinhole}
+  - name: dof16
+    dof: {focus: auto, coc_px: 16, at_depth_factor: 3.0, coc_max_px: 64}
+  - name: mbcam48
+    motion: {camera_shift_px: 48}
+    reference_samples: 128
+  - name: dof16nc
+    dof: {focus: auto, coc_px: 16, at_depth_factor: 3.0, coc_max_px: 100000}
+  - name: mbcam48nc
+    motion: {camera_shift_px: 48, motion_max_px: 100000}
+    reference_samples: 128
+methods:
+  - {name: gps_pinhole, method: pinhole}
+  - {name: moment, method: moment}
+  - {name: r2, method: interleaved, interleave: 2}
+gsplat_time:
+  rows:
+    - {name: gs_pinhole, mode: pinhole}
+    - {name: accum16, mode: accum, samples: 16}
+    - {name: dofgs, mode: dofgs}
+variants:
+  - {name: ours}
+scenes:
+  - {tag: t6m, model_path: data/models/bicycle}
+  - {tag: t98m, model_path: data/synthetic/bicycle_dc_x16, resources: {gps_gb: 55, gsplat_gb: 55}}
+  - tag: q6m
+    model_path: data/models/bicycle
+    config: &quality
+      resources: {gps_gb: 10, ref_gb: 8}
+      timing_rows: false
+      gsplat_time: null
+      gps:
+        samples_per_pixel: 1
+        supersampling_factor: 2
+        frames: [1, 4, 16, 64, 256, 1024]
+        warmup_frames: 4
+        occlusion_culling: false
+        hierarchical_culling: true
+        save_png: false
+      reference: {samples: 256, checkpoints: [64, 256]}
+      reference_from: [runs/e8_baselines_quality]
+      methods:
+        - {name: moment, method: moment}
+        - {name: r2, method: interleaved, interleave: 2}
+      baselines:
+        - {name: dofgs, script: dofgs_gsplat, effects: [dof16, mbcam48, dof16nc, mbcam48nc]}
+  - tag: q98m
+    model_path: data/synthetic/bicycle_dc_x16
+    config:
+      <<: *quality
+      resources: {gps_gb: 55, ref_gb: 40}
+      reference_from: []

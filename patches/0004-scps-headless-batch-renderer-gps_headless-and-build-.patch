@@ -1,0 +1,613 @@
+From 43f0b49a5c3ec0bd1f36f4df28b362a32e1f271f Mon Sep 17 00:00:00 2001
+From: scps <scps@localhost>
+Date: Thu, 17 Dec 2026 14:35:36 +0000
+Subject: [PATCH 4/5] scps: headless batch renderer gps_headless and build
+ options
+
+---
+ CMakeLists.txt             |  62 ++++-
+ src/dof/headless_main.cu   | 472 +++++++++++++++++++++++++++++++++++++
+ src/dof/headless_stubs.cpp |   6 +
+ 3 files changed, 538 insertions(+), 2 deletions(-)
+ create mode 100644 src/dof/headless_main.cu
+ create mode 100644 src/dof/headless_stubs.cpp
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index f9df0d6..cd8f1f7 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -19,6 +19,14 @@ endif()
+ # Find CUDA toolkit
+ find_package(CUDAToolkit REQUIRED)
+ 
++# ---------------- [SCPS] build options ----------------
++option(GPS_BUILD_VIEWER "Build the interactive OpenGL viewer (needs X11/OpenGL dev libraries)" ON)
++option(GPS_BUILD_HEADLESS "Build the headless batch renderer gps_headless (no window, no OpenGL)" ON)
++option(GPS_DOF_NO_COMPRESSION "Store Gaussians uncompressed (full precision, more VRAM)" OFF)
++if(NOT DEFINED GPS_CUDA_ARCHITECTURES)
++    set(GPS_CUDA_ARCHITECTURES "75;86;89")
++endif()
++
+ enable_language(CUDA)
+ 
+ 
+@@ -36,6 +44,10 @@ file(GLOB_RECURSE SRC_HEADERS
+     "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cuh"
+ )
+ 
++# [SCPS] the headless runner has its own main(); keep it out of the viewer
++set(SRC_SOURCES_ALL ${SRC_SOURCES})
++list(FILTER SRC_SOURCES EXCLUDE REGEX ".*/src/dof/headless_[^/]*$")
++
+ # --- List package sources manually ---
+ set(PACKAGE_SOURCES
+     packages/glad/src/glad.c
+@@ -67,6 +79,7 @@ set(PACKAGE_HEADERS
+     packages/tinybvh/tiny_bvh.h
+ )
+ 
++if(GPS_BUILD_VIEWER)
+ # --- subdirectories ---
+ add_subdirectory(packages/glfw)
+ 
+@@ -86,7 +99,7 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
+     #INTERPROCEDURAL_OPTIMIZATION_RELEASE TRUE
+ )
+ 
+-set_target_properties(${PROJECT_NAME} PROPERTIES CUDA_ARCHITECTURES "75;86;89")
++set_target_properties(${PROJECT_NAME} PROPERTIES CUDA_ARCHITECTURES "${GPS_CUDA_ARCHITECTURES}")
+ 
+ 
+ 
+@@ -127,6 +140,9 @@ if(MSVC)
+ endif()
+ 
+ target_compile_definitions(${PROJECT_NAME} PRIVATE PROJECT_ROOT="${CMAKE_SOURCE_DIR}")
++if(GPS_DOF_NO_COMPRESSION)
++    target_compile_definitions(${PROJECT_NAME} PRIVATE GPS_DOF_NO_COMPRESSION)
++endif()
+ 
+ # Include dirs
+ target_include_directories(${PROJECT_NAME} PUBLIC
+@@ -157,4 +173,46 @@ else()
+         Threads::Threads
+         dl
+     )
+-endif()
+\ No newline at end of file
++endif()
++endif() # GPS_BUILD_VIEWER
++
++# ---------------- [SCPS] headless batch renderer (used by all experiments) ----------------
++if(GPS_BUILD_HEADLESS)
++    set(GPS_HEADLESS_SOURCES ${SRC_SOURCES_ALL})
++    list(FILTER GPS_HEADLESS_SOURCES EXCLUDE REGEX
++        ".*/src/(main\\.cu|core/window\\.cpp|core/menu\\.cpp|core/input_manager\\.cpp|core/rendering/render_server\\.cu|core/rendering/quad_renderer\\.cpp|core/rendering/shader\\.cpp)$")
++    add_executable(gps_headless ${GPS_HEADLESS_SOURCES})
++    set_target_properties(gps_headless PROPERTIES
++        CUDA_SEPARABLE_COMPILATION ON
++        CUDA_ARCHITECTURES "${GPS_CUDA_ARCHITECTURES}")
++    target_compile_options(gps_headless PRIVATE
++        $<$<COMPILE_LANGUAGE:CUDA>:
++            -O3
++            -use_fast_math
++            --expt-extended-lambda
++            --expt-relaxed-constexpr
++            -lineinfo
++            -allow-unsupported-compiler
++            -D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH
++        >
++    )
++    target_compile_definitions(gps_headless PRIVATE
++        PROJECT_ROOT="${CMAKE_SOURCE_DIR}" GPS_HEADLESS GLFW_INCLUDE_NONE)
++    if(GPS_DOF_NO_COMPRESSION)
++        target_compile_definitions(gps_headless PRIVATE GPS_DOF_NO_COMPRESSION)
++    endif()
++    target_include_directories(gps_headless PUBLIC
++        "${CMAKE_CURRENT_SOURCE_DIR}/src"
++        "${CMAKE_CURRENT_SOURCE_DIR}/packages"
++        "${CMAKE_CURRENT_SOURCE_DIR}/packages/glm"
++        "${CMAKE_CURRENT_SOURCE_DIR}/packages/stb"
++        "${CMAKE_CURRENT_SOURCE_DIR}/packages/glfw/include"
++        "${CMAKE_CURRENT_SOURCE_DIR}/packages/tinybvh"
++    )
++    find_package(Threads REQUIRED)
++    # static CUDA runtime, so the binary runs without LD_LIBRARY_PATH changes
++    target_link_libraries(gps_headless PRIVATE CUDA::cudart_static Threads::Threads)
++    if(NOT WIN32)
++        target_link_libraries(gps_headless PRIVATE dl rt)
++    endif()
++endif()
+diff --git a/src/dof/headless_main.cu b/src/dof/headless_main.cu
+new file mode 100644
+index 0000000..f65a2aa
+--- /dev/null
++++ b/src/dof/headless_main.cu
+@@ -0,0 +1,472 @@
++// =====================================================================================
++// gps_headless: batch renderer used by all experiments (no window).
++// Reads a job file (eval/make_jobs.py), renders each job with GPS / SCPS / v1 moment matching,
++// accumulates `frames` frames (frame accumulation), writes PFM/PNG images and a JSON report
++// (GPU time per frame, stage timings, memory).
++//   gps_headless --model-path <ply|dir> [--camera-path cameras.json] --jobs jobs.json --out-dir dir
++// =====================================================================================
++#include "config.h"
++
++#include <cuda.h>
++#include <cuda_runtime.h>
++#define GLM_FORCE_CUDA
++#define GLM_FORCE_INLINE
++#include <glm/glm.hpp>
++#include <glm/gtc/matrix_transform.hpp>
++
++#include <render_settings.cuh>
++#include <parse_args.cuh>
++#include "core/rendering/passes/gaussian_point_splatting.cuh"
++#include "utils/camera_loader.cuh"
++#include "utils/utils.cuh"
++#include "world/transform.h"
++
++#include <nlohmann/json.hpp>
++
++#define STB_IMAGE_WRITE_IMPLEMENTATION
++#include "stb_image_write.h"
++
++#include <algorithm>
++#include <chrono>
++#include <cmath>
++#include <cstdio>
++#include <filesystem>
++#include <fstream>
++#include <iostream>
++#include <numeric>
++#include <string>
++#include <vector>
++
++using json = nlohmann::json;
++
++namespace {
++
++	// [Frame accumulation] running sum of the frames of one job
++	__global__ void accumulateKernel(glm::vec3* __restrict__ acc, const glm::vec3* __restrict__ cur, const int n) {
++		const int i = blockIdx.x * blockDim.x + threadIdx.x;
++		if (i < n) acc[i] += cur[i];
++	}
++
++	glm::vec3 vec3_from(const json& j) {
++		return glm::vec3(j.at(0).get<float>(), j.at(1).get<float>(), j.at(2).get<float>());
++	}
++
++	// camera pose / matrices of a job
++	void set_pose(Camera& cam, const json& j) {
++		glm::vec3 pos;
++		glm::mat3 rot;
++		glm::from_json(j.at("position"), pos);
++		glm::from_json(j.at("rotation"), rot);
++		cam.getTransform().setPosition(pos);
++		cam.setRotationFromBasis(glm::transpose(rot));
++	}
++
++	glm::mat4 view_matrix_for(Camera& cam, const glm::mat4& sceneMatrix) {
++		return glm::scale(glm::mat4(1.0f), glm::vec3(1.0f, -1.0f, -1.0f)) * cam.getViewMatrix() * sceneMatrix;
++	}
++
++	void update_matrices(RenderSettings& s, glm::vec2 principal_offset_px = glm::vec2(0.0f)) {
++		const float aspect = s.get_aspectXY();
++		s.cameraPosition = s.camera.getTransform().getPosition();
++		s.cameraViewMatrix = view_matrix_for(s.camera, s.sceneMatrix);
++		s.culledViewMatrix = s.cameraViewMatrix;
++		s.cameraProjectionMatrix = s.camera.getProjectionMatrix(s.fovy, aspect, s.near_view_plane, s.far_view_plane);
++		if (principal_offset_px != glm::vec2(0.0f)) {
++			const float sx = 2.0f * principal_offset_px.x / static_cast<float>(s.resolution.x);
++			const float sy = -2.0f * principal_offset_px.y / static_cast<float>(s.resolution.y);
++			glm::mat4 P = s.cameraProjectionMatrix;
++			for (int c = 0; c < 4; ++c) {
++				P[c][0] += sx * P[c][3];
++				P[c][1] += sy * P[c][3];
++			}
++			s.cameraProjectionMatrix = P;
++		}
++		s.cameraNormalProjectionMatrix = s.camera.getNormalProjectionMatrix(s.fovy, aspect, s.near_view_plane, s.far_view_plane);
++		s.frustumPlanes = s.camera.getFrustumPlanesFromViewMatrix(s.fovy, s.cameraViewMatrix, aspect, s.near_view_plane, s.far_view_plane);
++		s.copyToGPU();
++	}
++
++	// image output
++	void write_pfm(const std::string& path, const std::vector<float>& rgb, int W, int H) {
++		std::ofstream out(path, std::ios::binary);
++		out << "PF\n" << W << " " << H << "\n" << "-1.0\n";
++		out.write(reinterpret_cast<const char*>(rgb.data()), static_cast<std::streamsize>(rgb.size() * sizeof(float)));
++	}
++
++	void write_pfm_gray(const std::string& path, const std::vector<float>& v, int W, int H) {
++		std::ofstream out(path, std::ios::binary);
++		out << "Pf\n" << W << " " << H << "\n" << "-1.0\n";
++		out.write(reinterpret_cast<const char*>(v.data()), static_cast<std::streamsize>(v.size() * sizeof(float)));
++	}
++
++	void write_png(const std::string& path, const std::vector<float>& rgb, int W, int H) {
++		std::vector<unsigned char> img(static_cast<size_t>(W) * H * 3);
++		for (int y = 0; y < H; ++y) {
++			const int src_y = H - 1 - y;
++			for (int x = 0; x < W; ++x)
++				for (int c = 0; c < 3; ++c) {
++					float v = rgb[(static_cast<size_t>(src_y) * W + x) * 3 + c];
++					v = std::min(std::max(v, 0.0f), 1.0f);
++					img[(static_cast<size_t>(y) * W + x) * 3 + c] = static_cast<unsigned char>(std::lround(v * 255.0f));
++				}
++		}
++		stbi_write_png(path.c_str(), W, H, 3, img.data(), W * 3);
++	}
++
++	double mean_of(const std::vector<double>& v) {
++		return v.empty() ? 0.0 : std::accumulate(v.begin(), v.end(), 0.0) / static_cast<double>(v.size());
++	}
++
++	double median_of(std::vector<double> v) {
++		if (v.empty()) return 0.0;
++		std::sort(v.begin(), v.end());
++		return v[v.size() / 2];
++	}
++
++	// utilities
++	bool select_gpu() {
++		int count = 0;
++		if (cudaGetDeviceCount(&count) != cudaSuccess || count == 0) {
++			std::cerr << "No CUDA devices found (check CUDA_VISIBLE_DEVICES)." << std::endl;
++			return false;
++		}
++		cudaDeviceProp prop;
++		cudaGetDeviceProperties(&prop, 0);
++		cudaSetDevice(0);
++		std::cout << "[scps] CUDA device 0: " << prop.name << std::endl;
++		return true;
++	}
++
++	float clamp_px(const json& j, const char* key, const float dflt) {
++		float v = dflt;
++		if (j.contains(key)) v = j[key].is_null() ? 0.0f : j[key].get<float>();
++		return v > 0.0f ? v : 0.0f;
++	}
++
++	// job fields -> CameraEffectsSettings (method, R, DoF, motion, sampler, seed)
++	void apply_effects(const json& job, RenderSettings& settings, const CameraEffectsSettings& base_fx) {
++		CameraEffectsSettings fx = base_fx;
++		fx.vp_open_valid = false;
++		fx.object_offset_open = glm::vec3(0.0f);
++		fx.object_offset_close = glm::vec3(0.0f);
++		fx.object_motion_animate = false;
++
++		if (job.contains("dof") && !job["dof"].is_null()) {
++			const json& d = job["dof"];
++			fx.dof_enabled = d.value("enabled", true);
++			fx.aperture_radius = d.at("aperture_radius").get<float>();
++			fx.focus_distance = d.at("focus_distance").get<float>();
++			fx.coc_max_px = clamp_px(d, "coc_max_px", fx.coc_max_px);
++		}
++		else {
++			fx.dof_enabled = false;
++		}
++
++		fx.camera_motion_blur = false;
++		fx.object_motion_enabled = false;
++		if (job.contains("motion") && !job["motion"].is_null()) {
++			const json& m = job["motion"];
++			fx.motion_max_px = clamp_px(m, "motion_max_px", fx.motion_max_px);
++			if (m.contains("shutter_open_camera_index") || m.contains("shutter_open_camera")) {
++				Camera open_cam;
++				if (m.contains("shutter_open_camera_index")) {
++					const int k = m["shutter_open_camera_index"].get<int>();
++					if (k < 0 || k >= static_cast<int>(settings.camera_states.size()))
++						throw std::runtime_error("shutter_open_camera_index out of range");
++					const auto& st = settings.camera_states[k];
++					open_cam.getTransform().setPosition(st.position);
++					open_cam.setRotationFromBasis(glm::transpose(st.rotation));
++				}
++				else {
++					set_pose(open_cam, m["shutter_open_camera"]);
++				}
++				fx.vp_open = settings.cameraProjectionMatrix * view_matrix_for(open_cam, settings.sceneMatrix);
++				fx.vp_open_valid = true;
++				fx.camera_motion_blur = true;
++			}
++			if (m.contains("object") && !m["object"].is_null()) {
++				const json& o = m["object"];
++				fx.object_motion_enabled = true;
++				fx.object_aabb_min = vec3_from(o.at("aabb_min"));
++				fx.object_aabb_max = vec3_from(o.at("aabb_max"));
++				fx.object_offset_open = vec3_from(o.at("offset_open"));
++				fx.object_offset_close = vec3_from(o.at("offset_close"));
++			}
++		}
++		fx.scale_alpha_cutoff = job.value("scale_alpha_cutoff", base_fx.scale_alpha_cutoff);
++
++		const std::string method = job.value("method", std::string(base_fx.interleaved ? "interleaved" : "moment"));
++		if (method == "interleaved") fx.interleaved = true;
++		else if (method == "moment") fx.interleaved = false;
++		else throw std::runtime_error("method must be \"interleaved\" or \"moment\", got \"" + method + "\"");
++		fx.interleave_R = job.value("interleave", base_fx.interleave_R);
++		if (fx.interleave_R != 1 && fx.interleave_R != 2 && fx.interleave_R != 4)
++			throw std::runtime_error("interleave must be 1, 2 or 4");
++
++		const std::string sampler = job.value("frame_sampler", std::string(GpsDof::frame_sampler_name(base_fx.frame_sampler)));
++		fx.frame_sampler = GpsDof::frame_sampler_from_name(sampler.c_str());
++		if (fx.frame_sampler < 0)
++			throw std::runtime_error("frame_sampler must be \"ld\", \"random\" or \"ld_fixed_jitter\", got \"" + sampler + "\"");
++		fx.interleave_compaction = job.value("interleave_compaction", base_fx.interleave_compaction);
++		fx.run_seed = static_cast<uint32_t>(job.value("seed", 0));
++		fx.frame_index = 0;
++		settings.camera_effects = fx;
++	}
++
++	bool any_blur(const CameraEffectsSettings& fx) {
++		return fx.dof_enabled || (fx.camera_motion_blur && fx.vp_open_valid) || fx.object_motion_enabled;
++	}
++
++	json effects_to_json(const CameraEffectsSettings& fx) {
++		json j;
++		j["dof_enabled"] = fx.dof_enabled;
++		j["aperture_radius"] = fx.aperture_radius;
++		j["focus_distance"] = fx.focus_distance;
++		j["coc_max_px"] = fx.coc_max_px;
++		j["camera_motion_blur"] = fx.camera_motion_blur && fx.vp_open_valid;
++		j["object_motion"] = fx.object_motion_enabled;
++		j["motion_max_px"] = fx.motion_max_px;
++		j["scale_alpha_cutoff"] = fx.scale_alpha_cutoff;
++		j["method"] = fx.interleaved ? "interleaved" : "moment";
++		j["interleave"] = GpsDof::clamp_interleave_R(fx.interleave_R);
++		j["frame_sampler"] = GpsDof::frame_sampler_name(fx.frame_sampler);
++		j["interleave_compaction"] = fx.interleave_compaction;
++		return j;
++	}
++
++}
++
++// command line, scene loading, job loop
++int main(int argc, char** argv) {
++	if (!select_gpu()) return 1;
++
++	std::string jobs_path, out_dir = "out/headless";
++	std::vector<char*> gps_args{ argv[0] };
++	std::vector<std::string> abs_paths;
++	abs_paths.reserve(argc);
++	for (int i = 1; i < argc; ++i) {
++		std::string a = argv[i];
++		if (a == "--jobs" && i + 1 < argc) jobs_path = argv[++i];
++		else if (a == "--out-dir" && i + 1 < argc) out_dir = argv[++i];
++		else if ((a == "--model-path" || a == "--camera-path") && i + 1 < argc) {
++			gps_args.push_back(argv[i]);
++			abs_paths.push_back(std::filesystem::absolute(argv[++i]).string());
++			gps_args.push_back(abs_paths.back().data());
++		}
++		else gps_args.push_back(argv[i]);
++	}
++	if (jobs_path.empty()) {
++		std::cerr << "usage: gps_headless --model-path <ply|dir> [--camera-path cameras.json] --jobs jobs.json --out-dir dir [GPS flags]" << std::endl;
++		return 1;
++	}
++
++	RenderSettings settings = parseCommandLine(static_cast<int>(gps_args.size()), gps_args.data());
++	settings.statistics = new Statistics();
++	settings.render_gui = false;
++	settings.accumulationMode = AccumulationMode::None;
++	if (!settings.check_ready()) return 1;
++	settings.load_camera();
++	if (settings.camera_states.empty()) {
++		std::cerr << "[scps] a cameras.json is required (pass --camera-path or a 3DGS output directory)." << std::endl;
++		return 1;
++	}
++	const CameraEffectsSettings base_fx = settings.camera_effects;
++	const int default_ss = settings.supersampling_factor;
++	const glm::vec3 base_background = settings.backgroundColor;
++
++	json jobs;
++	{
++		std::ifstream in(jobs_path);
++		if (!in) { std::cerr << "cannot open " << jobs_path << std::endl; return 1; }
++		in >> jobs;
++	}
++	std::filesystem::create_directories(out_dir);
++
++	{
++		Transform sceneTransform;
++		sceneTransform.setPosition(settings.translation);
++		sceneTransform.setRotation(glm::quat(glm::radians(settings.rotation)));
++		sceneTransform.setScale(settings.scaling);
++		settings.sceneMatrix = sceneTransform.getModelMatrix();
++	}
++
++	const int W = settings.resolution.x;
++	const int H = settings.resolution.y;
++	const int N = W * H;
++	std::cout << "[scps] resolution " << W << " x " << H << ", fovy " << settings.fovy << std::endl;
++
++	auto t_load0 = std::chrono::high_resolution_clock::now();
++	GaussianPointSplatting gps(settings);
++	auto t_load1 = std::chrono::high_resolution_clock::now();
++	const double load_seconds = std::chrono::duration<double>(t_load1 - t_load0).count();
++
++	glm::vec3* d_color = nullptr;
++	glm::vec3* d_accum = nullptr;
++	float* d_depth = nullptr;
++	ERRCHECK(cudaMalloc((void**)&d_color, N * sizeof(glm::vec3)));
++	ERRCHECK(cudaMalloc((void**)&d_accum, N * sizeof(glm::vec3)));
++	ERRCHECK(cudaMalloc((void**)&d_depth, N * sizeof(float)));
++	cudaEvent_t e0, e1;
++	ERRCHECK(cudaEventCreate(&e0));
++	ERRCHECK(cudaEventCreate(&e1));
++
++	const json& job_list = jobs.contains("jobs") ? jobs["jobs"] : jobs;
++	json run_summary = json::array();
++	for (const json& job : job_list) {
++		const std::string name = job.at("name").get<std::string>();
++		const int cam_idx = job.value("camera_index", 0);
++		if (cam_idx < 0 || cam_idx >= static_cast<int>(settings.camera_states.size())) {
++			std::cerr << "[scps] job " << name << ": camera_index " << cam_idx << " out of range" << std::endl;
++			continue;
++		}
++		settings.load_camera_state(cam_idx);
++		if (job.contains("camera")) set_pose(settings.camera, job["camera"]);
++
++		settings.supersampling_factor = job.value("supersampling_factor", default_ss);
++		settings.enable_occlusion_culling = job.value("occlusion_culling", true);
++		settings.enable_hierarchical_culling = job.value("hierarchical_culling", true);
++		settings.use_unbiased_2d_splatting = job.value("unbiased_2d_splatting", true);
++		settings.reduce_point_count = job.value("reduce_point_count", true);
++		settings.cull_small_gaussians = job.value("cull_small_gaussians", false);
++		settings.profile_stages = job.value("profile_stages", true);
++		settings.backgroundColor = job.contains("background") ? vec3_from(job["background"]) : base_background;
++
++		update_matrices(settings);
++		try {
++			apply_effects(job, settings, base_fx);
++		}
++		catch (const std::exception& ex) {
++			std::cerr << "[scps] job " << name << ": " << ex.what() << std::endl;
++			continue;
++		}
++		if (!job.contains("occlusion_culling"))
++			settings.enable_occlusion_culling = !any_blur(settings.camera_effects);
++
++		const int warmup = job.value("warmup_frames", 4);
++		const int frames = std::max(1, job.value("frames", 16));
++		settings.frame = (job.value("seed", 0) % 100000) * 4099;
++		const json frame_cams = job.value("frame_cameras", json::array());
++
++		ERRCHECK(cudaMemset(d_accum, 0, N * sizeof(glm::vec3)));
++		std::vector<double> wall_ms, gpu_ms, pre_ms, dist_ms, splat_ms, res_ms, points;
++		std::vector<uint32_t> frame_seeds;
++		std::vector<int> frame_indices;
++		// warm-up frames, then `frames` accumulated frames (each a new set of camera samples)
++		for (int f = 0; f < warmup + frames; ++f) {
++			settings.frame++;
++			settings.camera_effects.frame_index = f < warmup ? 0 : f - warmup;
++			if (f >= warmup) {
++				frame_seeds.push_back(static_cast<uint32_t>(settings.frame));
++				frame_indices.push_back(settings.camera_effects.frame_index);
++			}
++			if (!frame_cams.empty()) {
++				const json& fc = frame_cams[(f < warmup ? 0 : f - warmup) % frame_cams.size()];
++				set_pose(settings.camera, fc);
++				glm::vec2 pp(0.0f);
++				if (fc.contains("principal_offset_px"))
++					pp = glm::vec2(fc["principal_offset_px"].at(0).get<float>(), fc["principal_offset_px"].at(1).get<float>());
++				update_matrices(settings, pp);
++			}
++			ERRCHECK(cudaDeviceSynchronize());
++			auto t0 = std::chrono::high_resolution_clock::now();
++			ERRCHECK(cudaEventRecord(e0));
++			gps.render(d_color, d_depth, settings);
++			ERRCHECK(cudaEventRecord(e1));
++			ERRCHECK(cudaEventSynchronize(e1));
++			auto t1 = std::chrono::high_resolution_clock::now();
++			if (f < warmup) continue;
++			float g = 0.0f;
++			ERRCHECK(cudaEventElapsedTime(&g, e0, e1));
++			wall_ms.push_back(std::chrono::duration<double, std::milli>(t1 - t0).count());
++			gpu_ms.push_back(g);
++			pre_ms.push_back(settings.statistics->preprocessMs);
++			dist_ms.push_back(settings.statistics->distributeMs);
++			splat_ms.push_back(settings.statistics->splatMs);
++			res_ms.push_back(settings.statistics->resolveMs);
++			points.push_back(static_cast<double>(settings.statistics->numPointsOne)
++				+ (settings.enable_occlusion_culling ? settings.statistics->numPointsTwo : 0));
++			accumulateKernel<<<(N + 255) / 256, 256>>>(d_accum, d_color, N);
++		}
++		ERRCHECK(cudaDeviceSynchronize());
++
++		std::vector<glm::vec3> h_acc(N);
++		ERRCHECK(cudaMemcpy(h_acc.data(), d_accum, N * sizeof(glm::vec3), cudaMemcpyDeviceToHost));
++		std::vector<float> rgb(static_cast<size_t>(N) * 3);
++		for (int i = 0; i < N; ++i) {
++			rgb[3 * i + 0] = h_acc[i].r / frames;
++			rgb[3 * i + 1] = h_acc[i].g / frames;
++			rgb[3 * i + 2] = h_acc[i].b / frames;
++		}
++		const std::string base = (std::filesystem::path(out_dir) / name).string();
++		if (job.value("save_pfm", true)) write_pfm(base + ".pfm", rgb, W, H);
++		if (job.value("save_png", true)) write_png(base + ".png", rgb, W, H);
++		if (job.value("save_depth", false)) {
++			std::vector<float> h_depth(N);
++			ERRCHECK(cudaMemcpy(h_depth.data(), d_depth, N * sizeof(float), cudaMemcpyDeviceToHost));
++			const float n = settings.near_view_plane, fp = settings.far_view_plane;
++			const float A = (fp + n) / (fp - n), B = 2.0f * fp * n / (fp - n);
++			for (auto& z : h_depth) z = -B / (z - A);
++			write_pfm_gray(base + "_depth.pfm", h_depth, W, H);
++		}
++
++		size_t free_b = 0, total_b = 0;
++		cudaMemGetInfo(&free_b, &total_b);
++		json rep;
++		rep["name"] = name;
++		rep["camera_index"] = cam_idx;
++		rep["frame_cameras"] = static_cast<int>(frame_cams.size());
++		rep["resolution"] = { W, H };
++		rep["fovy"] = settings.fovy;
++		rep["supersampling_factor"] = settings.supersampling_factor;
++		rep["samples_per_pixel"] = settings.render_pass_count;
++		rep["frames"] = frames;
++		rep["warmup_frames"] = warmup;
++		rep["occlusion_culling"] = settings.enable_occlusion_culling;
++		const CameraEffectsSettings& fxs = settings.camera_effects;
++		const bool dof_on = fxs.dof_enabled && fxs.aperture_radius > 0.0f && fxs.focus_distance > 0.0f;
++		rep["hierarchical_culling"] = settings.enable_hierarchical_culling && !fxs.object_motion_enabled
++			&& !(fxs.camera_motion_blur && fxs.vp_open_valid) && !(fxs.interleaved && dof_on);
++		rep["reduce_point_count"] = settings.reduce_point_count;
++		rep["effects"] = effects_to_json(fxs);
++		rep["method"] = fxs.interleaved ? "interleaved" : "moment";
++		rep["interleave"] = GpsDof::clamp_interleave_R(fxs.interleave_R);
++		rep["frame_method"] = std::vector<std::string>(frame_seeds.size(), rep["method"].get<std::string>());
++		rep["frame_interleave"] = std::vector<int>(frame_seeds.size(), rep["interleave"].get<int>());
++		rep["frame_seeds"] = frame_seeds;
++		rep["frame_sampler"] = GpsDof::frame_sampler_name(fxs.frame_sampler);
++		rep["frame_index"] = frame_indices;
++		rep["interleave_compaction"] = fxs.interleave_compaction;
++		rep["compacted_kernel"] = fxs.interleaved && any_blur(fxs) && fxs.interleave_compaction
++			&& GpsDof::clamp_interleave_R(fxs.interleave_R) >= 2;
++		rep["run_seed"] = fxs.run_seed;
++		{
++			double off[3];
++			GpsDof::run_offsets(fxs.run_seed, off);
++			rep["run_offsets"] = { off[0], off[1], off[2] };
++		}
++		rep["wall_ms"] = wall_ms;
++		rep["gpu_ms"] = gpu_ms;
++		rep["wall_ms_median"] = median_of(wall_ms);
++		rep["gpu_ms_median"] = median_of(gpu_ms);
++		rep["stage_ms_mean"] = { {"preprocess", mean_of(pre_ms)}, {"distribute", mean_of(dist_ms)},
++								 {"splat", mean_of(splat_ms)}, {"resolve", mean_of(res_ms)} };
++		rep["points_mean"] = mean_of(points);
++		rep["gpu_mem_used_mb"] = static_cast<double>(total_b - free_b) / (1024.0 * 1024.0);
++		rep["scene_load_seconds"] = load_seconds;
++		rep["model_path"] = settings.model_path;
++		std::ofstream(base + ".json") << rep.dump(2);
++		run_summary.push_back({ {"name", name}, {"gpu_ms_median", rep["gpu_ms_median"]}, {"points_mean", rep["points_mean"]},
++								{"method", rep["method"]}, {"interleave", rep["interleave"]}, {"frame_sampler", rep["frame_sampler"]},
++								{"interleave_compaction", rep["interleave_compaction"]} });
++		std::cout << "[scps] " << name << ": " << rep["gpu_ms_median"].get<double>() << " ms (GPU, median), "
++			<< static_cast<long long>(mean_of(points)) << " points" << std::endl;
++	}
++	std::ofstream((std::filesystem::path(out_dir) / "run_summary.json").string()) << run_summary.dump(2);
++
++	cudaEventDestroy(e0);
++	cudaEventDestroy(e1);
++	cudaFree(d_color);
++	cudaFree(d_accum);
++	cudaFree(d_depth);
++	return 0;
++}
+diff --git a/src/dof/headless_stubs.cpp b/src/dof/headless_stubs.cpp
+new file mode 100644
+index 0000000..e50e863
+--- /dev/null
++++ b/src/dof/headless_stubs.cpp
+@@ -0,0 +1,6 @@
++// [Headless build] no-op input functions so gps_headless links without a window.
++#include "core/input_manager.h"
++
++glm::vec3 InputManager::getMovementVector() { return glm::vec3(0.0f); }
++glm::vec2 InputManager::getMouseDelta() { return glm::vec2(0.0f); }
++int InputManager::getMouseScrollDelta() { return 0; }
+-- 
+2.43.0
+

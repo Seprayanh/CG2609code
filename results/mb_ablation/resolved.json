@@ -1,0 +1,47 @@
+{
+ "mb_ablation_bicycle_c000_pinhole": {
+  "median_depth": 5.213423689163706
+ },
+ "mb_ablation_bicycle_c000_mbcam16": {
+  "median_depth": 5.213423689163706,
+  "camera_shift_world": 0.0464228924694809
+ },
+ "mb_ablation_bicycle_c000_mbcam48": {
+  "median_depth": 5.213423689163706,
+  "camera_shift_world": 0.1392686774084427
+ },
+ "mb_ablation_bicycle_c000_mbobj32": {
+  "median_depth": 5.213423689163706,
+  "object_shift_world": 0.0928457849389618
+ },
+ "mb_ablation_bicycle_c050_pinhole": {
+  "median_depth": 13.218218072978988
+ },
+ "mb_ablation_bicycle_c050_mbcam16": {
+  "median_depth": 13.218218072978988,
+  "camera_shift_world": 0.11770152453089529
+ },
+ "mb_ablation_bicycle_c050_mbcam48": {
+  "median_depth": 13.218218072978988,
+  "camera_shift_world": 0.3531045735926859
+ },
+ "mb_ablation_bicycle_c050_mbobj32": {
+  "median_depth": 13.218218072978988,
+  "object_shift_world": 0.23540304906179058
+ },
+ "mb_ablation_bicycle_c100_pinhole": {
+  "median_depth": 4.521142517931036
+ },
+ "mb_ablation_bicycle_c100_mbcam16": {
+  "median_depth": 4.521142517931036,
+  "camera_shift_world": 0.04025847992852822
+ },
+ "mb_ablation_bicycle_c100_mbcam48": {
+  "median_depth": 4.521142517931036,
+  "camera_shift_world": 0.12077543978558465
+ },
+ "mb_ablation_bicycle_c100_mbobj32": {
+  "median_depth": 4.521142517931036,
+  "object_shift_world": 0.08051695985705644
+ }
+}

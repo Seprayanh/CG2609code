@@ -1,0 +1,32 @@
+# One conda environment for everything: building the CUDA renderer (GPS + SCPS),
+# the gsplat reference / baselines, and the evaluation scripts.
+#   conda env create -f environment.yml && conda activate scps
+# Tested configuration: Linux, NVIDIA driver >= 535, A100 (sm_80), Python 3.10,
+# torch 2.4.1+cu124, torchvision 0.19.1, gsplat 1.5.3.
+name: scps
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  # CUDA toolchain for the renderer and for gsplat's CUDA extension
+  - cuda-version=12.4
+  - cuda-nvcc
+  - cuda-cudart-dev
+  - cuda-cccl
+  - cuda-profiler-api
+  - libcublas-dev
+  - cmake>=3.27
+  - ninja
+  - make
+  - gxx_linux-64=12.*
+  - gcc_linux-64=12.*
+  - git
+  - wget
+  - unzip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu124
+      - torch==2.4.1
+      - torchvision==0.19.1
+      - -c constraints.txt
+      - -r requirements.txt

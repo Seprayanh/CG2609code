@@ -1,0 +1,37 @@
+# build trees
+build/
+out/
+cmake-build-*/
+*.o
+*.obj
+*.so
+*.a
+*.exe
+*.ptx
+*.cubin
+*.fatbin
+
+# python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+*.egg-info/
+
+# data and large outputs (keep small results/ summaries in git)
+data/
+scenes/
+*.ply
+*.zip
+runs/
+runs_verify/
+results/**/*.pfm
+results/**/*.exr
+results/**/*.npy
+!results/**/README.md
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp

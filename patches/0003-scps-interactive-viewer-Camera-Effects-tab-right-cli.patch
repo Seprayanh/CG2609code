@@ -1,0 +1,354 @@
+From 22c358c7a7fc851c8affcd3429bf6ef4f38d62b6 Mon Sep 17 00:00:00 2001
+From: scps <scps@localhost>
+Date: Thu, 17 Dec 2026 14:35:36 +0000
+Subject: [PATCH 3/5] scps: interactive viewer - Camera Effects tab,
+ right-click focus, command-line flags
+
+---
+ src/core/menu.cpp                    | 79 ++++++++++++++++++++++++++++
+ src/core/rendering/render_server.cu  | 32 +++++++++++
+ src/core/rendering/render_server.cuh |  3 ++
+ src/main.cu                          | 70 ++++++++++++++++++++++++
+ src/parse_args.cuh                   | 56 ++++++++++++++++++++
+ 5 files changed, 240 insertions(+)
+
+diff --git a/src/core/menu.cpp b/src/core/menu.cpp
+index 1c89bb8..7b37052 100644
+--- a/src/core/menu.cpp
++++ b/src/core/menu.cpp
+@@ -127,6 +127,85 @@ void Menu::render(RenderSettings& settings) {
+             ImGui::EndTabItem();
+         }
+ 
++        // [Viewer] Camera Effects tab: DoF, motion blur, method (SCPS / v1 moment matching), R, frame sampler
++        if (ImGui::BeginTabItem("Camera Effects")) {
++            CameraEffectsSettings& fx = settings.camera_effects;
++            bool changed = false;
++
++            changed |= ImGui::Checkbox("Depth of field (thin lens)", &fx.dof_enabled);
++            if (fx.dof_enabled) {
++                changed |= ImGui::SliderFloat("Aperture radius", &fx.aperture_radius, 1e-4f, 2.0f, "%.4f", ImGuiSliderFlags_Logarithmic);
++                changed |= ImGui::SliderFloat("Focus distance", &fx.focus_distance, 0.05f, 2000.0f, "%.3f", ImGuiSliderFlags_Logarithmic);
++                changed |= ImGui::SliderFloat("Max CoC radius (px)", &fx.coc_max_px, 0.0f, 256.0f,
++                    fx.coc_max_px > 0.0f ? "%.1f" : "no clamp");
++                ImGui::TextDisabled("Max CoC 0 = no clamp (default); a clamp is faster with huge blur but biased.");
++                ImGui::TextDisabled("Esc unlocks the mouse; right-click the image to focus there.");
++            }
++
++            ImGui::Separator();
++            changed |= ImGui::Checkbox("Camera motion blur", &fx.camera_motion_blur);
++            if (fx.camera_motion_blur) {
++                changed |= ImGui::SliderFloat("Shutter fraction", &fx.shutter_fraction, 0.0f, 1.0f, "%.2f");
++                ImGui::TextDisabled("Exposure covers this fraction of the last frame's camera motion.");
++            }
++
++            changed |= ImGui::Checkbox("Object motion blur", &fx.object_motion_enabled);
++            if (fx.object_motion_enabled) {
++                changed |= ImGui::DragFloat3("Moving AABB min", glm::value_ptr(fx.object_aabb_min), 0.05f);
++                changed |= ImGui::DragFloat3("Moving AABB max", glm::value_ptr(fx.object_aabb_max), 0.05f);
++                changed |= ImGui::DragFloat3("Amplitude (world)", glm::value_ptr(fx.object_motion_amplitude), 0.01f);
++                changed |= ImGui::SliderFloat("Frequency (Hz)", &fx.object_motion_frequency, 0.0f, 4.0f, "%.2f");
++                changed |= ImGui::SliderFloat("Exposure (s)", &fx.object_shutter_time, 0.0f, 0.25f, "%.3f");
++                changed |= ImGui::Checkbox("Animate", &fx.object_motion_animate);
++                ImGui::TextDisabled("Hierarchical culling is bypassed while objects move.");
++            }
++            if (fx.camera_motion_blur || fx.object_motion_enabled) {
++                changed |= ImGui::SliderFloat("Max motion length (px)", &fx.motion_max_px, 0.0f, 1024.0f,
++                    fx.motion_max_px > 0.0f ? "%.0f" : "no clamp");
++                ImGui::TextDisabled("0 = no clamp (default); a clamp is faster with huge blur but biased.");
++            }
++
++            ImGui::Separator();
++            {
++                int method = fx.interleaved ? 0 : 1;
++                changed |= ImGui::RadioButton("Interleaved sampling", &method, 0);
++                ImGui::SameLine();
++                changed |= ImGui::RadioButton("Moment matching (v1)", &method, 1);
++                fx.interleaved = (method == 0);
++            }
++            if (fx.interleaved) {
++                static const char* kRItems[] = { "R = 1 (1 sample / frame)", "R = 2 (4 samples / frame, default)", "R = 4 (16 samples / frame)" };
++                static const int kRValues[] = { 1, 2, 4 };
++                int r_idx = fx.interleave_R >= 4 ? 2 : (fx.interleave_R >= 2 ? 1 : 0);
++                if (ImGui::Combo("Interleave R", &r_idx, kRItems, 3)) {
++                    fx.interleave_R = kRValues[r_idx];
++                    changed = true;
++                }
++                ImGui::TextDisabled("Sub-pixel (x, y) uses lens/shutter sample (x mod R) + R (y mod R).");
++                static const char* kSamplerItems[] = { "Low-discrepancy, per-frame lens jitter", "Independent per frame",
++                    "Low-discrepancy, fixed lens jitter (default)" };
++                int sampler_idx = fx.frame_sampler;
++                if (ImGui::Combo("Frame sampler", &sampler_idx, kSamplerItems, 3)) {
++                    fx.frame_sampler = sampler_idx;
++                    changed = true;
++                }
++                if (fx.interleave_R >= 2)
++                    changed |= ImGui::Checkbox("Warp-compacted splat (R >= 2)", &fx.interleave_compaction);
++                if (fx.dof_enabled) ImGui::TextDisabled("Hierarchical culling is bypassed under interleaved DoF.");
++            }
++            else {
++                changed |= ImGui::Checkbox("Scale 1/255 cutoff with blur (unbiased)", &fx.scale_alpha_cutoff);
++            }
++            ImGui::Checkbox("Profile stages", &settings.profile_stages);
++            if (settings.profile_stages) {
++                ImGui::Text("preprocess %.2f | distribute %.2f | splat %.2f | resolve %.2f ms",
++                    settings.statistics->preprocessMs, settings.statistics->distributeMs,
++                    settings.statistics->splatMs, settings.statistics->resolveMs);
++            }
++            if (changed) settings.reset_accumulation = true;
++            ImGui::EndTabItem();
++        }
++
+         if (ImGui::BeginTabItem("Scene")) {
+             ImGui::Checkbox("Enable Grid", &settings.grid_enabled);
+             ImGui::ColorEdit3("Background Color", glm::value_ptr(settings.backgroundColor));
+diff --git a/src/core/rendering/render_server.cu b/src/core/rendering/render_server.cu
+index 6429d3b..2623c95 100644
+--- a/src/core/rendering/render_server.cu
++++ b/src/core/rendering/render_server.cu
+@@ -18,6 +18,7 @@
+ #include <string>
+ #include <ctime>
+ #include <iomanip>
++#include <algorithm>
+ 
+ RenderServer::RenderServer(const RenderSettings& settings)
+ 	: d_image(nullptr) {
+@@ -86,6 +87,7 @@ __global__ void write_constant_rgb(unsigned char* __restrict__ image,
+ void RenderServer::renderFrame(RenderSettings& settings) {
+ 	int a = settings.frame % 2;
+ 	int b = 1 - a;
++	lastDepthIndex = b;
+ 
+ 	for (RenderPass* pass : renderPasses) {
+ 		if (!pass || !pass->enabled) continue;
+@@ -237,6 +239,36 @@ void RenderServer::export_pfm_from_buffer(
+ }
+ 
+ 
++// [Viewer] median view depth around a pixel (right-click focus)
++float RenderServer::pick_view_depth(int x, int y, const RenderSettings& settings) const {
++	const int W = settings.resolution.x;
++	const int H = settings.resolution.y;
++	const float n = settings.near_view_plane;
++	const float f = settings.far_view_plane;
++	const float A = (f + n) / (f - n);
++	const float B = 2.0f * f * n / (f - n);
++	const int R = 2;
++	std::vector<float> vals;
++	for (int yy = y - R; yy <= y + R; ++yy) {
++		if (yy < 0 || yy >= H) continue;
++		const int x0 = std::max(x - R, 0);
++		const int x1 = std::min(x + R, W - 1);
++		if (x1 < x0) continue;
++		std::vector<float> row(x1 - x0 + 1);
++		ERRCHECK(cudaMemcpy(row.data(), d_depthBuffer[lastDepthIndex] + static_cast<size_t>(yy) * W + x0,
++			row.size() * sizeof(float), cudaMemcpyDeviceToHost));
++		for (float z_ndc : row) {
++			const float denom = z_ndc - A;
++			if (std::fabs(denom) < 1e-12f) continue;
++			const float dist = -B / denom;
++			if (dist > n && dist < 0.99f * f) vals.push_back(dist);
++		}
++	}
++	if (vals.empty()) return -1.0f;
++	std::nth_element(vals.begin(), vals.begin() + vals.size() / 2, vals.end());
++	return vals[vals.size() / 2];
++}
++
+ GLuint RenderServer::get_pbo() const {
+ 	return pbo;
+ }
+diff --git a/src/core/rendering/render_server.cuh b/src/core/rendering/render_server.cuh
+index e514f39..fe30bc1 100644
+--- a/src/core/rendering/render_server.cuh
++++ b/src/core/rendering/render_server.cuh
+@@ -21,6 +21,8 @@ public:
+ 
+     int get_num_progressive_frames() const { return numProgressiveFrames; }
+ 
++    float pick_view_depth(int x, int y, const RenderSettings& settings) const;
++
+ private:
+     unsigned char* d_image;
+     std::vector<RenderPass*> renderPasses;
+@@ -31,6 +33,7 @@ private:
+ 
+     glm::vec3* d_colorBuffer[2];
+     float* d_depthBuffer[2];
++    int lastDepthIndex = 0;
+ 
+     GLuint pbo;
+     cudaGraphicsResource* cudaPBOResource = nullptr;
+diff --git a/src/main.cu b/src/main.cu
+index ac5d9d0..401f769 100644
+--- a/src/main.cu
++++ b/src/main.cu
+@@ -13,6 +13,7 @@
+ #include "core/menu.h"
+ #include "core/input_manager.h"
+ #include <iostream>
++#include <random>
+ #include "utils/io.h"
+ #include "timings/stochastic_timings.cuh"
+ 
+@@ -156,6 +157,45 @@ void render(RenderSettings& settings) {
+ 		settings.frustumPlanes = settings.camera.getFrustumPlanesFromViewMatrix(settings.fovy, settings.cameraViewMatrix,
+ 			aspect, settings.near_view_plane, settings.far_view_plane);
+ 
++		{
++			// [Viewer] per-frame motion-blur state: shutter-open camera from the previous pose, animated object offsets
++			static double effects_time = 0.0;
++			static bool has_prev_pose = false;
++			static glm::vec3 prev_pos{ 0.0f };
++			static glm::quat prev_rot{ 1.0f, 0.0f, 0.0f, 0.0f };
++			CameraEffectsSettings& fx = settings.camera_effects;
++			effects_time += deltaTime;
++
++			const glm::vec3 cur_pos = settings.camera.getTransform().getPosition();
++			const glm::quat cur_rot = settings.camera.getTransform().getRotation();
++			if (fx.camera_motion_blur && has_prev_pose) {
++				const float s = glm::clamp(fx.shutter_fraction, 0.0f, 1.0f);
++				const glm::vec3 p_open = glm::mix(cur_pos, prev_pos, s);
++				const glm::quat r_open = glm::slerp(cur_rot, prev_rot, s);
++				const glm::mat4 model_open = glm::translate(glm::mat4(1.0f), p_open) * glm::mat4_cast(r_open);
++				const glm::mat4 view_open = glm::scale(glm::mat4(1.0f), glm::vec3(1.0f, -1.0f, -1.0f))
++					* glm::affineInverse(model_open) * settings.sceneMatrix;
++				fx.vp_open = settings.cameraProjectionMatrix * view_open;
++				fx.vp_open_valid = true;
++			}
++			else {
++				fx.vp_open_valid = false;
++			}
++			prev_pos = cur_pos;
++			prev_rot = cur_rot;
++			has_prev_pose = true;
++
++			if (fx.object_motion_enabled && fx.object_motion_animate) {
++				const double two_pi = 6.283185307179586;
++				auto offset = [&](double t) {
++					return fx.object_motion_amplitude * static_cast<float>(std::sin(two_pi * fx.object_motion_frequency * t));
++				};
++				fx.object_offset_close = offset(effects_time);
++				fx.object_offset_open = offset(effects_time - fx.object_shutter_time);
++				settings.cameraMoved = true;
++			}
++		}
++
+ 		settings.frame++;
+ 		settings.copyToGPU();
+ 
+@@ -173,6 +213,30 @@ void render(RenderSettings& settings) {
+ 		auto time_after_render = std::chrono::high_resolution_clock::now();
+ 		float render_delta_time = std::chrono::duration<float>(time_after_render - time_before_render).count();
+ 
++		{
++			// [Viewer] right-click to focus: focus distance = depth under the cursor
++			static bool rmb_was_down = false;
++			GLFWwindow* glfw_window = window.getGLFWWindow();
++			const bool rmb = glfwGetMouseButton(glfw_window, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS;
++			const bool gui_wants_mouse = ImGui::GetCurrentContext() != nullptr && ImGui::GetIO().WantCaptureMouse;
++			if (rmb && !rmb_was_down && !window.isMouseLocked() && !gui_wants_mouse) {
++				double cx = 0.0, cy = 0.0;
++				int ww = 1, wh = 1;
++				glfwGetCursorPos(glfw_window, &cx, &cy);
++				glfwGetWindowSize(glfw_window, &ww, &wh);
++				const int px = static_cast<int>(cx / glm::max(ww, 1) * settings.resolution.x);
++				const int py = settings.resolution.y - 1 - static_cast<int>(cy / glm::max(wh, 1) * settings.resolution.y);
++				const float d = renderServer.pick_view_depth(px, py, settings);
++				if (d > 0.0f) {
++					settings.camera_effects.focus_distance = d;
++					settings.camera_effects.dof_enabled = true;
++					settings.reset_accumulation = true;
++					std::cout << "[scps] focus distance set to " << d << std::endl;
++				}
++			}
++			rmb_was_down = rmb;
++		}
++
+ 		settings.previousViewProjectionMatrix = settings.cameraProjectionMatrix * settings.cameraViewMatrix;
+ 
+ 		window.drawPixelBufferFromPBO(renderServer.get_pbo());
+@@ -262,6 +326,12 @@ int main(int argc, char** argv) {
+ 	if (!settings.check_ready()) {
+ 		return -1;
+ 	}
++	// [SCPS: Frame accumulation] per-run seed of the camera-sample sequence
++	if (!settings.camera_effects.run_seed_fixed)
++		settings.camera_effects.run_seed = static_cast<uint32_t>(std::random_device{}());
++	settings.camera_effects.frame_index = -1;
++	std::cout << "[scps] frame sampler " << GpsDof::frame_sampler_name(settings.camera_effects.frame_sampler)
++		<< ", sampler seed " << settings.camera_effects.run_seed << std::endl;
+ 
+ 	if (!settings.sorted_model_output_path.empty())
+ 	{
+diff --git a/src/parse_args.cuh b/src/parse_args.cuh
+index 41415f8..dd6d08b 100644
+--- a/src/parse_args.cuh
++++ b/src/parse_args.cuh
+@@ -118,6 +118,62 @@ RenderSettings parseCommandLine(int argc, char** argv) {
+         else if (arg == "--create-evaluation-screenshots" || arg == "--create_evaluation_screenshots") {
+             settings.create_evaluation_screenshots = true;
+         }
++        // [Camera effects] command-line flags (DoF, motion blur, SCPS / v1 method, R, sampler, profiling)
++        else if (arg == "--dof") {
++            settings.camera_effects.dof_enabled = true;
++            settings.camera_effects.aperture_radius = std::stof(argv[++i]);
++            settings.camera_effects.focus_distance = std::stof(argv[++i]);
++        }
++        else if (arg == "--coc-max") {
++            settings.camera_effects.coc_max_px = std::stof(argv[++i]);
++        }
++        else if (arg == "--camera-motion-blur") {
++            settings.camera_effects.camera_motion_blur = true;
++            settings.camera_effects.shutter_fraction = std::stof(argv[++i]);
++        }
++        else if (arg == "--object-motion") {
++            settings.camera_effects.object_motion_enabled = true;
++            parseVec3(i, argc, argv, settings.camera_effects.object_aabb_min);
++            parseVec3(i, argc, argv, settings.camera_effects.object_aabb_max);
++            parseVec3(i, argc, argv, settings.camera_effects.object_motion_amplitude);
++            settings.camera_effects.object_motion_frequency = std::stof(argv[++i]);
++        }
++        else if (arg == "--motion-max") {
++            settings.camera_effects.motion_max_px = std::stof(argv[++i]);
++        }
++        else if (arg == "--fixed-alpha-cutoff") {
++            settings.camera_effects.scale_alpha_cutoff = false;
++        }
++        else if (arg == "--interleave") {
++            const int R = std::stoi(argv[++i]);
++            if (R != 1 && R != 2 && R != 4) {
++                std::cout << "--interleave expects 1, 2 or 4 (got " << R << "), using " << GpsDof::clamp_interleave_R(R) << "\n";
++            }
++            settings.camera_effects.interleaved = true;
++            settings.camera_effects.interleave_R = GpsDof::clamp_interleave_R(R);
++        }
++        else if (arg == "--no-interleave") {
++            settings.camera_effects.interleaved = false;
++        }
++        else if (arg == "--frame-sampler") {
++            const std::string v = argv[++i];
++            const int smp = GpsDof::frame_sampler_from_name(v.c_str());
++            if (smp < 0) std::cout << "--frame-sampler expects ld_fixed_jitter, ld or random (got " << v << "), using ld_fixed_jitter\n";
++            settings.camera_effects.frame_sampler = smp < 0 ? GPSDOF_SAMPLER_LD_FIXED_JITTER : smp;
++        }
++        else if (arg == "--no-interleave-compaction") {
++            settings.camera_effects.interleave_compaction = false;
++        }
++        else if (arg == "--interleave-compaction") {
++            settings.camera_effects.interleave_compaction = std::stoi(argv[++i]) != 0;
++        }
++        else if (arg == "--sampler-seed") {
++            settings.camera_effects.run_seed = static_cast<uint32_t>(std::stoul(argv[++i]));
++            settings.camera_effects.run_seed_fixed = true;
++        }
++        else if (arg == "--profile-stages") {
++            settings.profile_stages = true;
++        }
+         else {
+             std::cout << "Unknown argument: " << arg << "\n";
+         }
+-- 
+2.43.0
+

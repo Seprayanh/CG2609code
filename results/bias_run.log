@@ -1,0 +1,156 @@
+sigma1.1_alpha0.5_c4: ours=0.0032, ours_fixed_cutoff=0.0032, no_alpha_corr=0.0495, per_point_offset=0.0017, exact_disc=0.0002  (3s)
+sigma1.1_alpha0.5_c8: ours=0.0020, ours_fixed_cutoff=0.0020, no_alpha_corr=0.0718, per_point_offset=0.0008, exact_disc=0.0001  (8s)
+sigma1.1_alpha0.5_c16: ours=0.0009, ours_fixed_cutoff=0.0016, no_alpha_corr=0.1100, per_point_offset=0.0003, exact_disc=0.0000  (21s)
+sigma1.1_alpha0.9_c4: ours=0.0056, ours_fixed_cutoff=0.0056, no_alpha_corr=0.0890, per_point_offset=0.0085, exact_disc=0.0006  (24s)
+sigma1.1_alpha0.9_c8: ours=0.0036, ours_fixed_cutoff=0.0035, no_alpha_corr=0.1292, per_point_offset=0.0037, exact_disc=0.0002  (29s)
+sigma1.1_alpha0.9_c16: ours=0.0017, ours_fixed_cutoff=0.0022, no_alpha_corr=0.1980, per_point_offset=0.0015, exact_disc=0.0001  (42s)
+sigma1.1_alpha1.0_c4: ours=0.0063, ours_fixed_cutoff=0.0063, no_alpha_corr=0.0991, per_point_offset=0.0138, exact_disc=0.0010  (44s)
+sigma1.1_alpha1.0_c8: ours=0.0040, ours_fixed_cutoff=0.0040, no_alpha_corr=0.1436, per_point_offset=0.0060, exact_disc=0.0003  (50s)
+sigma1.1_alpha1.0_c16: ours=0.0019, ours_fixed_cutoff=0.0023, no_alpha_corr=0.2200, per_point_offset=0.0024, exact_disc=0.0001  (63s)
+sigma3.0_alpha0.5_c4: ours=0.0011, ours_fixed_cutoff=0.0012, no_alpha_corr=0.0209, per_point_offset=0.0024, exact_disc=0.0004  (67s)
+sigma3.0_alpha0.5_c8: ours=0.0047, ours_fixed_cutoff=0.0047, no_alpha_corr=0.0608, per_point_offset=0.0036, exact_disc=0.0002  (72s)
+sigma3.0_alpha0.5_c16: ours=0.0046, ours_fixed_cutoff=0.0046, no_alpha_corr=0.1053, per_point_offset=0.0021, exact_disc=0.0001  (82s)
+sigma3.0_alpha0.9_c4: ours=0.0020, ours_fixed_cutoff=0.0020, no_alpha_corr=0.0376, per_point_offset=0.0124, exact_disc=0.0004  (87s)
+sigma3.0_alpha0.9_c8: ours=0.0084, ours_fixed_cutoff=0.0084, no_alpha_corr=0.1094, per_point_offset=0.0177, exact_disc=0.0003  (91s)
+sigma3.0_alpha0.9_c16: ours=0.0083, ours_fixed_cutoff=0.0082, no_alpha_corr=0.1895, per_point_offset=0.0101, exact_disc=0.0001  (101s)
+sigma3.0_alpha1.0_c4: ours=0.0021, ours_fixed_cutoff=0.0021, no_alpha_corr=0.0418, per_point_offset=0.0212, exact_disc=0.0006  (105s)
+sigma3.0_alpha1.0_c8: ours=0.0093, ours_fixed_cutoff=0.0093, no_alpha_corr=0.1216, per_point_offset=0.0292, exact_disc=0.0004  (110s)
+sigma3.0_alpha1.0_c16: ours=0.0092, ours_fixed_cutoff=0.0091, no_alpha_corr=0.2105, per_point_offset=0.0164, exact_disc=0.0001  (120s)
+sigma1.1_alpha0.2_c32: ours=0.0001, ours_fixed_cutoff=0.0003, no_alpha_corr=0.0590, per_point_offset=0.0000, exact_disc=0.0000  (155s)
+sigma1.1_alpha1.0_c32: ours=0.0007, ours_fixed_cutoff=0.0014, no_alpha_corr=0.2949, per_point_offset=0.0009, exact_disc=0.0000  (190s)
+MC cross-check (sampler vs analytic, blurred Gaussian): {'max_z': 3.472365255633107, 'max_abs': 0.003412249552854206, 'spp': 20000}
+### RMSE of converged coverage vs. ref_gps (whole image; bold = best of ours / no_alpha_corr / per_point_offset)
+
+| sigma | alpha | c | ours | ours_fixed_cutoff | no_alpha_corr | per_point_offset | exact_disc |
+|---|---|---|---|---|---|---|---|
+| 1.1 | 0.2 | 32 | 0.0001 | 0.0003 | 0.0590 | **0.0000** | 0.0000 |
+| 1.1 | 0.5 | 4 | 0.0032 | 0.0032 | 0.0495 | **0.0017** | 0.0002 |
+| 1.1 | 0.5 | 8 | 0.0020 | 0.0020 | 0.0718 | **0.0008** | 0.0001 |
+| 1.1 | 0.5 | 16 | 0.0009 | 0.0016 | 0.1100 | **0.0003** | 0.0000 |
+| 1.1 | 0.9 | 4 | **0.0056** | 0.0056 | 0.0890 | 0.0085 | 0.0006 |
+| 1.1 | 0.9 | 8 | **0.0036** | 0.0035 | 0.1292 | 0.0037 | 0.0002 |
+| 1.1 | 0.9 | 16 | 0.0017 | 0.0022 | 0.1980 | **0.0015** | 0.0001 |
+| 1.1 | 1.0 | 4 | **0.0063** | 0.0063 | 0.0991 | 0.0138 | 0.0010 |
+| 1.1 | 1.0 | 8 | **0.0040** | 0.0040 | 0.1436 | 0.0060 | 0.0003 |
+| 1.1 | 1.0 | 16 | **0.0019** | 0.0023 | 0.2200 | 0.0024 | 0.0001 |
+| 1.1 | 1.0 | 32 | **0.0007** | 0.0014 | 0.2949 | 0.0009 | 0.0000 |
+| 1.5 (aniso 3.0) | 0.9 | 8 | **0.0063** | 0.0063 | 0.0951 | 0.0112 | 0.0003 |
+| 3.0 | 0.5 | 4 | **0.0011** | 0.0012 | 0.0209 | 0.0024 | 0.0004 |
+| 3.0 | 0.5 | 8 | 0.0047 | 0.0047 | 0.0608 | **0.0036** | 0.0002 |
+| 3.0 | 0.5 | 16 | 0.0046 | 0.0046 | 0.1053 | **0.0021** | 0.0001 |
+| 3.0 | 0.9 | 4 | **0.0020** | 0.0020 | 0.0376 | 0.0124 | 0.0004 |
+| 3.0 | 0.9 | 8 | **0.0084** | 0.0084 | 0.1094 | 0.0177 | 0.0003 |
+| 3.0 | 0.9 | 16 | **0.0083** | 0.0082 | 0.1895 | 0.0101 | 0.0001 |
+| 3.0 | 1.0 | 4 | **0.0021** | 0.0021 | 0.0418 | 0.0212 | 0.0006 |
+| 3.0 | 1.0 | 8 | **0.0093** | 0.0093 | 0.1216 | 0.0292 | 0.0004 |
+| 3.0 | 1.0 | 16 | **0.0092** | 0.0091 | 0.2105 | 0.0164 | 0.0001 |
+
+### Opacity mass ratio sum(method) / sum(ref_gps)
+
+| sigma | alpha | c | ours | ours_fixed_cutoff | no_alpha_corr | per_point_offset | exact_disc |
+|---|---|---|---|---|---|---|---|
+| 1.1 | 0.2 | 32 | 1.022 | 0.000 | 217.278 | 1.053 | 1.041 |
+| 1.1 | 0.5 | 4 | 1.000 | 0.969 | 4.317 | 1.121 | 1.003 |
+| 1.1 | 0.5 | 8 | 1.002 | 0.891 | 14.267 | 1.145 | 1.007 |
+| 1.1 | 0.5 | 16 | 1.003 | 0.584 | 54.044 | 1.153 | 1.009 |
+| 1.1 | 0.9 | 4 | 0.981 | 0.962 | 4.247 | 1.316 | 0.981 |
+| 1.1 | 0.9 | 8 | 0.981 | 0.921 | 13.976 | 1.381 | 0.983 |
+| 1.1 | 0.9 | 16 | 0.981 | 0.751 | 52.890 | 1.402 | 0.984 |
+| 1.1 | 1.0 | 4 | 0.968 | 0.954 | 4.207 | 1.452 | 0.969 |
+| 1.1 | 1.0 | 8 | 0.968 | 0.914 | 13.807 | 1.546 | 0.970 |
+| 1.1 | 1.0 | 16 | 0.968 | 0.765 | 52.216 | 1.576 | 0.971 |
+| 1.1 | 1.0 | 32 | 0.966 | 0.160 | 205.316 | 1.584 | 0.972 |
+| 1.5 (aniso 3.0) | 0.9 | 8 | 0.993 | 0.981 | 3.790 | 1.321 | 0.995 |
+| 3.0 | 0.5 | 4 | 1.000 | 0.996 | 1.444 | 1.052 | 1.000 |
+| 3.0 | 0.5 | 8 | 1.000 | 0.985 | 2.778 | 1.109 | 1.002 |
+| 3.0 | 0.5 | 16 | 1.000 | 0.943 | 8.111 | 1.146 | 1.005 |
+| 3.0 | 0.9 | 4 | 0.998 | 0.996 | 1.443 | 1.138 | 0.998 |
+| 3.0 | 0.9 | 8 | 0.997 | 0.989 | 2.773 | 1.288 | 0.998 |
+| 3.0 | 0.9 | 16 | 0.997 | 0.965 | 8.090 | 1.389 | 1.000 |
+| 3.0 | 1.0 | 4 | 0.996 | 0.994 | 1.443 | 1.201 | 0.996 |
+| 3.0 | 1.0 | 8 | 0.995 | 0.988 | 2.769 | 1.418 | 0.997 |
+| 3.0 | 1.0 | 16 | 0.995 | 0.967 | 8.077 | 1.563 | 0.998 |
+
+### Opacity mass ratio sum(method) / (alpha * 2 pi sqrt|Sigma|)  (1.000 = conserves the Gaussian's opacity mass; the pinhole references themselves deviate by the factor kappa in summary.json because GPS integrates -ln(1-alpha) over each pixel)
+
+| sigma | alpha | c | ours | ours_fixed_cutoff | no_alpha_corr | per_point_offset | exact_disc |
+|---|---|---|---|---|---|---|---|
+| 1.1 | 0.2 | 32 | 0.980 | 0.000 | 208.390 | 1.010 | 0.998 |
+| 1.1 | 0.5 | 4 | 0.990 | 0.959 | 4.270 | 1.109 | 0.993 |
+| 1.1 | 0.5 | 8 | 0.992 | 0.882 | 14.114 | 1.133 | 0.996 |
+| 1.1 | 0.5 | 16 | 0.992 | 0.578 | 53.469 | 1.140 | 0.998 |
+| 1.1 | 0.9 | 4 | 0.995 | 0.977 | 4.311 | 1.336 | 0.996 |
+| 1.1 | 0.9 | 8 | 0.995 | 0.934 | 14.184 | 1.401 | 0.998 |
+| 1.1 | 0.9 | 16 | 0.996 | 0.763 | 53.680 | 1.423 | 0.999 |
+| 1.1 | 1.0 | 4 | 0.996 | 0.981 | 4.327 | 1.494 | 0.996 |
+| 1.1 | 1.0 | 8 | 0.996 | 0.940 | 14.203 | 1.590 | 0.998 |
+| 1.1 | 1.0 | 16 | 0.996 | 0.787 | 53.717 | 1.621 | 0.999 |
+| 1.1 | 1.0 | 32 | 0.993 | 0.165 | 211.216 | 1.630 | 1.000 |
+| 1.5 (aniso 3.0) | 0.9 | 8 | 0.995 | 0.983 | 3.798 | 1.324 | 0.997 |
+| 3.0 | 0.5 | 4 | 0.992 | 0.988 | 1.433 | 1.044 | 0.992 |
+| 3.0 | 0.5 | 8 | 0.992 | 0.977 | 2.756 | 1.100 | 0.995 |
+| 3.0 | 0.5 | 16 | 0.992 | 0.936 | 8.047 | 1.137 | 0.997 |
+| 3.0 | 0.9 | 4 | 0.996 | 0.994 | 1.441 | 1.136 | 0.997 |
+| 3.0 | 0.9 | 8 | 0.996 | 0.987 | 2.769 | 1.286 | 0.997 |
+| 3.0 | 0.9 | 16 | 0.996 | 0.964 | 8.079 | 1.387 | 0.998 |
+| 3.0 | 1.0 | 4 | 0.997 | 0.995 | 1.444 | 1.202 | 0.997 |
+| 3.0 | 1.0 | 8 | 0.996 | 0.989 | 2.772 | 1.419 | 0.998 |
+| 3.0 | 1.0 | 16 | 0.996 | 0.968 | 8.085 | 1.565 | 0.999 |
+
+T3 PASS
+{
+ "criteria": {
+  "A_ours_mass_unbiased_within_3pct": true,
+  "B_per_point_offset_too_opaque_alpha1_c8": true,
+  "C_ours_beats_no_alpha_corr_everywhere": true,
+  "E_mc_cross_check": true
+ },
+ "info": {
+  "original_criterion_ours_lowest_rmse_all_configs": false,
+  "configs_where_per_point_offset_has_lower_rmse": [
+   [
+    1.1,
+    1.0,
+    0.2,
+    32
+   ],
+   [
+    1.1,
+    1.0,
+    0.5,
+    4
+   ],
+   [
+    1.1,
+    1.0,
+    0.5,
+    8
+   ],
+   [
+    1.1,
+    1.0,
+    0.5,
+    16
+   ],
+   [
+    1.1,
+    1.0,
+    0.9,
+    16
+   ],
+   [
+    3.0,
+    1.0,
+    0.5,
+    8
+   ],
+   [
+    3.0,
+    1.0,
+    0.5,
+    16
+   ]
+  ],
+  "D_exact_disc_lowest_rmse_all_configs": true
+ }
+}

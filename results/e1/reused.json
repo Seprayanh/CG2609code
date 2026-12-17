@@ -1,0 +1,23 @@
+{
+ "e1_interleave_bicycle_c000_pinhole": "/data/guanchenhao/gps_dof/Graphics/runs/t4_dof_bicycle/ref/t4_dof_bicycle_c000_pinhole.pfm",
+ "e1_interleave_bicycle_c000_dof4": "/data/guanchenhao/gps_dof/Graphics/runs/t4_dof_bicycle/ref/t4_dof_bicycle_c000_dof4.pfm",
+ "e1_interleave_bicycle_c000_dof8": "/data/guanchenhao/gps_dof/Graphics/runs/t4_dof_bicycle/ref/t4_dof_bicycle_c000_dof8.pfm",
+ "e1_interleave_bicycle_c000_dof16": "/data/guanchenhao/gps_dof/Graphics/runs/t4_dof_bicycle/ref/t4_dof_bicycle_c000_dof16.pfm",
+ "e1_interleave_bicycle_c000_mbcam16": "/dev/shm/gpsdof/runs/mb_ablation_bicycle/ref/mb_ablation_bicycle_c000_mbcam16.pfm",
+ "e1_interleave_bicycle_c000_mbcam48": "/dev/shm/gpsdof/runs/mb_ablation_bicycle/ref/mb_ablation_bicycle_c000_mbcam48.pfm",
+ "e1_interleave_bicycle_c000_mbobj32": "/dev/shm/gpsdof/runs/mb_ablation_bicycle/ref/mb_ablation_bicycle_c000_mbobj32.pfm",
+ "e1_interleave_bicycle_c050_pinhole": "/data/guanchenhao/gps_dof/Graphics/runs/t4_dof_bicycle/ref/t4_dof_bicycle_c050_pinhole.pfm",
+ "e1_interleave_bicycle_c050_dof4": "/data/guanchenhao/gps_dof/Graphics/runs/t4_dof_bicycle/ref/t4_dof_bicycle_c050_dof4.pfm",
+ "e1_interleave_bicycle_c050_dof8": "/data/guanchenhao/gps_dof/Graphics/runs/t4_dof_bicycle/ref/t4_dof_bicycle_c050_dof8.pfm",
+ "e1_interleave_bicycle_c050_dof16": "/data/guanchenhao/gps_dof/Graphics/runs/t4_dof_bicycle/ref/t4_dof_bicycle_c050_dof16.pfm",
+ "e1_interleave_bicycle_c050_mbcam16": "/dev/shm/gpsdof/runs/mb_ablation_bicycle/ref/mb_ablation_bicycle_c050_mbcam16.pfm",
+ "e1_interleave_bicycle_c050_mbcam48": "/dev/shm/gpsdof/runs/mb_ablation_bicycle/ref/mb_ablation_bicycle_c050_mbcam48.pfm",
+ "e1_interleave_bicycle_c050_mbobj32": "/dev/shm/gpsdof/runs/mb_ablation_bicycle/ref/mb_ablation_bicycle_c050_mbobj32.pfm",
+ "e1_interleave_bicycle_c100_pinhole": "/data/guanchenhao/gps_dof/Graphics/runs/t4_dof_bicycle/ref/t4_dof_bicycle_c100_pinhole.pfm",
+ "e1_interleave_bicycle_c100_dof4": "/data/guanchenhao/gps_dof/Graphics/runs/t4_dof_bicycle/ref/t4_dof_bicycle_c100_dof4.pfm",
+ "e1_interleave_bicycle_c100_dof8": "/data/guanchenhao/gps_dof/Graphics/runs/t4_dof_bicycle/ref/t4_dof_bicycle_c100_dof8.pfm",
+ "e1_interleave_bicycle_c100_dof16": "/data/guanchenhao/gps_dof/Graphics/runs/t4_dof_bicycle/ref/t4_dof_bicycle_c100_dof16.pfm",
+ "e1_interleave_bicycle_c100_mbcam16": "/dev/shm/gpsdof/runs/mb_ablation_bicycle/ref/mb_ablation_bicycle_c100_mbcam16.pfm",
+ "e1_interleave_bicycle_c100_mbcam48": "/dev/shm/gpsdof/runs/mb_ablation_bicycle/ref/mb_ablation_bicycle_c100_mbcam48.pfm",
+ "e1_interleave_bicycle_c100_mbobj32": "/dev/shm/gpsdof/runs/mb_ablation_bicycle/ref/mb_ablation_bicycle_c100_mbobj32.pfm"
+}

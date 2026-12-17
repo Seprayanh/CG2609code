@@ -1,0 +1,33 @@
+# Main table, extra rows: GPS-based methods at 256 and 1024 accumulated frames.
+# Run: python eval/run_eval.py eval/configs/e8_quality_frames.yaml --reference-from runs/e8_baselines_quality
+name: e8_quality_frames
+scene: {model_path: data/models/bicycle, width: 1920}
+cameras: [0, 50, 100]
+resources: {gps_gb: 10, ref_gb: 8}
+gps:
+  samples_per_pixel: 1
+  supersampling_factor: 2
+  frames: [256, 1024]
+  warmup_frames: 4
+  occlusion_culling: false
+  hierarchical_culling: true
+reference: {samples: 256, checkpoints: [32, 64, 128, 256]}
+reference_from: [runs/e8_baselines_quality]
+effects:
+  - {name: pinhole}
+  - name: dof16
+    dof: {focus: auto, coc_px: 16, at_depth_factor: 3.0, coc_max_px: 0}
+  - name: mbcam48
+    motion: {camera_shift_px: 48, motion_max_px: 0}
+    reference_samples: 128
+crops:
+  - {name: backrest, camera: 50, rect: [390, 900, 1620, 1260]}
+  - {name: white_object, camera: 50, rect: [945, 840, 1365, 975]}
+  - {name: bike_frame, camera: 0, rect: [585, 270, 1230, 735]}
+methods:
+  - {name: gps_pinhole, method: pinhole}
+  - {name: moment, method: moment}
+  - {name: r2, method: interleaved, interleave: 2}
+  - {name: r4, method: interleaved, interleave: 4}
+variants:
+  - {name: ours}

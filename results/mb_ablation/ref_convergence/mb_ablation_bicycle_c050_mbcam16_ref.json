@@ -1,0 +1,12 @@
+{
+  "name": "mb_ablation_bicycle_c050_mbcam16",
+  "samples": 128,
+  "sampler": "sobol",
+  "backend": "gsplat",
+  "linear_average": false,
+  "psnr_n32_vs_n128": 55.1502143595533,
+  "psnr_n128_vs_n128": Infinity,
+  "psnr_checkpoints": {
+    "32_vs_128": 55.1502143595533
+  }
+}

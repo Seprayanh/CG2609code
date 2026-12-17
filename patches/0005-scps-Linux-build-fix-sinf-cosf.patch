@@ -1,0 +1,27 @@
+From 060606391a1f4aedda0b1629b5f47af70553942d Mon Sep 17 00:00:00 2001
+From: scps <scps@localhost>
+Date: Thu, 17 Dec 2026 14:35:36 +0000
+Subject: [PATCH 5/5] scps: Linux build fix (sinf/cosf)
+
+---
+ src/core/gaussians/gaussian_types.cuh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/core/gaussians/gaussian_types.cuh b/src/core/gaussians/gaussian_types.cuh
+index 027a646..52d70f9 100644
+--- a/src/core/gaussians/gaussian_types.cuh
++++ b/src/core/gaussians/gaussian_types.cuh
+@@ -227,8 +227,8 @@ glm::vec4 quat_iem(const glm::vec3 v)
+ 	// host path
+ 	float t = 1.0f / std::sqrt(d + M_EPS);
+ 	float a = HALF_PI * t * d;
+-	float s = std::sinf(a);
+-	float c = std::cosf(a);
++	float s = sinf(a);
++	float c = cosf(a);
+ #endif
+ 	float k = s * t;
+ 	return glm::vec4(k * v, c);
+-- 
+2.43.0
+

@@ -1,0 +1,75 @@
+# Main comparison table: all baselines and SCPS, quality (bicycle, cameras 0/50/100) and speed (x1-x16, truck).
+# Run: python eval/run_eval.py eval/configs/e8_baselines.yaml --scene quality
+name: e8_baselines
+scene: {model_path: data/synthetic/bicycle_dc_x1, width: 1920}
+cameras: {every: 25, max: 8}
+resources: {gps_gb: 10, gsplat_gb: 10}
+timing_rows: true
+gps:
+  samples_per_pixel: 1
+  supersampling_factor: 2
+  frames: [32]
+  warmup_frames: 8
+  occlusion_culling: false
+  hierarchical_culling: true
+  save_png: false
+reference: {samples: 1}
+effects:
+  - {name: pinhole}
+  - name: dof16
+    dof: {focus: auto, coc_px: 16, at_depth_factor: 3.0, coc_max_px: 0}
+  - name: mbcam48
+    motion: {camera_shift_px: 48, motion_max_px: 0}
+    reference_samples: 128
+methods:
+  - {name: gps_pinhole, method: pinhole}                # row: GPS pinhole
+  - {name: moment, method: moment}                      # row: GPS + v1 moment matching
+  - {name: r2, method: interleaved, interleave: 2}      # row: SCPS R=2 (ours)
+  - {name: r4, method: interleaved, interleave: 4}      # row: SCPS R=4
+gsplat_time:
+  rows:
+    - {name: gs_pinhole, mode: pinhole}
+    - {name: accum16, mode: accum, samples: 16}
+    - {name: accum64, mode: accum, samples: 64}
+    - {name: dofgs, mode: dofgs}
+variants:
+  - {name: ours}
+scenes:
+  - tag: quality
+    model_path: data/models/bicycle
+    config:
+      cameras: [0, 50, 100]
+      resources: {gps_gb: 10, ref_gb: 8}
+      timing_rows: false
+      gsplat_time: null
+      gps:
+        samples_per_pixel: 1
+        supersampling_factor: 2
+        frames: [64]
+        warmup_frames: 4
+        occlusion_culling: false
+        hierarchical_culling: true
+      reference: {samples: 256, checkpoints: [32, 64, 128, 256]}
+      reference_from: [runs/e1_interleave_bicycle, runs/e3_multilayer_bias, runs/t4_dof_bicycle,
+                       runs/mb_ablation_bicycle]
+      effects:
+        - {name: pinhole}
+        - name: dof16
+          dof: {focus: auto, coc_px: 16, at_depth_factor: 3.0, coc_max_px: 0}
+        - name: mbcam48
+          motion: {camera_shift_px: 48, motion_max_px: 0}
+          reference_samples: 128
+      crops:
+        - {name: backrest, camera: 50, rect: [390, 900, 1620, 1260]}
+        - {name: white_object, camera: 50, rect: [945, 840, 1365, 975]}
+        - {name: bike_frame, camera: 0, rect: [585, 270, 1230, 735]}
+      baselines:
+        - {name: gs_pinhole, from_effect: pinhole, effects: [dof16, mbcam48]}       # row: 3DGS pinhole
+        - {name: accum64, from_reference: {checkpoint: 64}, effects: [dof16, mbcam48]}  # row: accumulation buffer N=64
+        - {name: dofgs, script: dofgs_gsplat, effects: [dof16, mbcam48]}            # row: 3DGS + DOF-GS-style CoC
+        - {name: postdof, script: postprocess_dof, effects: [dof16], color_from_method: gps_pinhole}  # row: GPS + post-process DoF
+  - {tag: x1, model_path: data/synthetic/bicycle_dc_x1, resources: {gps_gb: 10, gsplat_gb: 10}}
+  - {tag: x4, model_path: data/synthetic/bicycle_dc_x4, resources: {gps_gb: 20, gsplat_gb: 20}}
+  - {tag: x9, model_path: data/synthetic/bicycle_dc_x9, resources: {gps_gb: 35, gsplat_gb: 35}}
+  - {tag: x16, model_path: data/synthetic/bicycle_dc_x16, resources: {gps_gb: 55, gsplat_gb: 55}}
+  - {tag: truck, model_path: data/models/truck, resources: {gps_gb: 10, gsplat_gb: 10}}

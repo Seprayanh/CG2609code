@@ -1,0 +1,839 @@
+[
+ {
+  "effect": "dof16",
+  "crop": "backrest",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.005975982353978955,
+  "rmse": 0.023860031158405022,
+  "lum_bias": -0.005861331646453696
+ },
+ {
+  "effect": "dof16",
+  "crop": "backrest",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.005890451271265147,
+  "rmse": 0.01836809658787289,
+  "lum_bias": -0.005970492699110929
+ },
+ {
+  "effect": "dof16",
+  "crop": "backrest",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.0058894178471495745,
+  "rmse": 0.018692578515456082,
+  "lum_bias": -0.005971048735915012
+ },
+ {
+  "effect": "dof16",
+  "crop": "backrest",
+  "method": "moment",
+  "frames": 64,
+  "bias": 0.008268943892880765,
+  "rmse": 0.12121644931658015,
+  "lum_bias": 0.003635853616282968
+ },
+ {
+  "effect": "dof16",
+  "crop": "backrest",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.005900585165332013,
+  "rmse": 0.017503812002594217,
+  "lum_bias": -0.006011169550361982
+ },
+ {
+  "effect": "dof16",
+  "crop": "bike_frame",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.002416497977657347,
+  "rmse": 0.020991360043481726,
+  "lum_bias": -0.0025437135904916685
+ },
+ {
+  "effect": "dof16",
+  "crop": "bike_frame",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.002693889418841551,
+  "rmse": 0.017000885408476878,
+  "lum_bias": -0.002869470130632474
+ },
+ {
+  "effect": "dof16",
+  "crop": "bike_frame",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.0025628138512417686,
+  "rmse": 0.019668419362434332,
+  "lum_bias": -0.0027208402704635266
+ },
+ {
+  "effect": "dof16",
+  "crop": "bike_frame",
+  "method": "moment",
+  "frames": 64,
+  "bias": 0.04512493895739462,
+  "rmse": 0.11325500560537807,
+  "lum_bias": 0.04429522525569051
+ },
+ {
+  "effect": "dof16",
+  "crop": "bike_frame",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.002613897577335125,
+  "rmse": 0.01513466921166274,
+  "lum_bias": -0.002777090006455083
+ },
+ {
+  "effect": "dof16",
+  "crop": "white_object",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.014153509452514161,
+  "rmse": 0.030459922527991866,
+  "lum_bias": -0.014326771200454568
+ },
+ {
+  "effect": "dof16",
+  "crop": "white_object",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.007376998841328911,
+  "rmse": 0.019169693326029066,
+  "lum_bias": -0.007717393250930442
+ },
+ {
+  "effect": "dof16",
+  "crop": "white_object",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.008230103130163795,
+  "rmse": 0.020453470372023077,
+  "lum_bias": -0.008560476038752818
+ },
+ {
+  "effect": "dof16",
+  "crop": "white_object",
+  "method": "moment",
+  "frames": 64,
+  "bias": 0.25294492094153903,
+  "rmse": 0.3143973946755628,
+  "lum_bias": 0.24392019790904634
+ },
+ {
+  "effect": "dof16",
+  "crop": "white_object",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.008176139913376712,
+  "rmse": 0.01835841985596293,
+  "lum_bias": -0.008506493505802641
+ },
+ {
+  "effect": "dof4",
+  "crop": "backrest",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.004850907479654728,
+  "rmse": 0.01780412715538465,
+  "lum_bias": -0.004934341462496015
+ },
+ {
+  "effect": "dof4",
+  "crop": "backrest",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.004792366086681536,
+  "rmse": 0.015198452532905533,
+  "lum_bias": -0.004845913880715549
+ },
+ {
+  "effect": "dof4",
+  "crop": "backrest",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.004737471167475027,
+  "rmse": 0.016308447236244396,
+  "lum_bias": -0.004836750848502453
+ },
+ {
+  "effect": "dof4",
+  "crop": "backrest",
+  "method": "moment",
+  "frames": 64,
+  "bias": -0.0011690675853852557,
+  "rmse": 0.09071171024741596,
+  "lum_bias": -0.004182509431795084
+ },
+ {
+  "effect": "dof4",
+  "crop": "backrest",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.004794886841714098,
+  "rmse": 0.01331878075528778,
+  "lum_bias": -0.004872053701212599
+ },
+ {
+  "effect": "dof4",
+  "crop": "bike_frame",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.002585654368954845,
+  "rmse": 0.017255794018040404,
+  "lum_bias": -0.0027413157100788753
+ },
+ {
+  "effect": "dof4",
+  "crop": "bike_frame",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.0025983999886604273,
+  "rmse": 0.01589577800287051,
+  "lum_bias": -0.002759445874718597
+ },
+ {
+  "effect": "dof4",
+  "crop": "bike_frame",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.002663843431572782,
+  "rmse": 0.016910786841024532,
+  "lum_bias": -0.0028286961948861696
+ },
+ {
+  "effect": "dof4",
+  "crop": "bike_frame",
+  "method": "moment",
+  "frames": 64,
+  "bias": 0.006492149347242178,
+  "rmse": 0.033691419802745357,
+  "lum_bias": 0.006270633740757464
+ },
+ {
+  "effect": "dof4",
+  "crop": "bike_frame",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.0027075535933343527,
+  "rmse": 0.015938603590616756,
+  "lum_bias": -0.002872780340748433
+ },
+ {
+  "effect": "dof4",
+  "crop": "white_object",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.008150316292178028,
+  "rmse": 0.020830811162160047,
+  "lum_bias": -0.00847862482924494
+ },
+ {
+  "effect": "dof4",
+  "crop": "white_object",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.008566469047130959,
+  "rmse": 0.018954247148264446,
+  "lum_bias": -0.00888114155691638
+ },
+ {
+  "effect": "dof4",
+  "crop": "white_object",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.00722284297498796,
+  "rmse": 0.01922810938107946,
+  "lum_bias": -0.007571842270642873
+ },
+ {
+  "effect": "dof4",
+  "crop": "white_object",
+  "method": "moment",
+  "frames": 64,
+  "bias": 0.06766892978566744,
+  "rmse": 0.1721353774651696,
+  "lum_bias": 0.06442558587372949
+ },
+ {
+  "effect": "dof4",
+  "crop": "white_object",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.007457214234553405,
+  "rmse": 0.01685941618151494,
+  "lum_bias": -0.007797722948513814
+ },
+ {
+  "effect": "dof8",
+  "crop": "backrest",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.004686008028992281,
+  "rmse": 0.02269236115300791,
+  "lum_bias": -0.004723946331079483
+ },
+ {
+  "effect": "dof8",
+  "crop": "backrest",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.004750122929739131,
+  "rmse": 0.014960459686049291,
+  "lum_bias": -0.004846031782262691
+ },
+ {
+  "effect": "dof8",
+  "crop": "backrest",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.004804554325593644,
+  "rmse": 0.0152166885754294,
+  "lum_bias": -0.004911288964354002
+ },
+ {
+  "effect": "dof8",
+  "crop": "backrest",
+  "method": "moment",
+  "frames": 64,
+  "bias": 0.005933926969686553,
+  "rmse": 0.10857175733063361,
+  "lum_bias": 0.002200505512489703
+ },
+ {
+  "effect": "dof8",
+  "crop": "backrest",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.004849055654037541,
+  "rmse": 0.014423886290547614,
+  "lum_bias": -0.004935093934881083
+ },
+ {
+  "effect": "dof8",
+  "crop": "bike_frame",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.002553546052052546,
+  "rmse": 0.0194073139970926,
+  "lum_bias": -0.0027083364651147284
+ },
+ {
+  "effect": "dof8",
+  "crop": "bike_frame",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.0025765409276147333,
+  "rmse": 0.016019933190382165,
+  "lum_bias": -0.002729853551362904
+ },
+ {
+  "effect": "dof8",
+  "crop": "bike_frame",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.0026860639350131943,
+  "rmse": 0.020141100483320667,
+  "lum_bias": -0.0028546582092916846
+ },
+ {
+  "effect": "dof8",
+  "crop": "bike_frame",
+  "method": "moment",
+  "frames": 64,
+  "bias": 0.019845648048651715,
+  "rmse": 0.06550695401232634,
+  "lum_bias": 0.01945525643927496
+ },
+ {
+  "effect": "dof8",
+  "crop": "bike_frame",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.002583406739973412,
+  "rmse": 0.01514348128120668,
+  "lum_bias": -0.0027470949624624095
+ },
+ {
+  "effect": "dof8",
+  "crop": "white_object",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.010499733583558173,
+  "rmse": 0.024165967517224368,
+  "lum_bias": -0.010779355213880248
+ },
+ {
+  "effect": "dof8",
+  "crop": "white_object",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.007203351692326678,
+  "rmse": 0.01813284951170129,
+  "lum_bias": -0.0075537751522872405
+ },
+ {
+  "effect": "dof8",
+  "crop": "white_object",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.0073305563737409984,
+  "rmse": 0.018200426952427833,
+  "lum_bias": -0.007668300442185146
+ },
+ {
+  "effect": "dof8",
+  "crop": "white_object",
+  "method": "moment",
+  "frames": 64,
+  "bias": 0.15101607717912008,
+  "rmse": 0.2489952147467319,
+  "lum_bias": 0.14517055411304072
+ },
+ {
+  "effect": "dof8",
+  "crop": "white_object",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.008179919618997134,
+  "rmse": 0.01749633732005108,
+  "lum_bias": -0.008500803894988114
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "backrest",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.004856904703721908,
+  "rmse": 0.017535557380231718,
+  "lum_bias": -0.004930552395385156
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "backrest",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.004771306748112223,
+  "rmse": 0.014075141023691376,
+  "lum_bias": -0.004838952772569308
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "backrest",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.004802412564658162,
+  "rmse": 0.01411666841330227,
+  "lum_bias": -0.00486650186313269
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "backrest",
+  "method": "moment",
+  "frames": 64,
+  "bias": 0.006848976149151042,
+  "rmse": 0.08409427517590971,
+  "lum_bias": 0.00588667591561804
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "backrest",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.004779201439372257,
+  "rmse": 0.01361158100940374,
+  "lum_bias": -0.004846914213588481
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "bike_frame",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.002792953580170965,
+  "rmse": 0.021555692073046646,
+  "lum_bias": -0.002981475921810511
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "bike_frame",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.0028367260170973755,
+  "rmse": 0.015931831077999788,
+  "lum_bias": -0.0030325748991241797
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "bike_frame",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.0027704199410956143,
+  "rmse": 0.018527890350136682,
+  "lum_bias": -0.0029626183502547143
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "bike_frame",
+  "method": "moment",
+  "frames": 64,
+  "bias": 0.05103556075032594,
+  "rmse": 0.13356060097313988,
+  "lum_bias": 0.05058512198419603
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "bike_frame",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.002762545314507868,
+  "rmse": 0.01563930013717407,
+  "lum_bias": -0.002952497341780737
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "white_object",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.0076551656280783855,
+  "rmse": 0.021865314508358765,
+  "lum_bias": -0.008044561598555376
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "white_object",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.006980828483978276,
+  "rmse": 0.016568600944583404,
+  "lum_bias": -0.007383626740397626
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "white_object",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.006997205945424985,
+  "rmse": 0.016662043493605436,
+  "lum_bias": -0.007405291322462806
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "white_object",
+  "method": "moment",
+  "frames": 64,
+  "bias": 0.026768808094527287,
+  "rmse": 0.08894563281503164,
+  "lum_bias": 0.024935190046699918
+ },
+ {
+  "effect": "mbcam16",
+  "crop": "white_object",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.0070502313194924565,
+  "rmse": 0.016094216228395214,
+  "lum_bias": -0.007465331847774458
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "backrest",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.0050789542496989595,
+  "rmse": 0.018085216823304936,
+  "lum_bias": -0.005157457850318659
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "backrest",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.005267624672878342,
+  "rmse": 0.015796538146063136,
+  "lum_bias": -0.005320295886336929
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "backrest",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.005265245637496416,
+  "rmse": 0.016397396879777416,
+  "lum_bias": -0.005321325380488372
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "backrest",
+  "method": "moment",
+  "frames": 64,
+  "bias": 0.02015896326788241,
+  "rmse": 0.13100655874637568,
+  "lum_bias": 0.018239378768330233
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "backrest",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.0052316875179105144,
+  "rmse": 0.0147114788451256,
+  "lum_bias": -0.005287056463458906
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "bike_frame",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.0023202203469601056,
+  "rmse": 0.03219905947783291,
+  "lum_bias": -0.0025216021612600808
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "bike_frame",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.0026055573683152057,
+  "rmse": 0.01625464490945568,
+  "lum_bias": -0.00282406944671295
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "bike_frame",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.0026367353130188785,
+  "rmse": 0.018932230724560267,
+  "lum_bias": -0.00285612665265476
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "bike_frame",
+  "method": "moment",
+  "frames": 64,
+  "bias": 0.12906362885892722,
+  "rmse": 0.2438935138462109,
+  "lum_bias": 0.12813478880409201
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "bike_frame",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.0026511645020242665,
+  "rmse": 0.01534636501942903,
+  "lum_bias": -0.002872528215943184
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "white_object",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.0065960298152284574,
+  "rmse": 0.019614367808998855,
+  "lum_bias": -0.0072283658307021265
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "white_object",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.0075414832998757005,
+  "rmse": 0.017448266836786044,
+  "lum_bias": -0.008207954863880927
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "white_object",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.007517072287536522,
+  "rmse": 0.0177833945169465,
+  "lum_bias": -0.00816391659163898
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "white_object",
+  "method": "moment",
+  "frames": 64,
+  "bias": 0.07280922344303759,
+  "rmse": 0.13627333178619316,
+  "lum_bias": 0.0694047173618363
+ },
+ {
+  "effect": "mbcam48",
+  "crop": "white_object",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.007329595056195458,
+  "rmse": 0.015805549666546327,
+  "lum_bias": -0.007964214851267517
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "backrest",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.004713813177361719,
+  "rmse": 0.014516200667803182,
+  "lum_bias": -0.004798575676098163
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "backrest",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.004743437753827579,
+  "rmse": 0.014545553472396059,
+  "lum_bias": -0.004831111341345186
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "backrest",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.004724706474423324,
+  "rmse": 0.014516476116789016,
+  "lum_bias": -0.0048133447749672854
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "backrest",
+  "method": "moment",
+  "frames": 64,
+  "bias": -0.004758366276512601,
+  "rmse": 0.014553977228957361,
+  "lum_bias": -0.004847678505454382
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "backrest",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.00474267262638647,
+  "rmse": 0.014526995681207596,
+  "lum_bias": -0.004828168782748693
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "bike_frame",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.0026344023262675907,
+  "rmse": 0.019310843169125957,
+  "lum_bias": -0.0027966925830861153
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "bike_frame",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.002657318769467847,
+  "rmse": 0.01930138157530345,
+  "lum_bias": -0.0028199568956227264
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "bike_frame",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.0025680909193568848,
+  "rmse": 0.01937377490090012,
+  "lum_bias": -0.0027296279959157263
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "bike_frame",
+  "method": "moment",
+  "frames": 64,
+  "bias": -0.003233777651722324,
+  "rmse": 0.022130160042469583,
+  "lum_bias": -0.003412111381084038
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "bike_frame",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.0026437203007626292,
+  "rmse": 0.019353611255073812,
+  "lum_bias": -0.0028095897776614894
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "white_object",
+  "method": "r1",
+  "frames": 64,
+  "bias": -0.007061021687016154,
+  "rmse": 0.01728316203828685,
+  "lum_bias": -0.007408510395264251
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "white_object",
+  "method": "r2",
+  "frames": 64,
+  "bias": -0.007102170649977255,
+  "rmse": 0.01729594647640229,
+  "lum_bias": -0.007455897413134667
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "white_object",
+  "method": "r4",
+  "frames": 64,
+  "bias": -0.007076243287919288,
+  "rmse": 0.01728084099645233,
+  "lum_bias": -0.007432491161876853
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "white_object",
+  "method": "moment",
+  "frames": 64,
+  "bias": -0.0071065091993933495,
+  "rmse": 0.017268682692660353,
+  "lum_bias": -0.007454767322284512
+ },
+ {
+  "effect": "mbobj32",
+  "crop": "white_object",
+  "method": "r2_ld",
+  "frames": 64,
+  "bias": -0.007087429152037302,
+  "rmse": 0.017440885724149334,
+  "lum_bias": -0.007443701101601942
+ },
+ {
+  "effect": "pinhole",
+  "crop": "backrest",
+  "method": "default",
+  "frames": 64,
+  "bias": -0.0047471057055375795,
+  "rmse": 0.0145322597363629,
+  "lum_bias": -0.004836073260582624
+ },
+ {
+  "effect": "pinhole",
+  "crop": "bike_frame",
+  "method": "default",
+  "frames": 64,
+  "bias": -0.0026592341506684624,
+  "rmse": 0.019376587917102863,
+  "lum_bias": -0.002822083711927448
+ },
+ {
+  "effect": "pinhole",
+  "crop": "white_object",
+  "method": "default",
+  "frames": 64,
+  "bias": -0.007058092066711543,
+  "rmse": 0.017323268286554356,
+  "lum_bias": -0.007405233249958706
+ }
+]

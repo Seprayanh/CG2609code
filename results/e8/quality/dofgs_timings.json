@@ -1,0 +1,62 @@
+[
+ {
+  "name": "e8_baselines_quality_c000_dof16",
+  "ms_median": 9.656860493123531,
+  "n_gaussians": 6131954,
+  "dof": {
+   "aperture_radius": 0.06963433870422134,
+   "focus_distance": 5.213423689163706,
+   "coc_max_px": 0.0
+  },
+  "motion": false,
+  "peak_mem_mb": 2794.416015625
+ },
+ {
+  "name": "e8_baselines_quality_c000_mbcam48",
+  "ms_median": 11.312725953757763,
+  "n_gaussians": 6131954,
+  "dof": null,
+  "motion": true,
+  "peak_mem_mb": 3149.32763671875
+ },
+ {
+  "name": "e8_baselines_quality_c050_dof16",
+  "ms_median": 7.763531990349293,
+  "n_gaussians": 6131954,
+  "dof": {
+   "aperture_radius": 0.1765522867963429,
+   "focus_distance": 13.218218072978988,
+   "coc_max_px": 0.0
+  },
+  "motion": false,
+  "peak_mem_mb": 3149.32763671875
+ },
+ {
+  "name": "e8_baselines_quality_c050_mbcam48",
+  "ms_median": 8.69445875287056,
+  "n_gaussians": 6131954,
+  "dof": null,
+  "motion": true,
+  "peak_mem_mb": 3149.32763671875
+ },
+ {
+  "name": "e8_baselines_quality_c100_dof16",
+  "ms_median": 6.394043564796448,
+  "n_gaussians": 6131954,
+  "dof": {
+   "aperture_radius": 0.06038771989279232,
+   "focus_distance": 4.521142517931036,
+   "coc_max_px": 0.0
+  },
+  "motion": false,
+  "peak_mem_mb": 3149.32763671875
+ },
+ {
+  "name": "e8_baselines_quality_c100_mbcam48",
+  "ms_median": 8.371909148991108,
+  "n_gaussians": 6131954,
+  "dof": null,
+  "motion": true,
+  "peak_mem_mb": 3149.32763671875
+ }
+]

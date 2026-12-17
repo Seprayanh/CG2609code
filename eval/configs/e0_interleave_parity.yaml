@@ -1,0 +1,28 @@
+# Parity: SCPS with R=1 vs. the shared-sample estimator (plain GPS, one camera sample per frame).
+name: e0_interleave_parity
+scene: {model_path: data/models/bicycle, width: 1920}
+cameras: [0, 50]
+resources: {gps_gb: 10, ref_gb: 8}
+gps:
+  samples_per_pixel: 1
+  supersampling_factor: 2
+  frames: [64]
+  warmup_frames: 4
+  occlusion_culling: false
+  hierarchical_culling: false
+reference: {samples: 256, checkpoints: [32, 64, 128, 256]}
+reference_from: [runs/t4_dof_bicycle, runs/mb_ablation_bicycle]
+frame_sampler: random
+effects:
+  - {name: pinhole}
+  - name: dof16
+    dof: {focus: auto, coc_px: 16, at_depth_factor: 3.0, coc_max_px: 64}
+    cameras: [50]
+  - name: mbcam48
+    motion: {camera_shift_px: 48}
+    reference_samples: 128
+    cameras: [0]
+methods:
+  - {name: r1, method: interleaved, interleave: 1}
+variants:
+  - {name: ours}

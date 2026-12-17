@@ -1,0 +1,31 @@
+# Scaling: frame time of SCPS DoF / motion blur vs. scene size (6.1M-98.1M Gaussians).
+name: e4_scaling_v2
+scene: {model_path: data/synthetic/bicycle_dc_x1, width: 1920}
+scenes:
+  - {tag: x1, model_path: data/synthetic/bicycle_dc_x1, resources: {gps_gb: 10}}
+  - {tag: x4, model_path: data/synthetic/bicycle_dc_x4, resources: {gps_gb: 20}}
+  - {tag: x9, model_path: data/synthetic/bicycle_dc_x9, resources: {gps_gb: 35}}
+  - {tag: x16, model_path: data/synthetic/bicycle_dc_x16, resources: {gps_gb: 55}}
+  - {tag: truck, model_path: data/models/truck, resources: {gps_gb: 10}}
+cameras: {every: 25, max: 8}
+resources: {gps_gb: 10}
+gps:
+  samples_per_pixel: 1
+  supersampling_factor: 2
+  frames: [32]
+  warmup_frames: 8
+  occlusion_culling: false
+  hierarchical_culling: true
+reference: {samples: 1}
+effects:
+  - {name: pinhole}
+  - name: dof16
+    dof: {focus: auto, coc_px: 16, at_depth_factor: 3.0, coc_max_px: 0}
+  - name: mbcam48
+    motion: {camera_shift_px: 48, motion_max_px: 0}
+methods:
+  - {name: r2, method: interleaved, interleave: 2}
+  - {name: r4, method: interleaved, interleave: 4}
+  - {name: moment, method: moment}
+variants:
+  - {name: ours}

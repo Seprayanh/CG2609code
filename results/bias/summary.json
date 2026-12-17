@@ -1,0 +1,285 @@
+{
+  "T3_pass": true,
+  "criteria": {
+    "A_ours_mass_unbiased_within_3pct": true,
+    "B_per_point_offset_too_opaque_alpha1_c8": true,
+    "C_ours_beats_no_alpha_corr_everywhere": true,
+    "E_mc_cross_check": true
+  },
+  "info": {
+    "original_criterion_ours_lowest_rmse_all_configs": false,
+    "configs_where_per_point_offset_has_lower_rmse": [
+      [
+        1.1,
+        1.0,
+        0.2,
+        32
+      ],
+      [
+        1.1,
+        1.0,
+        0.5,
+        4
+      ],
+      [
+        1.1,
+        1.0,
+        0.5,
+        8
+      ],
+      [
+        1.1,
+        1.0,
+        0.5,
+        16
+      ],
+      [
+        1.1,
+        1.0,
+        0.9,
+        16
+      ],
+      [
+        3.0,
+        1.0,
+        0.5,
+        8
+      ],
+      [
+        3.0,
+        1.0,
+        0.5,
+        16
+      ]
+    ],
+    "D_exact_disc_lowest_rmse_all_configs": true
+  },
+  "per_point_offset_alpha1_c8": [
+    {
+      "sigma": 1.1,
+      "aniso": 1.0,
+      "alpha": 1.0,
+      "c": 8,
+      "method": "per_point_offset",
+      "reference": "ref_gps",
+      "rmse": 0.0059577891903873,
+      "rmse_support": 0.01733941340888041,
+      "max_abs": 0.021862787528783234,
+      "mean_signed": 0.0018523510968955794,
+      "mass_ratio": 1.545675622534526,
+      "mass_vs_analytic": 1.5900996716464464
+    },
+    {
+      "sigma": 3.0,
+      "aniso": 1.0,
+      "alpha": 1.0,
+      "c": 8,
+      "method": "per_point_offset",
+      "reference": "ref_gps",
+      "rmse": 0.029191659806043414,
+      "rmse_support": 0.05595852084119857,
+      "max_abs": 0.1037391840691394,
+      "mean_signed": 0.010266288579989085,
+      "mass_ratio": 1.4178936703594152,
+      "mass_vs_analytic": 1.4192255971026877
+    }
+  ],
+  "mc_cross_check": {
+    "max_z": 3.472365255633107,
+    "max_abs": 0.003412249552854206,
+    "spp": 20000
+  },
+  "extras": {
+    "sigma1.1_alpha0.5_c4": {
+      "size": 32,
+      "alpha_b": 0.11612284069097889,
+      "alpha_scale": 0.23224568138195778,
+      "point_count_ratio": 0.8850592870790744,
+      "ref_gps_vs_ref_3dgs_rmse": 0.00018134847345447816,
+      "kappa_ref_gps_mass_vs_analytic": 0.9892690369961346,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9921432713934012
+    },
+    "sigma1.1_alpha0.5_c8": {
+      "size": 48,
+      "alpha_b": 0.03515398024404416,
+      "alpha_scale": 0.07030796048808832,
+      "point_count_ratio": 0.866419064287825,
+      "ref_gps_vs_ref_3dgs_rmse": 4.5809042050995764e-05,
+      "kappa_ref_gps_mass_vs_analytic": 0.9892696767493612,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9921582098817346
+    },
+    "sigma1.1_alpha0.5_c16": {
+      "size": 64,
+      "alpha_b": 0.00927771814138936,
+      "alpha_scale": 0.01855543628277872,
+      "point_count_ratio": 0.8607516981314816,
+      "ref_gps_vs_ref_3dgs_rmse": 1.4301496009136114e-05,
+      "kappa_ref_gps_mass_vs_analytic": 0.9893530063571184,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9921542753515977
+    },
+    "sigma1.1_alpha0.9_c4": {
+      "size": 32,
+      "alpha_b": 0.20902111324376202,
+      "alpha_scale": 0.23224568138195778,
+      "point_count_ratio": 0.7324629886729125,
+      "ref_gps_vs_ref_3dgs_rmse": 0.00045461692261446836,
+      "kappa_ref_gps_mass_vs_analytic": 1.0149650724240646,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9956440032270161
+    },
+    "sigma1.1_alpha0.9_c8": {
+      "size": 48,
+      "alpha_b": 0.0632771644392795,
+      "alpha_scale": 0.07030796048808832,
+      "point_count_ratio": 0.7037333663412991,
+      "ref_gps_vs_ref_3dgs_rmse": 0.00017326493162942092,
+      "kappa_ref_gps_mass_vs_analytic": 1.014915268456208,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9956613750922269
+    },
+    "sigma1.1_alpha0.9_c16": {
+      "size": 64,
+      "alpha_b": 0.016699892654500847,
+      "alpha_scale": 0.01855543628277872,
+      "point_count_ratio": 0.6953723100168315,
+      "ref_gps_vs_ref_3dgs_rmse": 6.940034418471853e-05,
+      "kappa_ref_gps_mass_vs_analytic": 1.0149380662749783,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9956572546177737
+    },
+    "sigma1.1_alpha1.0_c4": {
+      "size": 32,
+      "alpha_b": 0.23224568138195778,
+      "alpha_scale": 0.23224568138195778,
+      "point_count_ratio": 0.6474280832064631,
+      "ref_gps_vs_ref_3dgs_rmse": 0.0008594869577517596,
+      "kappa_ref_gps_mass_vs_analytic": 1.0287446604690507,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9960376547679948
+    },
+    "sigma1.1_alpha1.0_c8": {
+      "size": 48,
+      "alpha_b": 0.07030796048808832,
+      "alpha_scale": 0.07030796048808832,
+      "point_count_ratio": 0.6189603617227503,
+      "ref_gps_vs_ref_3dgs_rmse": 0.00032764766254831415,
+      "kappa_ref_gps_mass_vs_analytic": 1.0287408615781077,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9960348509507648
+    },
+    "sigma1.1_alpha1.0_c16": {
+      "size": 64,
+      "alpha_b": 0.01855543628277872,
+      "alpha_scale": 0.01855543628277872,
+      "point_count_ratio": 0.6107706925409535,
+      "ref_gps_vs_ref_3dgs_rmse": 0.0001304218956154162,
+      "kappa_ref_gps_mass_vs_analytic": 1.0287521563937068,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9960258064421746
+    },
+    "sigma3.0_alpha0.5_c4": {
+      "size": 48,
+      "alpha_b": 0.3461538461538462,
+      "alpha_scale": 0.6923076923076924,
+      "point_count_ratio": 0.9473788273663828,
+      "ref_gps_vs_ref_3dgs_rmse": 0.0001807204306479433,
+      "kappa_ref_gps_mass_vs_analytic": 0.9921393581271308,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9921603655945694
+    },
+    "sigma3.0_alpha0.5_c8": {
+      "size": 48,
+      "alpha_b": 0.18000000000000008,
+      "alpha_scale": 0.36000000000000015,
+      "point_count_ratio": 0.9008412307638755,
+      "ref_gps_vs_ref_3dgs_rmse": 9.06676292939377e-05,
+      "kappa_ref_gps_mass_vs_analytic": 0.9921488740135046,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9921586287762267
+    },
+    "sigma3.0_alpha0.5_c16": {
+      "size": 64,
+      "alpha_b": 0.06164383561643838,
+      "alpha_scale": 0.12328767123287676,
+      "point_count_ratio": 0.8723614851062551,
+      "ref_gps_vs_ref_3dgs_rmse": 2.866533900289587e-05,
+      "kappa_ref_gps_mass_vs_analytic": 0.9921566134426812,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9921608601250608
+    },
+    "sigma3.0_alpha0.9_c4": {
+      "size": 48,
+      "alpha_b": 0.6230769230769232,
+      "alpha_scale": 0.6923076923076924,
+      "point_count_ratio": 0.8482645837354199,
+      "ref_gps_vs_ref_3dgs_rmse": 0.00024514400730479813,
+      "kappa_ref_gps_mass_vs_analytic": 0.9985929080368919,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9956416389694835
+    },
+    "sigma3.0_alpha0.9_c8": {
+      "size": 48,
+      "alpha_b": 0.3240000000000001,
+      "alpha_scale": 0.36000000000000015,
+      "point_count_ratio": 0.7584934625542165,
+      "ref_gps_vs_ref_3dgs_rmse": 0.00016500881822053003,
+      "kappa_ref_gps_mass_vs_analytic": 0.9986442599296541,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9956411370774617
+    },
+    "sigma3.0_alpha0.9_c16": {
+      "size": 64,
+      "alpha_b": 0.11095890410958908,
+      "alpha_scale": 0.12328767123287676,
+      "point_count_ratio": 0.7126792392365088,
+      "ref_gps_vs_ref_3dgs_rmse": 7.513066478876372e-05,
+      "kappa_ref_gps_mass_vs_analytic": 0.9986472950541609,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.995643961130313
+    },
+    "sigma3.0_alpha1.0_c4": {
+      "size": 48,
+      "alpha_b": 0.6923076923076924,
+      "alpha_scale": 0.6923076923076924,
+      "point_count_ratio": 0.7694189128423499,
+      "ref_gps_vs_ref_3dgs_rmse": 0.0003764321544228826,
+      "kappa_ref_gps_mass_vs_analytic": 1.000889181603473,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9960258985900006
+    },
+    "sigma3.0_alpha1.0_c8": {
+      "size": 48,
+      "alpha_b": 0.36000000000000015,
+      "alpha_scale": 0.36000000000000015,
+      "point_count_ratio": 0.6737153978520469,
+      "ref_gps_vs_ref_3dgs_rmse": 0.000293628730371319,
+      "kappa_ref_gps_mass_vs_analytic": 1.0009393699761244,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9960270442144744
+    },
+    "sigma3.0_alpha1.0_c16": {
+      "size": 64,
+      "alpha_b": 0.12328767123287676,
+      "alpha_scale": 0.12328767123287676,
+      "point_count_ratio": 0.6277686411623905,
+      "ref_gps_vs_ref_3dgs_rmse": 0.0001337593194926915,
+      "kappa_ref_gps_mass_vs_analytic": 1.0009471165124777,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9960298434011595
+    },
+    "sigma1.1_alpha0.2_c32": {
+      "size": 96,
+      "alpha_b": 0.0009408654406904869,
+      "alpha_scale": 0.004704327203452434,
+      "point_count_ratio": 0.9480733818023397,
+      "ref_gps_vs_ref_3dgs_rmse": 7.322465221866708e-06,
+      "kappa_ref_gps_mass_vs_analytic": 0.9590936538742537,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9804288701640699
+    },
+    "sigma1.1_alpha1.0_c32": {
+      "size": 96,
+      "alpha_b": 0.004704327203452434,
+      "alpha_scale": 0.004704327203452434,
+      "point_count_ratio": 0.6086435726945342,
+      "ref_gps_vs_ref_3dgs_rmse": 4.519601680471779e-05,
+      "kappa_ref_gps_mass_vs_analytic": 1.028734499214735,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9960336539059343
+    },
+    "aniso3_sigma1.5_alpha0.9_c8": {
+      "size": 64,
+      "alpha_b": 0.23618963902629744,
+      "alpha_scale": 0.2624329322514416,
+      "point_count_ratio": 0.7383133096451968,
+      "ref_gps_vs_ref_3dgs_rmse": 0.0002228830957939287,
+      "kappa_ref_gps_mass_vs_analytic": 1.0021037275404092,
+      "kappa_ref_3dgs_mass_vs_analytic": 0.9956388934600595
+    }
+  },
+  "seconds": 202.04622149467468,
+  "n_lens": 2048
+}

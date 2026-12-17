@@ -1,0 +1,31 @@
+[A] numerics: {
+ "dilog_poly_max_abs_err": 0.0002460393147984963,
+ "inv_dilog_poly_max_abs_err": 0.00023856181219295003,
+ "poisson_qn3": {
+  "0.05": {
+   "mean_rel_err": 5.2194,
+   "p0_qn3": 0.8499875,
+   "p0_exact": 0.951229424500714
+  },
+  "0.2": {
+   "mean_rel_err": 0.1670999999999998,
+   "p0_qn3": 0.8111325,
+   "p0_exact": 0.8187307530779818
+  },
+  "0.5": {
+   "mean_rel_err": 0.006359999999999921,
+   "p0_qn3": 0.608365,
+   "p0_exact": 0.6065306597126334
+  },
+  "1.0": {
+   "mean_rel_err": 0.002482499999999943,
+   "p0_qn3": 0.365085,
+   "p0_exact": 0.36787944117144233
+  },
+  "2.0": {
+   "mean_rel_err": 0.
+[B] MC vs analytic: {'max_abs': 0.009215506899317327, 'max_z': 2.753005161957742, 'mean_abs': 9.86233013717457e-05}
+[C] alpha=1 convergence (exact Li2, exact Poisson): {'n_spp': 200000, 'seconds': 54.3155472278595, 'max_abs_err_mc_vs_alpha': 0.0032035417253394316, 'p99_abs_err_mc_vs_alpha': 0.002350507453537996, 'max_abs_err_analytic_vs_alpha': 0.00049894182603194, 'mc_noise_std_max': 0.001118033988749895}
+[C'] alpha=1 convergence (GPS float polynomials + QN3 Poisson): {'n_spp': 50000, 'seconds': 5.924565076828003, 'max_abs_err_mc_vs_alpha': 0.006912689918920134, 'p99_abs_err_mc_vs_alpha': 0.005001749081074184, 'max_abs_err_analytic_vs_alpha': 0.00049894182603194, 'mc_noise_std_max': 0.00223606797749979}
+[C''] alpha=1 convergence with K=4 point grouping (GPS default 2x2 SS): {'n_spp': 50000, 'seconds': 13.938696384429932, 'max_abs_err_mc_vs_alpha': 0.006473030226895826, 'p99_abs_err_mc_vs_alpha': 0.004521913619260293, 'max_abs_err_analytic_vs_alpha': 0.00049894182603194, 'mc_noise_std_max': 0.00223606797749979}
+PASS

@@ -1,0 +1,52 @@
+[
+  {
+    "gpu_ms_median": 6.025472164154053,
+    "name": "t1_bicycle_pinhole_c000_pinhole_ours_f64",
+    "points_mean": 31994924.71875
+  },
+  {
+    "gpu_ms_median": 4.978176116943359,
+    "name": "t1_bicycle_pinhole_c020_pinhole_ours_f64",
+    "points_mean": 22973314.65625
+  },
+  {
+    "gpu_ms_median": 5.6877760887146,
+    "name": "t1_bicycle_pinhole_c040_pinhole_ours_f64",
+    "points_mean": 27781149.734375
+  },
+  {
+    "gpu_ms_median": 8.148799896240234,
+    "name": "t1_bicycle_pinhole_c060_pinhole_ours_f64",
+    "points_mean": 40092902.3125
+  },
+  {
+    "gpu_ms_median": 6.008031845092773,
+    "name": "t1_bicycle_pinhole_c080_pinhole_ours_f64",
+    "points_mean": 30806071.4375
+  },
+  {
+    "gpu_ms_median": 5.008255958557129,
+    "name": "t1_bicycle_pinhole_c100_pinhole_ours_f64",
+    "points_mean": 22830890.6875
+  },
+  {
+    "gpu_ms_median": 5.385119915008545,
+    "name": "t1_bicycle_pinhole_c120_pinhole_ours_f64",
+    "points_mean": 25517307.390625
+  },
+  {
+    "gpu_ms_median": 4.9133758544921875,
+    "name": "t1_bicycle_pinhole_c140_pinhole_ours_f64",
+    "points_mean": 21982876.984375
+  },
+  {
+    "gpu_ms_median": 5.5194878578186035,
+    "name": "t1_bicycle_pinhole_c160_pinhole_ours_f64",
+    "points_mean": 25623144.0625
+  },
+  {
+    "gpu_ms_median": 5.107840061187744,
+    "name": "t1_bicycle_pinhole_c180_pinhole_ours_f64",
+    "points_mean": 24720720.359375
+  }
+]

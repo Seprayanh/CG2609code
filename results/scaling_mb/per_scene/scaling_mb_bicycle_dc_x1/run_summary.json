@@ -1,0 +1,242 @@
+[
+  {
+    "gpu_ms_median": 7.085087776184082,
+    "name": "scaling_mb_bicycle_dc_x1_c000_pinhole_ours_f32",
+    "points_mean": 32002664.3125
+  },
+  {
+    "gpu_ms_median": 5.287327766418457,
+    "name": "scaling_mb_bicycle_dc_x1_c000_pinhole_noocc_f32",
+    "points_mean": 32726745.40625
+  },
+  {
+    "gpu_ms_median": 5.910528182983398,
+    "name": "scaling_mb_bicycle_dc_x1_c000_mbcam16_ours_f32",
+    "points_mean": 29123795.6875
+  },
+  {
+    "gpu_ms_median": 5.106048107147217,
+    "name": "scaling_mb_bicycle_dc_x1_c000_mbcam16_noocc_f32",
+    "points_mean": 29712509.53125
+  },
+  {
+    "gpu_ms_median": 5.988287925720215,
+    "name": "scaling_mb_bicycle_dc_x1_c000_mbcam48_ours_f32",
+    "points_mean": 27664889.15625
+  },
+  {
+    "gpu_ms_median": 5.1841278076171875,
+    "name": "scaling_mb_bicycle_dc_x1_c000_mbcam48_noocc_f32",
+    "points_mean": 28235847.40625
+  },
+  {
+    "gpu_ms_median": 7.42464017868042,
+    "name": "scaling_mb_bicycle_dc_x1_c025_pinhole_ours_f32",
+    "points_mean": 40318652.59375
+  },
+  {
+    "gpu_ms_median": 6.563968181610107,
+    "name": "scaling_mb_bicycle_dc_x1_c025_pinhole_noocc_f32",
+    "points_mean": 40966121.875
+  },
+  {
+    "gpu_ms_median": 7.125728130340576,
+    "name": "scaling_mb_bicycle_dc_x1_c025_mbcam16_ours_f32",
+    "points_mean": 36416468.625
+  },
+  {
+    "gpu_ms_median": 6.351583957672119,
+    "name": "scaling_mb_bicycle_dc_x1_c025_mbcam16_noocc_f32",
+    "points_mean": 37164899.40625
+  },
+  {
+    "gpu_ms_median": 6.999839782714844,
+    "name": "scaling_mb_bicycle_dc_x1_c025_mbcam48_ours_f32",
+    "points_mean": 33987916.4375
+  },
+  {
+    "gpu_ms_median": 6.270048141479492,
+    "name": "scaling_mb_bicycle_dc_x1_c025_mbcam48_noocc_f32",
+    "points_mean": 35006010.34375
+  },
+  {
+    "gpu_ms_median": 6.801727771759033,
+    "name": "scaling_mb_bicycle_dc_x1_c050_pinhole_ours_f32",
+    "points_mean": 43299494.96875
+  },
+  {
+    "gpu_ms_median": 5.905792236328125,
+    "name": "scaling_mb_bicycle_dc_x1_c050_pinhole_noocc_f32",
+    "points_mean": 43632211.9375
+  },
+  {
+    "gpu_ms_median": 6.568480014801025,
+    "name": "scaling_mb_bicycle_dc_x1_c050_mbcam16_ours_f32",
+    "points_mean": 38564285.28125
+  },
+  {
+    "gpu_ms_median": 5.777344226837158,
+    "name": "scaling_mb_bicycle_dc_x1_c050_mbcam16_noocc_f32",
+    "points_mean": 39247998.4375
+  },
+  {
+    "gpu_ms_median": 6.6320319175720215,
+    "name": "scaling_mb_bicycle_dc_x1_c050_mbcam48_ours_f32",
+    "points_mean": 35994075.34375
+  },
+  {
+    "gpu_ms_median": 5.945024013519287,
+    "name": "scaling_mb_bicycle_dc_x1_c050_mbcam48_noocc_f32",
+    "points_mean": 37318939.25
+  },
+  {
+    "gpu_ms_median": 5.131680011749268,
+    "name": "scaling_mb_bicycle_dc_x1_c075_pinhole_ours_f32",
+    "points_mean": 23588110.96875
+  },
+  {
+    "gpu_ms_median": 4.280576229095459,
+    "name": "scaling_mb_bicycle_dc_x1_c075_pinhole_noocc_f32",
+    "points_mean": 24157020.0625
+  },
+  {
+    "gpu_ms_median": 4.957856178283691,
+    "name": "scaling_mb_bicycle_dc_x1_c075_mbcam16_ours_f32",
+    "points_mean": 20639278.75
+  },
+  {
+    "gpu_ms_median": 4.160704135894775,
+    "name": "scaling_mb_bicycle_dc_x1_c075_mbcam16_noocc_f32",
+    "points_mean": 21166230.8125
+  },
+  {
+    "gpu_ms_median": 4.988128185272217,
+    "name": "scaling_mb_bicycle_dc_x1_c075_mbcam48_ours_f32",
+    "points_mean": 19058469.5625
+  },
+  {
+    "gpu_ms_median": 4.24832010269165,
+    "name": "scaling_mb_bicycle_dc_x1_c075_mbcam48_noocc_f32",
+    "points_mean": 20101056.28125
+  },
+  {
+    "gpu_ms_median": 5.013216018676758,
+    "name": "scaling_mb_bicycle_dc_x1_c100_pinhole_ours_f32",
+    "points_mean": 22833062.40625
+  },
+  {
+    "gpu_ms_median": 4.158976078033447,
+    "name": "scaling_mb_bicycle_dc_x1_c100_pinhole_noocc_f32",
+    "points_mean": 23161008.1875
+  },
+  {
+    "gpu_ms_median": 4.864128112792969,
+    "name": "scaling_mb_bicycle_dc_x1_c100_mbcam16_ours_f32",
+    "points_mean": 20323533.65625
+  },
+  {
+    "gpu_ms_median": 4.069888114929199,
+    "name": "scaling_mb_bicycle_dc_x1_c100_mbcam16_noocc_f32",
+    "points_mean": 20720321.96875
+  },
+  {
+    "gpu_ms_median": 4.848991870880127,
+    "name": "scaling_mb_bicycle_dc_x1_c100_mbcam48_ours_f32",
+    "points_mean": 18704395.875
+  },
+  {
+    "gpu_ms_median": 4.141312122344971,
+    "name": "scaling_mb_bicycle_dc_x1_c100_mbcam48_noocc_f32",
+    "points_mean": 19718198.5625
+  },
+  {
+    "gpu_ms_median": 5.543903827667236,
+    "name": "scaling_mb_bicycle_dc_x1_c125_pinhole_ours_f32",
+    "points_mean": 25426795.9375
+  },
+  {
+    "gpu_ms_median": 4.664159774780273,
+    "name": "scaling_mb_bicycle_dc_x1_c125_pinhole_noocc_f32",
+    "points_mean": 25844852.21875
+  },
+  {
+    "gpu_ms_median": 5.2381439208984375,
+    "name": "scaling_mb_bicycle_dc_x1_c125_mbcam16_ours_f32",
+    "points_mean": 22092120.25
+  },
+  {
+    "gpu_ms_median": 4.488992214202881,
+    "name": "scaling_mb_bicycle_dc_x1_c125_mbcam16_noocc_f32",
+    "points_mean": 23013366.78125
+  },
+  {
+    "gpu_ms_median": 5.240511894226074,
+    "name": "scaling_mb_bicycle_dc_x1_c125_mbcam48_ours_f32",
+    "points_mean": 20443825.625
+  },
+  {
+    "gpu_ms_median": 4.539648056030273,
+    "name": "scaling_mb_bicycle_dc_x1_c125_mbcam48_noocc_f32",
+    "points_mean": 21784037.09375
+  },
+  {
+    "gpu_ms_median": 4.85152006149292,
+    "name": "scaling_mb_bicycle_dc_x1_c150_pinhole_ours_f32",
+    "points_mean": 20993235.625
+  },
+  {
+    "gpu_ms_median": 4.021920204162598,
+    "name": "scaling_mb_bicycle_dc_x1_c150_pinhole_noocc_f32",
+    "points_mean": 21620773.25
+  },
+  {
+    "gpu_ms_median": 4.609504222869873,
+    "name": "scaling_mb_bicycle_dc_x1_c150_mbcam16_ours_f32",
+    "points_mean": 18394824.9375
+  },
+  {
+    "gpu_ms_median": 3.8320960998535156,
+    "name": "scaling_mb_bicycle_dc_x1_c150_mbcam16_noocc_f32",
+    "points_mean": 19003138.15625
+  },
+  {
+    "gpu_ms_median": 4.5292158126831055,
+    "name": "scaling_mb_bicycle_dc_x1_c150_mbcam48_ours_f32",
+    "points_mean": 16705876.78125
+  },
+  {
+    "gpu_ms_median": 3.8024001121520996,
+    "name": "scaling_mb_bicycle_dc_x1_c150_mbcam48_noocc_f32",
+    "points_mean": 17773907.1875
+  },
+  {
+    "gpu_ms_median": 4.90115213394165,
+    "name": "scaling_mb_bicycle_dc_x1_c175_pinhole_ours_f32",
+    "points_mean": 21524100.03125
+  },
+  {
+    "gpu_ms_median": 4.024799823760986,
+    "name": "scaling_mb_bicycle_dc_x1_c175_pinhole_noocc_f32",
+    "points_mean": 21695212.875
+  },
+  {
+    "gpu_ms_median": 4.7223358154296875,
+    "name": "scaling_mb_bicycle_dc_x1_c175_mbcam16_ours_f32",
+    "points_mean": 18864984.0625
+  },
+  {
+    "gpu_ms_median": 3.9284160137176514,
+    "name": "scaling_mb_bicycle_dc_x1_c175_mbcam16_noocc_f32",
+    "points_mean": 19229719.84375
+  },
+  {
+    "gpu_ms_median": 4.785408020019531,
+    "name": "scaling_mb_bicycle_dc_x1_c175_mbcam48_ours_f32",
+    "points_mean": 18069343.75
+  },
+  {
+    "gpu_ms_median": 4.00105619430542,
+    "name": "scaling_mb_bicycle_dc_x1_c175_mbcam48_noocc_f32",
+    "points_mean": 18518754.59375
+  }
+]

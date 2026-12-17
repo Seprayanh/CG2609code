@@ -1,0 +1,24 @@
+# Scaling: frame time of GPS pinhole vs. depth of field on truck.
+# Run: python eval/run_eval.py eval/configs/scaling_truck.yaml --steps jobs,gps,metrics
+name: scaling_truck
+scene: {model_path: data/models/truck, width: 1920}
+cameras: {every: 25, max: 8}
+resources: {gps_gb: 10}
+gps:
+  samples_per_pixel: 1
+  supersampling_factor: 2
+  frames: [32]
+  warmup_frames: 8
+  occlusion_culling: true
+  hierarchical_culling: true
+  extra_args: []
+reference: {samples: 1}
+effects:
+  - {name: pinhole}
+  - name: dof8
+    dof: {focus: auto, coc_px: 8, at_depth_factor: 3.0, coc_max_px: 64}
+  - name: dof32
+    dof: {focus: auto, coc_px: 32, at_depth_factor: 3.0, coc_max_px: 64}
+variants:
+  - {name: ours}
+  - {name: noocc, occlusion_culling: false}

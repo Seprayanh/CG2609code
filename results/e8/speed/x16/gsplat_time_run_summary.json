@@ -1,0 +1,866 @@
+[
+ {
+  "name": "e8_baselines_x16_c000_pinhole_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 44.84875297546387,
+  "peak_mem_mb": 12584.1337890625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c000_pinhole_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 44.85491180419922,
+  "peak_mem_mb": 12589.09228515625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c000_pinhole_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 44.84764862060547,
+  "peak_mem_mb": 12589.09228515625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c000_pinhole_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 62.68961715698242,
+  "peak_mem_mb": 14719.45751953125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c000_dof16_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 44.820369720458984,
+  "peak_mem_mb": 12589.09228515625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c000_dof16_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 725.3449096679688,
+  "peak_mem_mb": 12634.9013671875,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c000_dof16_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 2740.61669921875,
+  "peak_mem_mb": 12654.98046875,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c000_dof16_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 289.6731872558594,
+  "peak_mem_mb": 27704.6640625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c000_mbcam48_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 44.826576232910156,
+  "peak_mem_mb": 12589.09228515625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c000_mbcam48_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 760.1376342773438,
+  "peak_mem_mb": 12589.27294921875,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c000_mbcam48_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 3033.1729736328125,
+  "peak_mem_mb": 12587.22998046875,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c000_mbcam48_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 321.45570373535156,
+  "peak_mem_mb": 29201.72314453125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c025_pinhole_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 22.357664108276367,
+  "peak_mem_mb": 9650.35595703125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c025_pinhole_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 22.120095252990723,
+  "peak_mem_mb": 9650.35595703125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c025_pinhole_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 22.12606430053711,
+  "peak_mem_mb": 9650.35595703125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c025_pinhole_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 39.79115295410156,
+  "peak_mem_mb": 11777.30126953125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c025_dof16_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 22.111599922180176,
+  "peak_mem_mb": 9650.35595703125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c025_dof16_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 345.17491149902344,
+  "peak_mem_mb": 9911.7041015625,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c025_dof16_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 1394.3726806640625,
+  "peak_mem_mb": 9901.73583984375,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c025_dof16_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 263.9371337890625,
+  "peak_mem_mb": 27704.6640625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c025_mbcam48_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 22.213007926940918,
+  "peak_mem_mb": 9650.35595703125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c025_mbcam48_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 349.2406768798828,
+  "peak_mem_mb": 9678.208984375,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c025_mbcam48_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 1392.8550415039062,
+  "peak_mem_mb": 9678.5986328125,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c025_mbcam48_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 296.0505676269531,
+  "peak_mem_mb": 29201.72314453125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c050_pinhole_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 26.21510410308838,
+  "peak_mem_mb": 10008.6259765625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c050_pinhole_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 26.025343894958496,
+  "peak_mem_mb": 10008.6259765625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c050_pinhole_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 26.022656440734863,
+  "peak_mem_mb": 10008.6259765625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c050_pinhole_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 44.401166915893555,
+  "peak_mem_mb": 12137.486328125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c050_dof16_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 26.00062370300293,
+  "peak_mem_mb": 10008.6259765625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c050_dof16_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 393.6221618652344,
+  "peak_mem_mb": 10239.8349609375,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c050_dof16_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 1567.1244506835938,
+  "peak_mem_mb": 10278.28515625,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c050_dof16_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 265.38685607910156,
+  "peak_mem_mb": 27704.6640625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c050_mbcam48_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 26.221983909606934,
+  "peak_mem_mb": 10008.6259765625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c050_mbcam48_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 381.82318115234375,
+  "peak_mem_mb": 10008.47314453125,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c050_mbcam48_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 1527.4020385742188,
+  "peak_mem_mb": 10007.240234375,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c050_mbcam48_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 293.44190979003906,
+  "peak_mem_mb": 29201.72314453125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c075_pinhole_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 26.560383796691895,
+  "peak_mem_mb": 10280.33740234375,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c075_pinhole_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 26.363696098327637,
+  "peak_mem_mb": 10280.33740234375,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c075_pinhole_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 26.443488121032715,
+  "peak_mem_mb": 10280.33740234375,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c075_pinhole_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 44.530033111572266,
+  "peak_mem_mb": 12411.92578125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c075_dof16_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 26.339136123657227,
+  "peak_mem_mb": 10280.33740234375,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c075_dof16_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 456.36891174316406,
+  "peak_mem_mb": 10282.365234375,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c075_dof16_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 1835.4115600585938,
+  "peak_mem_mb": 10285.1796875,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c075_dof16_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 263.25450134277344,
+  "peak_mem_mb": 27704.6640625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c075_mbcam48_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 26.396400451660156,
+  "peak_mem_mb": 10280.33740234375,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c075_mbcam48_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 409.15696716308594,
+  "peak_mem_mb": 10279.64794921875,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c075_mbcam48_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 1631.876220703125,
+  "peak_mem_mb": 10279.59228515625,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c075_mbcam48_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 294.82603454589844,
+  "peak_mem_mb": 29201.72314453125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c100_pinhole_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 34.0863037109375,
+  "peak_mem_mb": 11026.03857421875,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c100_pinhole_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 34.09537696838379,
+  "peak_mem_mb": 11026.03857421875,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c100_pinhole_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 34.06782341003418,
+  "peak_mem_mb": 11026.03857421875,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c100_pinhole_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 52.19479942321777,
+  "peak_mem_mb": 13152.6708984375,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c100_dof16_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 34.061614990234375,
+  "peak_mem_mb": 11026.03857421875,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c100_dof16_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 548.32568359375,
+  "peak_mem_mb": 11035.1708984375,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c100_dof16_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 2268.7894287109375,
+  "peak_mem_mb": 11035.05615234375,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c100_dof16_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 285.5257568359375,
+  "peak_mem_mb": 27704.6640625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c100_mbcam48_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 34.07633590698242,
+  "peak_mem_mb": 11026.03857421875,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c100_mbcam48_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 554.5718994140625,
+  "peak_mem_mb": 11046.015625,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c100_mbcam48_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 2192.5875244140625,
+  "peak_mem_mb": 11046.4794921875,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c100_mbcam48_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 303.6313781738281,
+  "peak_mem_mb": 29201.72314453125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c125_pinhole_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 25.07766342163086,
+  "peak_mem_mb": 9845.6376953125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c125_pinhole_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 24.92294406890869,
+  "peak_mem_mb": 9845.6376953125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c125_pinhole_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 24.9224796295166,
+  "peak_mem_mb": 9845.6376953125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c125_pinhole_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 43.381086349487305,
+  "peak_mem_mb": 11976.64208984375,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c125_dof16_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 24.894399642944336,
+  "peak_mem_mb": 9845.6376953125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c125_dof16_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 391.0245361328125,
+  "peak_mem_mb": 9931.654296875,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c125_dof16_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 1552.292236328125,
+  "peak_mem_mb": 9940.8486328125,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c125_dof16_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 263.98313903808594,
+  "peak_mem_mb": 27704.6640625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c125_mbcam48_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 24.948527336120605,
+  "peak_mem_mb": 9845.6376953125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c125_mbcam48_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 398.67185974121094,
+  "peak_mem_mb": 9843.5146484375,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c125_mbcam48_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 1583.5796508789062,
+  "peak_mem_mb": 9845.2919921875,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c125_mbcam48_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 295.3966827392578,
+  "peak_mem_mb": 29201.72314453125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c150_pinhole_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 46.78532791137695,
+  "peak_mem_mb": 11462.8916015625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c150_pinhole_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 46.703792572021484,
+  "peak_mem_mb": 11462.8916015625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c150_pinhole_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 46.688270568847656,
+  "peak_mem_mb": 11462.8916015625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c150_pinhole_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 64.74744033813477,
+  "peak_mem_mb": 13590.4765625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c150_dof16_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 46.70284843444824,
+  "peak_mem_mb": 11462.8916015625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c150_dof16_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 755.2333984375,
+  "peak_mem_mb": 11660.267578125,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c150_dof16_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 3020.23681640625,
+  "peak_mem_mb": 11672.0146484375,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c150_dof16_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 292.8370819091797,
+  "peak_mem_mb": 27704.6640625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c150_mbcam48_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 46.77190399169922,
+  "peak_mem_mb": 11462.8916015625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c150_mbcam48_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 743.4207458496094,
+  "peak_mem_mb": 11465.1923828125,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c150_mbcam48_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 2982.7978515625,
+  "peak_mem_mb": 11465.283203125,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c150_mbcam48_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 344.1095886230469,
+  "peak_mem_mb": 29201.72314453125,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c175_pinhole_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 43.77868843078613,
+  "peak_mem_mb": 11741.53271484375,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c175_pinhole_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 43.774431228637695,
+  "peak_mem_mb": 11741.53271484375,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c175_pinhole_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 43.78164863586426,
+  "peak_mem_mb": 11741.53271484375,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c175_pinhole_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 61.73713493347168,
+  "peak_mem_mb": 13871.20849609375,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c175_dof16_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 43.727760314941406,
+  "peak_mem_mb": 11741.53271484375,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c175_dof16_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 749.5098266601562,
+  "peak_mem_mb": 11753.31591796875,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c175_dof16_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 2893.6693115234375,
+  "peak_mem_mb": 11750.25146484375,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c175_dof16_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 292.81568908691406,
+  "peak_mem_mb": 27704.6640625,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c175_mbcam48_gs_pinhole_time",
+  "mode": "pinhole",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 43.77644729614258,
+  "peak_mem_mb": 11741.53271484375,
+  "renders_per_frame": 1
+ },
+ {
+  "name": "e8_baselines_x16_c175_mbcam48_accum16_time",
+  "mode": "accum",
+  "samples": 16,
+  "status": "ok",
+  "gpu_ms_median": 639.7377624511719,
+  "peak_mem_mb": 11732.080078125,
+  "renders_per_frame": 16
+ },
+ {
+  "name": "e8_baselines_x16_c175_mbcam48_accum64_time",
+  "mode": "accum",
+  "samples": 64,
+  "status": "ok",
+  "gpu_ms_median": 2560.06201171875,
+  "peak_mem_mb": 11737.85009765625,
+  "renders_per_frame": 64
+ },
+ {
+  "name": "e8_baselines_x16_c175_mbcam48_dofgs_time",
+  "mode": "dofgs",
+  "samples": 1,
+  "status": "ok",
+  "gpu_ms_median": 311.50694274902344,
+  "peak_mem_mb": 29201.72314453125,
+  "renders_per_frame": 1
+ }
+]

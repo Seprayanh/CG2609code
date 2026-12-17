@@ -1,0 +1,12 @@
+# Python packages (torch / torchvision are installed first, see README "Installation").
+numpy<2
+scipy
+matplotlib
+pyyaml
+scikit-image
+imageio
+pillow
+lpips
+flip-evaluator
+remotezip
+gsplat==1.5.3

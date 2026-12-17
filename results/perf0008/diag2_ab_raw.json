@@ -1,0 +1,266 @@
+{
+ "diag2|e1_interleave_bicycle_c100_mbobj32_ours_r2_ld_f64": [
+  6.526400089263916,
+  6.51145601272583
+ ],
+ "diag2|e1_interleave_bicycle_c100_mbobj32_ours_moment_f64": [
+  4.133823871612549,
+  4.118591785430908
+ ],
+ "diag2|e1_interleave_bicycle_c100_mbcam48_ours_r2_ld_f64": [
+  8.82915210723877,
+  8.817343711853027
+ ],
+ "diag2|e1_interleave_bicycle_c100_mbcam48_ours_moment_f64": [
+  4.1426239013671875,
+  4.131904125213623
+ ],
+ "diag2|e1_interleave_bicycle_c100_mbcam48_ours_r4_f64": [
+  10.434271812438965,
+  10.411808013916016
+ ],
+ "diag2|e1_interleave_bicycle_c100_mbcam48_ours_r2_f64": [
+  8.84768009185791,
+  8.825695991516113
+ ],
+ "diag2|e1_interleave_bicycle_c100_dof16_ours_r2_ld_f64": [
+  8.404704093933105,
+  8.38047981262207
+ ],
+ "diag2|e1_interleave_bicycle_c100_dof16_ours_moment_f64": [
+  4.117216110229492,
+  4.108511924743652
+ ],
+ "diag2|e1_interleave_bicycle_c100_dof16_ours_r4_f64": [
+  11.131936073303223,
+  11.103743553161621
+ ],
+ "diag2|e1_interleave_bicycle_c100_dof16_ours_r2_f64": [
+  8.40287971496582,
+  8.395903587341309
+ ],
+ "diag2|e1_interleave_bicycle_c100_pinhole_ours_f64": [
+  4.150112152099609,
+  4.141439914703369
+ ],
+ "diag2|e1_interleave_bicycle_c050_mbobj32_ours_r2_ld_f64": [
+  9.686592102050781,
+  9.66755199432373
+ ],
+ "diag2|e1_interleave_bicycle_c050_mbobj32_ours_moment_f64": [
+  5.89353609085083,
+  5.88105583190918
+ ],
+ "diag2|e1_interleave_bicycle_c050_mbcam48_ours_r2_ld_f64": [
+  13.659616470336914,
+  13.635647773742676
+ ],
+ "diag2|e1_interleave_bicycle_c050_mbcam48_ours_moment_f64": [
+  5.943967819213867,
+  5.935135841369629
+ ],
+ "diag2|e1_interleave_bicycle_c050_mbcam48_ours_r4_f64": [
+  17.372447967529297,
+  17.341312408447266
+ ],
+ "diag2|e1_interleave_bicycle_c050_mbcam48_ours_r2_f64": [
+  14.077631950378418,
+  14.054304122924805
+ ],
+ "diag2|e1_interleave_bicycle_c050_dof16_ours_r2_ld_f64": [
+  14.227295875549316,
+  14.211392402648926
+ ],
+ "diag2|e1_interleave_bicycle_c050_dof16_ours_moment_f64": [
+  6.091328144073486,
+  6.076128005981445
+ ],
+ "diag2|e1_interleave_bicycle_c050_dof16_ours_r4_f64": [
+  19.92799949645996,
+  19.899263381958008
+ ],
+ "diag2|e1_interleave_bicycle_c050_dof16_ours_r2_f64": [
+  14.148415565490723,
+  14.110624313354492
+ ],
+ "diag2|e1_interleave_bicycle_c050_pinhole_ours_f64": [
+  5.893407821655273,
+  5.879936218261719
+ ],
+ "diag2|e1_interleave_bicycle_c000_mbobj32_ours_r2_ld_f64": [
+  8.3472318649292,
+  8.332415580749512
+ ],
+ "diag2|e1_interleave_bicycle_c000_mbobj32_ours_moment_f64": [
+  5.166975975036621,
+  5.157248020172119
+ ],
+ "diag2|e1_interleave_bicycle_c000_mbcam48_ours_r2_ld_f64": [
+  11.50102424621582,
+  11.463359832763672
+ ],
+ "diag2|e1_interleave_bicycle_c000_mbcam48_ours_moment_f64": [
+  5.1866559982299805,
+  5.166175842285156
+ ],
+ "diag2|e1_interleave_bicycle_c000_mbcam48_ours_r4_f64": [
+  13.99728012084961,
+  13.958399772644043
+ ],
+ "diag2|e1_interleave_bicycle_c000_mbcam48_ours_r2_f64": [
+  11.686688423156738,
+  11.649567604064941
+ ],
+ "diag2|e1_interleave_bicycle_c000_dof16_ours_r2_ld_f64": [
+  11.22275161743164,
+  11.189215660095215
+ ],
+ "diag2|e1_interleave_bicycle_c000_dof16_ours_moment_f64": [
+  5.206175804138184,
+  5.176479816436768
+ ],
+ "diag2|e1_interleave_bicycle_c000_dof16_ours_r4_f64": [
+  14.95571231842041,
+  14.932543754577637
+ ],
+ "diag2|e1_interleave_bicycle_c000_dof16_ours_r2_f64": [
+  11.152576446533203,
+  11.156991958618164
+ ],
+ "diag2|e1_interleave_bicycle_c000_pinhole_ours_f64": [
+  5.178175926208496,
+  5.175039768218994
+ ],
+ "p0008|e1_interleave_bicycle_c100_mbobj32_ours_r2_ld_f64": [
+  4.733727931976318,
+  4.735424041748047
+ ],
+ "p0008|e1_interleave_bicycle_c100_mbobj32_ours_moment_f64": [
+  4.118336200714111,
+  4.119232177734375
+ ],
+ "p0008|e1_interleave_bicycle_c100_mbcam48_ours_r2_ld_f64": [
+  6.339615821838379,
+  6.3384318351745605
+ ],
+ "p0008|e1_interleave_bicycle_c100_mbcam48_ours_moment_f64": [
+  4.130847930908203,
+  4.1326398849487305
+ ],
+ "p0008|e1_interleave_bicycle_c100_mbcam48_ours_r4_f64": [
+  8.269599914550781,
+  8.26576042175293
+ ],
+ "p0008|e1_interleave_bicycle_c100_mbcam48_ours_r2_f64": [
+  6.335008144378662,
+  6.336480140686035
+ ],
+ "p0008|e1_interleave_bicycle_c100_dof16_ours_r2_ld_f64": [
+  6.906112194061279,
+  6.898848056793213
+ ],
+ "p0008|e1_interleave_bicycle_c100_dof16_ours_moment_f64": [
+  4.107679843902588,
+  4.110047817230225
+ ],
+ "p0008|e1_interleave_bicycle_c100_dof16_ours_r4_f64": [
+  9.313088417053223,
+  9.316448211669922
+ ],
+ "p0008|e1_interleave_bicycle_c100_dof16_ours_r2_f64": [
+  6.909056186676025,
+  6.916639804840088
+ ],
+ "p0008|e1_interleave_bicycle_c100_pinhole_ours_f64": [
+  4.141280174255371,
+  4.144320011138916
+ ],
+ "p0008|e1_interleave_bicycle_c050_mbobj32_ours_r2_ld_f64": [
+  6.745279788970947,
+  6.7479681968688965
+ ],
+ "p0008|e1_interleave_bicycle_c050_mbobj32_ours_moment_f64": [
+  5.881279945373535,
+  5.880288124084473
+ ],
+ "p0008|e1_interleave_bicycle_c050_mbcam48_ours_r2_ld_f64": [
+  9.895744323730469,
+  9.896415710449219
+ ],
+ "p0008|e1_interleave_bicycle_c050_mbcam48_ours_moment_f64": [
+  5.935103893280029,
+  5.933248043060303
+ ],
+ "p0008|e1_interleave_bicycle_c050_mbcam48_ours_r4_f64": [
+  13.983231544494629,
+  13.987711906433105
+ ],
+ "p0008|e1_interleave_bicycle_c050_mbcam48_ours_r2_f64": [
+  10.168864250183105,
+  10.18131160736084
+ ],
+ "p0008|e1_interleave_bicycle_c050_dof16_ours_r2_ld_f64": [
+  11.928447723388672,
+  11.929856300354004
+ ],
+ "p0008|e1_interleave_bicycle_c050_dof16_ours_moment_f64": [
+  6.073984146118164,
+  6.074304103851318
+ ],
+ "p0008|e1_interleave_bicycle_c050_dof16_ours_r4_f64": [
+  17.08415985107422,
+  17.08684730529785
+ ],
+ "p0008|e1_interleave_bicycle_c050_dof16_ours_r2_f64": [
+  11.865951538085938,
+  11.859999656677246
+ ],
+ "p0008|e1_interleave_bicycle_c050_pinhole_ours_f64": [
+  5.883008003234863,
+  5.883711814880371
+ ],
+ "p0008|e1_interleave_bicycle_c000_mbobj32_ours_r2_ld_f64": [
+  5.945119857788086,
+  5.945343971252441
+ ],
+ "p0008|e1_interleave_bicycle_c000_mbobj32_ours_moment_f64": [
+  5.154143810272217,
+  5.1561279296875
+ ],
+ "p0008|e1_interleave_bicycle_c000_mbcam48_ours_r2_ld_f64": [
+  8.189984321594238,
+  8.192288398742676
+ ],
+ "p0008|e1_interleave_bicycle_c000_mbcam48_ours_moment_f64": [
+  5.16809606552124,
+  5.169824123382568
+ ],
+ "p0008|e1_interleave_bicycle_c000_mbcam48_ours_r4_f64": [
+  11.114720344543457,
+  11.119999885559082
+ ],
+ "p0008|e1_interleave_bicycle_c000_mbcam48_ours_r2_f64": [
+  8.338687896728516,
+  8.341312408447266
+ ],
+ "p0008|e1_interleave_bicycle_c000_dof16_ours_r2_ld_f64": [
+  9.278304100036621,
+  9.27990436553955
+ ],
+ "p0008|e1_interleave_bicycle_c000_dof16_ours_moment_f64": [
+  5.175327777862549,
+  5.17574405670166
+ ],
+ "p0008|e1_interleave_bicycle_c000_dof16_ours_r4_f64": [
+  12.659903526306152,
+  12.660672187805176
+ ],
+ "p0008|e1_interleave_bicycle_c000_dof16_ours_r2_f64": [
+  9.247936248779297,
+  9.241312026977539
+ ],
+ "p0008|e1_interleave_bicycle_c000_pinhole_ours_f64": [
+  5.184192180633545,
+  5.177760124206543
+ ]
+}

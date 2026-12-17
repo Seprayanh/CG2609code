@@ -1,0 +1,36 @@
+[1] N8_alpha0.5_coincident_c16_sigma3.0: moment=0.0317/m1.763/f1024, per_point_offset=0.0363/m2.037/f1024, interleaved_R1=0.0005/m1.001/f48128, interleaved_R2=0.0005/m1.000/f48128, interleaved_R4=0.0005/m1.001/f48128 (72s)
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:219: RuntimeWarning: Degrees of freedom <= 0 for slice
+  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:211: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+# T3b: multi-layer DoF bias (results/multilayer)
+
+1 configurations; reference = lens average (2048 Sobol samples) of the analytic front-to-back composite of GPS pinhole layer coverages. v1/per-point converged values are closed form; interleaved values are Monte Carlo (frames and standard error in table.csv).
+
+## Pass criteria
+
+- A_interleaved_R124_decrease_and_below_2e-3: **PASS** (interleaved R=1/2/4: RMSE at 16 >= 256 >= [4096, if final >= 8192] >= final frames (2% slack), final < 0.5x the 16-frame value, and final MC RMSE < 2e-3, in every configuration)
+- B_moment_too_opaque_and_rmse_floor: **PASS** (moment: mass ratio > 1.05, MC RMSE >= 0.9x closed-form floor, floor > 2x the R=1 MC RMSE, in every configuration)
+- C_per_point_offset_biased: **PASS** (per_point_offset: mass ratio > 1.05 and closed-form RMSE > the R=1 MC RMSE, in every configuration)
+- D_R2_R4_same_converged_rmse_as_R1: **PASS** (pooled bias estimate sqrt(mean(rmse_mc^2 - se^2)) of R=2/4 <= that of R=1 + 5e-4, and R=2/4 MC RMSE < 2e-3 in every configuration)
+
+Stricter first-draft variants (see summary.json `criteria_definitions.strict_variants`):
+
+- B_strict_floor_above_2e-3: pass; failing: []
+- C_strict_rmse_above_2e-3_and_3x_R1: pass; failing: []
+- D_strict_per_config_debiased_within_5e-4: pass; failing: []
+
+Pooled noise analysis of the interleaved estimators (rmse_mc^2 / se^2 is 1 for an unbiased estimator up to noise):
+
+| method | pooled bias RMSE | 2-sigma upper bound | rmse^2/se^2 mean (min-max) |
+|---|---|---|---|
+| shared sample (R=1) | 1.5e-04 | nan | 1.086 (1.09-1.09) |
+| interleaved R=2 | 1.0e-04 | nan | 1.041 (1.04-1.04) |
+| interleaved R=4 | 0.0e+00 | nan | 0.977 (0.98-0.98) |
+
+{
+ "A_interleaved_R124_decrease_and_below_2e-3": true,
+ "B_moment_too_opaque_and_rmse_floor": true,
+ "C_per_point_offset_biased": true,
+ "D_R2_R4_same_converged_rmse_as_R1": true
+} 72s

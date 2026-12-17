@@ -1,0 +1,11 @@
+{
+ "e8_baselines_quality_c000_pinhole": "/dev/shm/gpsdof/runs/e1_interleave_bicycle/ref/e1_interleave_bicycle_c000_pinhole.pfm",
+ "e8_baselines_quality_c000_dof16": "/dev/shm/gpsdof/runs/e3_multilayer_bias/ref/e3_multilayer_bias_c000_dof16.pfm",
+ "e8_baselines_quality_c000_mbcam48": "/dev/shm/gpsdof/runs/e3_multilayer_bias/ref/e3_multilayer_bias_c000_mbcam48.pfm",
+ "e8_baselines_quality_c050_pinhole": "/dev/shm/gpsdof/runs/e1_interleave_bicycle/ref/e1_interleave_bicycle_c050_pinhole.pfm",
+ "e8_baselines_quality_c050_dof16": "/dev/shm/gpsdof/runs/e3_multilayer_bias/ref/e3_multilayer_bias_c050_dof16.pfm",
+ "e8_baselines_quality_c050_mbcam48": "/dev/shm/gpsdof/runs/e3_multilayer_bias/ref/e3_multilayer_bias_c050_mbcam48.pfm",
+ "e8_baselines_quality_c100_pinhole": "/dev/shm/gpsdof/runs/e1_interleave_bicycle/ref/e1_interleave_bicycle_c100_pinhole.pfm",
+ "e8_baselines_quality_c100_dof16": "/dev/shm/gpsdof/runs/e3_multilayer_bias/ref/e3_multilayer_bias_c100_dof16.pfm",
+ "e8_baselines_quality_c100_mbcam48": "/dev/shm/gpsdof/runs/e3_multilayer_bias/ref/e3_multilayer_bias_c100_mbcam48.pfm"
+}

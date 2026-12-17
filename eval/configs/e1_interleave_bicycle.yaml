@@ -1,0 +1,43 @@
+# SCPS R=1/2/4 vs. v1 moment matching vs. reference at 1/4/16/64 frames (bicycle, DoF and camera motion blur).
+name: e1_interleave_bicycle
+scene: {model_path: data/models/bicycle, width: 1920}
+cameras: [0, 50, 100]
+resources: {gps_gb: 10, ref_gb: 8}
+gps:
+  samples_per_pixel: 1
+  supersampling_factor: 2
+  frames: [1, 4, 16, 64]
+  warmup_frames: 4
+  occlusion_culling: false
+  hierarchical_culling: true
+reference: {samples: 256, checkpoints: [32, 64, 128, 256]}
+reference_from: [runs/t4_dof_bicycle, runs/mb_ablation_bicycle]
+effects:
+  - {name: pinhole}
+  - name: dof4
+    dof: {focus: auto, coc_px: 4, at_depth_factor: 3.0, coc_max_px: 64}
+  - name: dof8
+    dof: {focus: auto, coc_px: 8, at_depth_factor: 3.0, coc_max_px: 64}
+  - name: dof16
+    dof: {focus: auto, coc_px: 16, at_depth_factor: 3.0, coc_max_px: 64}
+  - name: mbcam16
+    motion: {camera_shift_px: 16}
+    reference_samples: 128
+  - name: mbcam48
+    motion: {camera_shift_px: 48}
+    reference_samples: 128
+  - name: mbobj32
+    motion: {object: {auto_center: true, half_size_frac: 0.15, shift_px: 32}}
+    reference_samples: 128
+crops:
+  - {name: backrest, camera: 50, rect: [390, 900, 1620, 1260]}
+  - {name: white_object, camera: 50, rect: [945, 840, 1365, 975]}
+  - {name: bike_frame, camera: 0, rect: [585, 270, 1230, 735]}
+methods:
+  - {name: r1, method: interleaved, interleave: 1, frame_sampler: random}
+  - {name: r2, method: interleaved, interleave: 2, frame_sampler: random}
+  - {name: r4, method: interleaved, interleave: 4, frame_sampler: random}
+  - {name: moment, method: moment}
+  - {name: r2_ld, method: interleaved, interleave: 2}
+variants:
+  - {name: ours}

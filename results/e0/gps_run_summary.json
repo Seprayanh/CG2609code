@@ -1,0 +1,30 @@
+[
+  {
+    "gpu_ms_median": 8.582240104675293,
+    "interleave": 4,
+    "method": "interleaved",
+    "name": "e0_interleave_parity_c000_pinhole_ours_f64",
+    "points_mean": 32726317.796875
+  },
+  {
+    "gpu_ms_median": 8.821184158325195,
+    "interleave": 1,
+    "method": "interleaved",
+    "name": "e0_interleave_parity_c000_mbcam48_ours_r1_f64",
+    "points_mean": 33230739.109375
+  },
+  {
+    "gpu_ms_median": 9.840255737304688,
+    "interleave": 4,
+    "method": "interleaved",
+    "name": "e0_interleave_parity_c050_pinhole_ours_f64",
+    "points_mean": 43632902.609375
+  },
+  {
+    "gpu_ms_median": 10.0600004196167,
+    "interleave": 1,
+    "method": "interleaved",
+    "name": "e0_interleave_parity_c050_dof16_ours_r1_f64",
+    "points_mean": 45259624.25
+  }
+]

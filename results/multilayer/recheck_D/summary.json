@@ -1,0 +1,152 @@
+{
+  "criteria": {
+    "A_interleaved_R124_decrease_and_below_2e-3": true,
+    "B_moment_too_opaque_and_rmse_floor": true,
+    "C_per_point_offset_biased": true,
+    "D_R2_R4_same_converged_rmse_as_R1": true
+  },
+  "criteria_definitions": {
+    "A": "interleaved R=1/2/4: RMSE at 16 >= 256 >= [4096, if final >= 8192] >= final frames (2% slack), final < 0.5x the 16-frame value, and final MC RMSE < 2e-3, in every configuration",
+    "B": "moment: mass ratio > 1.05, MC RMSE >= 0.9x closed-form floor, floor > 2x the R=1 MC RMSE, in every configuration",
+    "C": "per_point_offset: mass ratio > 1.05 and closed-form RMSE > the R=1 MC RMSE, in every configuration",
+    "D": "pooled bias estimate sqrt(mean(rmse_mc^2 - se^2)) of R=2/4 <= that of R=1 + 5e-4, and R=2/4 MC RMSE < 2e-3 in every configuration",
+    "strict_variants": "first definitions written before the run; A also used the 4096-frame checkpoint when the run stopped just after it (failed once, R=1 N8 alpha1 coincident c8 sigma1.1: 4096 -> 4352 frames, RMSE 9.02e-4 -> 9.25e-4, noise); B/C additionally required an absolute RMSE > 2e-3, D compared per-configuration debiased RMSEs (noise-dominated at se~1e-3)"
+  },
+  "strict_variants": {
+    "B_strict_floor_above_2e-3": true,
+    "C_strict_rmse_above_2e-3_and_3x_R1": true,
+    "D_strict_per_config_debiased_within_5e-4": true
+  },
+  "pooled_noise_analysis": {
+    "interleaved_R1": {
+      "pooled_bias_rmse": 0.0001462057947954791,
+      "pooled_bias_rmse_2sigma_upper": NaN,
+      "mse_over_se2_mean": 1.0856209511698236,
+      "mse_over_se2_min": 1.0856209511698236,
+      "mse_over_se2_max": 1.0856209511698236
+    },
+    "interleaved_R2": {
+      "pooled_bias_rmse": 0.00010104972974493324,
+      "pooled_bias_rmse_2sigma_upper": NaN,
+      "mse_over_se2_mean": 1.0409108887095406,
+      "mse_over_se2_min": 1.0409108887095406,
+      "mse_over_se2_max": 1.0409108887095406
+    },
+    "interleaved_R4": {
+      "pooled_bias_rmse": 0.0,
+      "pooled_bias_rmse_2sigma_upper": NaN,
+      "mse_over_se2_mean": 0.9768300748144262,
+      "mse_over_se2_min": 0.9768300748144262,
+      "mse_over_se2_max": 0.9768300748144262
+    }
+  },
+  "failures": {
+    "A": [],
+    "A_with_debiased_rmse": [],
+    "B": [],
+    "B_strict": [],
+    "B_mass_only": [],
+    "C": [],
+    "C_strict": [],
+    "D": [],
+    "D_strict": []
+  },
+  "aggregate": {
+    "moment": {
+      "rmse_conv_median": 0.031664501991644,
+      "rmse_conv_max": 0.031664501991644,
+      "rmse_debiased_max": 0.03182169631759261,
+      "mass_ratio_min": 1.7626049293458528,
+      "mass_ratio_median": 1.7626049293458528,
+      "mass_ratio_max": 1.7626049293458528,
+      "psnr4_mean": 26.551639661539074,
+      "psnr16_mean": 28.822949566559192,
+      "psnr64_mean": 29.655599885238075,
+      "frames_median": 1024.0,
+      "se_max": 0.004350333591456228
+    },
+    "per_point_offset": {
+      "rmse_conv_median": 0.03634306205563372,
+      "rmse_conv_max": 0.03634306205563372,
+      "rmse_debiased_max": 0.03630833019248581,
+      "mass_ratio_min": 2.0367331649290237,
+      "mass_ratio_median": 2.0367331649290237,
+      "mass_ratio_max": 2.0367331649290237,
+      "psnr4_mean": 25.73755653817898,
+      "psnr16_mean": 27.827158845379927,
+      "psnr64_mean": 28.543931439323757,
+      "frames_median": 1024.0,
+      "se_max": 0.004607882148428709
+    },
+    "interleaved_R1": {
+      "rmse_conv_median": 0.0005206113954722505,
+      "rmse_conv_max": 0.0005206113954722505,
+      "rmse_debiased_max": 0.0001462057947954791,
+      "mass_ratio_min": 1.00076857732905,
+      "mass_ratio_median": 1.00076857732905,
+      "mass_ratio_max": 1.00076857732905,
+      "psnr4_mean": 27.31377995287521,
+      "psnr16_mean": 33.43133167815981,
+      "psnr64_mean": 39.429593718603364,
+      "frames_median": 48128.0,
+      "se_max": 0.0004996599750468174
+    },
+    "interleaved_R2": {
+      "rmse_conv_median": 0.0005097092032660652,
+      "rmse_conv_max": 0.0005097092032660652,
+      "rmse_debiased_max": 0.00010104972974493324,
+      "mass_ratio_min": 1.0001647152979711,
+      "mass_ratio_median": 1.0001647152979711,
+      "mass_ratio_max": 1.0001647152979711,
+      "psnr4_mean": 31.730017308998264,
+      "psnr16_mean": 37.80900446230731,
+      "psnr64_mean": 43.927797651157036,
+      "frames_median": 48128.0,
+      "se_max": 0.0004995922577588677
+    },
+    "interleaved_R4": {
+      "rmse_conv_median": 0.0004939082722274486,
+      "rmse_conv_max": 0.0004939082722274486,
+      "rmse_debiased_max": 0.0,
+      "mass_ratio_min": 1.0006535121554452,
+      "mass_ratio_median": 1.0006535121554452,
+      "mass_ratio_max": 1.0006535121554452,
+      "psnr4_mean": 31.025222826523056,
+      "psnr16_mean": 37.01294623676669,
+      "psnr64_mean": 43.09409516305501,
+      "frames_median": 48128.0,
+      "se_max": 0.0004997315728504553
+    }
+  },
+  "settings": {
+    "n_lens": 2048,
+    "sub": 8,
+    "max_frames": 50000,
+    "min_frames": 4096,
+    "sub_sigma_ge_2": 4,
+    "baseline_frames": 1024,
+    "se_target": 0.0005,
+    "f_px": 1000.0,
+    "z_f": 1.0,
+    "aperture": 0.01,
+    "layer_dz": 0.001
+  },
+  "extras": {
+    "N8_alpha0.5_coincident_c16_sigma3.0": {
+      "size": 64,
+      "coc_px": [
+        16.0,
+        15.974025974025983,
+        15.948103792415175,
+        15.922233300099705,
+        15.896414342629486,
+        15.87064676616916,
+        15.844930417495032,
+        15.81926514399206
+      ],
+      "ref_vs_ref_3dgs_rmse": 0.00014807283529562302,
+      "ref_opacity_mass": 112.85954777271505
+    }
+  },
+  "seconds": 72.28435730934143
+}

@@ -1,0 +1,3 @@
+# Keeps pip from replacing the CUDA 12.4 build of torch (lpips pulls torchvision).
+torch==2.4.1
+torchvision==0.19.1

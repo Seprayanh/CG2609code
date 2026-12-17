@@ -1,0 +1,7 @@
+{
+  "name": "t4_dof_bicycle_c050_pinhole",
+  "samples": 256,
+  "sampler": "sobol",
+  "backend": "gsplat",
+  "linear_average": false
+}

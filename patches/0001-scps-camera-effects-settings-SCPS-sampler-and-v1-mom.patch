@@ -1,0 +1,748 @@
+From 9710fe86cf6125d778ea30ecfd4a74bde4821421 Mon Sep 17 00:00:00 2001
+From: scps <scps@localhost>
+Date: Thu, 17 Dec 2026 14:35:35 +0000
+Subject: [PATCH 1/5] scps: camera-effects settings, SCPS sampler and v1 moment
+ matching (src/dof/camera_effects.cuh)
+
+---
+ src/config.h               |   2 +
+ src/dof/camera_effects.cuh | 676 +++++++++++++++++++++++++++++++++++++
+ src/render_settings.cuh    |  11 +
+ 3 files changed, 689 insertions(+)
+ create mode 100644 src/dof/camera_effects.cuh
+
+diff --git a/src/config.h b/src/config.h
+index ff0f7bd..d3cc851 100644
+--- a/src/config.h
++++ b/src/config.h
+@@ -12,7 +12,9 @@
+ 
+ // WARNING: DISABLING OR ENABLING SPHERICAL HARMONICS AFFECTS PLY FILE WRITES
+ 
++#ifndef GPS_DOF_NO_COMPRESSION
+ #define USE_COMPRESSED_GAUSSIANS // If defined, use 16 bytes for geometry, 60 bytes for SH (if enabled).
++#endif
+ //#define DISABLE_SPHERICAL_HARMONICS // If defined, SH evaluation is disabled. This significantly decreases the VRAM footprint of the renderer.
+ //#define USE_SDR_COLOR // If defined, uses a 32 bit word instead of a vec3 to store color per Gaussian, DISABLE_SPHERICAL_HARMONICS preferably used together with.
+ //#define ENABLE_FREEZING_CULLING // If defined, an option appears in the menu to freeze the frustum so occlusion culling can be inspected. Used in Fig 13. in the paper.
+diff --git a/src/dof/camera_effects.cuh b/src/dof/camera_effects.cuh
+new file mode 100644
+index 0000000..a8f3534
+--- /dev/null
++++ b/src/dof/camera_effects.cuh
+@@ -0,0 +1,676 @@
++// =====================================================================================
++// Camera effects for Gaussian Point Splatting: depth of field and motion blur.
++//
++//   [SCPS]        Subpixel-Consistent Point Splatting (ours, default): lens & shutter samples,
++//                 subpixel classes, class-consistent candidate filtering, shared-Sigma early
++//                 screening, multi-draw warp compaction.
++//   [Baseline v1] per-Gaussian moment matching (independent blurring, biased).
++//
++// Python twins: prototype/interleave.py (SCPS), prototype/dof_footprint.py (v1);
++// checked bit for bit by tests/test_camera_effects_parity.py.
++// =====================================================================================
++#pragma once
++
++#if defined(__CUDACC__)
++#define GPSDOF_HD __host__ __device__ __forceinline__
++#else
++#define GPSDOF_HD inline
++#endif
++
++#include <cmath>
++#include <cstdint>
++#include <cstring>
++#include <glm/glm.hpp>
++
++// constants
++#define GPSDOF_ALPHA_CUTOFF (1.0f / 255.0f)
++#define GPSDOF_MAX_CLASSES 16
++#define GPSDOF_SAMPLER_LD 0
++#define GPSDOF_SAMPLER_RANDOM 1
++#define GPSDOF_SAMPLER_LD_FIXED_JITTER 2
++#define GPSDOF_COMPACT_BATCH 2
++#define GPSDOF_COMPACT_MAX_BLOCK 256
++
++// User settings (GUI, command line, headless job files). Lengths in world units, sizes in output pixels.
++struct CameraEffectsSettings {
++	// depth of field (thin lens)
++	bool dof_enabled = false;
++	float aperture_radius = 0.02f;
++	float focus_distance = 5.0f;
++	float coc_max_px = 0.0f;
++
++	// camera motion blur
++	bool camera_motion_blur = false;
++	float shutter_fraction = 0.5f;
++
++	// object motion blur (Gaussians inside an AABB move rigidly)
++	bool object_motion_enabled = false;
++	bool object_motion_animate = true;
++	glm::vec3 object_aabb_min{ -1.0f, -1.0f, -1.0f };
++	glm::vec3 object_aabb_max{ 1.0f, 1.0f, 1.0f };
++	glm::vec3 object_motion_amplitude{ 0.5f, 0.0f, 0.0f };
++	float object_motion_frequency = 0.5f;
++	float object_shutter_time = 1.0f / 30.0f;
++
++	float motion_max_px = 0.0f;
++	bool scale_alpha_cutoff = true;
++
++	// method: true = SCPS, false = v1 moment matching; R x R subpixel classes
++	bool interleaved = true;
++	int interleave_R = 2;
++
++	// frame accumulation: order of the camera samples across frames
++	int frame_sampler = GPSDOF_SAMPLER_LD_FIXED_JITTER;
++	uint32_t run_seed = 0;
++	bool run_seed_fixed = false;
++	int frame_index = -1;
++
++	// multi-draw warp compaction on/off (same image either way)
++	bool interleave_compaction = true;
++
++	// per-frame state resolved by the viewer / headless runner
++	bool vp_open_valid = false;
++	glm::mat4 vp_open = glm::mat4(1.0f);
++	glm::vec3 object_offset_open{ 0.0f };
++	glm::vec3 object_offset_close{ 0.0f };
++
++	bool pick_focus_requested = false;
++	glm::ivec2 pick_pixel{ 0, 0 };
++};
++
++// Kernel parameters (plain data, passed by value).
++struct CameraEffectsParams {
++	int dof_enabled;
++	float aperture_radius;
++	float focus_distance;
++	float coc_max;
++	int camera_motion_enabled;
++	glm::mat4 vp_open;
++	int object_motion_enabled;
++	glm::vec3 object_aabb_min;
++	glm::vec3 object_aabb_max;
++	glm::vec3 object_offset_open;
++	glm::vec3 object_offset_close;
++	float motion_max;
++	int scale_alpha_cutoff;
++	glm::vec2 focal;
++
++	int interleaved;
++	int R;
++	glm::vec2 lens_absmax;
++	int compaction;
++};
++
++// [SCPS] Per-frame camera sample of every subpixel class (lens offset in pixels, shutter time).
++struct InterleaveSamples {
++	float lens_px_x[GPSDOF_MAX_CLASSES];
++	float lens_px_y[GPSDOF_MAX_CLASSES];
++	float shutter[GPSDOF_MAX_CLASSES];
++};
++
++namespace GpsDof {
++
++	// settings -> kernel parameters (render-buffer pixels)
++	inline CameraEffectsParams make_params(const CameraEffectsSettings& s, const glm::vec2& focal_up, const int supersampling_factor) {
++		CameraEffectsParams p;
++		p.dof_enabled = (s.dof_enabled && s.aperture_radius > 0.0f && s.focus_distance > 0.0f) ? 1 : 0;
++		p.aperture_radius = s.aperture_radius;
++		p.focus_distance = s.focus_distance > 0.0f ? s.focus_distance : 1.0f;
++		p.coc_max = s.coc_max_px * static_cast<float>(supersampling_factor);
++		p.camera_motion_enabled = (s.camera_motion_blur && s.vp_open_valid) ? 1 : 0;
++		p.vp_open = s.vp_open;
++		p.object_motion_enabled = s.object_motion_enabled ? 1 : 0;
++		p.object_aabb_min = s.object_aabb_min;
++		p.object_aabb_max = s.object_aabb_max;
++		p.object_offset_open = s.object_offset_open;
++		p.object_offset_close = s.object_offset_close;
++		p.motion_max = s.motion_max_px * static_cast<float>(supersampling_factor);
++		p.scale_alpha_cutoff = s.scale_alpha_cutoff ? 1 : 0;
++		p.focal = focal_up;
++		p.interleaved = 0;
++		p.R = 1;
++		p.lens_absmax = glm::vec2(0.0f);
++		p.compaction = 0;
++		return p;
++	}
++
++	// ---------------------------------------------------------------------------------
++	// [SCPS: Lens & shutter samples] R^2 stratified lens samples a_s and shutter times t_s per frame,
++	// frame-indexed low-discrepancy order for frame accumulation
++	// ---------------------------------------------------------------------------------
++	struct SplitMix64 {
++		uint64_t state;
++		explicit SplitMix64(const uint64_t seed) : state(seed) {}
++		uint64_t next() {
++			state += 0x9E3779B97F4A7C15ull;
++			uint64_t z = state;
++			z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
++			z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
++			return z ^ (z >> 31);
++		}
++		double uniform() { return static_cast<double>(next() >> 11) * (1.0 / 9007199254740992.0); }
++	};
++
++	inline void concentric_disk(const double ux, const double uy, double& dx, double& dy) {
++		const double kPi = 3.14159265358979323846;
++		const double ox = 2.0 * ux - 1.0, oy = 2.0 * uy - 1.0;
++		if (ox == 0.0 && oy == 0.0) { dx = 0.0; dy = 0.0; return; }
++		double r, phi;
++		if (std::fabs(ox) > std::fabs(oy)) { r = ox; phi = (kPi / 4.0) * (oy / ox); }
++		else { r = oy; phi = kPi / 2.0 - (kPi / 4.0) * (ox / oy); }
++		dx = r * std::cos(phi);
++		dy = r * std::sin(phi);
++	}
++
++	inline int clamp_interleave_R(const int R) { return R >= 4 ? 4 : (R >= 2 ? 2 : 1); }
++
++	inline double frac_lattice(const uint32_t f, const double c, const double o) {
++		volatile double prod = static_cast<double>(f) * c;
++		const double v = prod + o;
++		return v - std::floor(v);
++	}
++
++	inline const char* frame_sampler_name(const int sampler) {
++		return sampler == GPSDOF_SAMPLER_RANDOM ? "random" : (sampler == GPSDOF_SAMPLER_LD_FIXED_JITTER ? "ld_fixed_jitter" : "ld");
++	}
++	inline int frame_sampler_from_name(const char* name) {
++		const auto eq = [](const char* a, const char* b) { while (*a && *a == *b) { ++a; ++b; } return *a == *b; };
++		if (eq(name, "ld")) return GPSDOF_SAMPLER_LD;
++		if (eq(name, "random")) return GPSDOF_SAMPLER_RANDOM;
++		if (eq(name, "ld_fixed_jitter")) return GPSDOF_SAMPLER_LD_FIXED_JITTER;
++		return -1;
++	}
++
++	inline void run_offsets(const uint32_t run_seed, double out[3]) {
++		SplitMix64 rng(static_cast<uint64_t>(run_seed));
++		out[0] = rng.uniform();
++		out[1] = rng.uniform();
++		out[2] = rng.uniform();
++	}
++
++	inline void make_samples_raw(int R, const float aperture, const uint32_t frame_seed,
++		const uint32_t frame_index, const double run_off[3], const int sampler,
++		glm::vec2* lens, float* shutter) {
++		R = clamp_interleave_R(R);
++		const int n = R * R;
++		const bool ld = sampler != GPSDOF_SAMPLER_RANDOM;
++		const bool fixed_jitter = sampler == GPSDOF_SAMPLER_LD_FIXED_JITTER;
++		SplitMix64 rng(static_cast<uint64_t>(frame_seed));
++		SplitMix64 jitter_rng(fixed_jitter ? static_cast<uint64_t>(run_off[0] * 9007199254740992.0) : 0u);
++		const double rx = rng.uniform();
++		const double ry = rng.uniform();
++		const double sx = ld ? frac_lattice(frame_index, 0.7548776662466927, run_off[0]) : rx;
++		const double sy = ld ? frac_lattice(frame_index, 0.5698402909980532, run_off[1]) : ry;
++		for (int s = 0; s < n; ++s) {
++			const int i = s % R, j = s / R;
++			double jx = rng.uniform();
++			double jy = rng.uniform();
++			if (fixed_jitter) { jx = jitter_rng.uniform(); jy = jitter_rng.uniform(); }
++			double ux = (i + jx) / R + sx; ux -= std::floor(ux);
++			double uy = (j + jy) / R + sy; uy -= std::floor(uy);
++			double dx, dy;
++			concentric_disk(ux, uy, dx, dy);
++			lens[s] = glm::vec2(static_cast<float>(aperture * dx), static_cast<float>(aperture * dy));
++		}
++		const double o_f = ld ? frac_lattice(frame_index, 0.6180339887498949, run_off[2]) : 0.0;
++		double tt[GPSDOF_MAX_CLASSES];
++		for (int k = 0; k < n; ++k) {
++			const double v = rng.uniform();
++			tt[k] = (k + (ld ? o_f : v)) / n;
++		}
++		for (int k = n - 1; k >= 1; --k) {
++			const int j = static_cast<int>(rng.next() % static_cast<uint64_t>(k + 1));
++			const double tmp = tt[k]; tt[k] = tt[j]; tt[j] = tmp;
++		}
++		for (int k = 0; k < n; ++k) shutter[k] = static_cast<float>(tt[k]);
++	}
++
++	inline uint32_t resolve_frame_index(const CameraEffectsSettings& s, const int render_frame) {
++		return static_cast<uint32_t>(s.frame_index >= 0 ? s.frame_index : render_frame);
++	}
++
++	inline void make_samples(const CameraEffectsSettings& s, const uint32_t frame_seed, const uint32_t frame_index,
++		CameraEffectsParams& p, InterleaveSamples& table,
++		glm::vec2* lens_out = nullptr, float* shutter_out = nullptr) {
++		p.interleaved = s.interleaved ? 1 : 0;
++		p.R = clamp_interleave_R(s.interleave_R);
++		p.compaction = s.interleave_compaction ? 1 : 0;
++		const int n = p.R * p.R;
++		const float A = p.dof_enabled ? s.aperture_radius : 0.0f;
++		double off[3];
++		run_offsets(s.run_seed, off);
++		glm::vec2 lens[GPSDOF_MAX_CLASSES];
++		float shutter[GPSDOF_MAX_CLASSES];
++		make_samples_raw(p.R, A, frame_seed, frame_index, off, s.frame_sampler, lens, shutter);
++		p.lens_absmax = glm::vec2(0.0f);
++		for (int k = 0; k < GPSDOF_MAX_CLASSES; ++k) {
++			if (k < n) {
++				p.lens_absmax.x = std::fmax(p.lens_absmax.x, std::fabs(lens[k].x));
++				p.lens_absmax.y = std::fmax(p.lens_absmax.y, std::fabs(lens[k].y));
++				table.lens_px_x[k] = p.focal.x * lens[k].x;
++				table.lens_px_y[k] = p.focal.y * -lens[k].y;
++				table.shutter[k] = shutter[k];
++			}
++			else {
++				lens[k] = glm::vec2(0.0f);
++				shutter[k] = 1.0f;
++				table.lens_px_x[k] = 0.0f;
++				table.lens_px_y[k] = 0.0f;
++				table.shutter[k] = 1.0f;
++			}
++			if (lens_out) lens_out[k] = lens[k];
++			if (shutter_out) shutter_out[k] = shutter[k];
++		}
++	}
++
++	// ---------------------------------------------------------------------------------
++	// Shared helpers: projection, object motion
++	// ---------------------------------------------------------------------------------
++	GPSDOF_HD bool any_enabled(const CameraEffectsParams& p) {
++		return p.dof_enabled || p.camera_motion_enabled || p.object_motion_enabled;
++	}
++
++	GPSDOF_HD bool in_aabb(const glm::vec3& x, const glm::vec3& mn, const glm::vec3& mx) {
++		return x.x >= mn.x && x.y >= mn.y && x.z >= mn.z && x.x <= mx.x && x.y <= mx.y && x.z <= mx.z;
++	}
++
++	GPSDOF_HD bool project_to_pixel(const glm::mat4& vp, const glm::vec3& x, const int up_width, const int up_height, glm::vec2& out) {
++		glm::vec4 c = vp * glm::vec4(x, 1.0f);
++		if (!(c.w > 1e-6f)) return false;
++		out = (glm::vec2(c.x, c.y) / c.w * 0.5f + glm::vec2(0.5f)) * glm::vec2(static_cast<float>(up_width), static_cast<float>(up_height));
++		return true;
++	}
++
++	// ---------------------------------------------------------------------------------
++	// [Baseline v1 moment matching] circle of confusion and blurred footprint
++	// Sigma_b = Sigma + c^2/4 I + d d^T/12, alpha_b = alpha sqrt(det Sigma / det Sigma_b)
++	// ---------------------------------------------------------------------------------
++	GPSDOF_HD glm::vec2 coc_radius(const CameraEffectsParams& p, const float depth) {
++		const float k = p.aperture_radius * fabsf(1.0f / depth - 1.0f / p.focus_distance);
++		glm::vec2 c = p.focal * k;
++		if (p.coc_max > 0.0f) {
++			const float m = fmaxf(c.x, c.y);
++			if (m > p.coc_max) c *= p.coc_max / m;
++		}
++		return c;
++	}
++
++	GPSDOF_HD void blur_footprint(const CameraEffectsParams& p, const float depth, glm::vec2 motion,
++		glm::vec2& mean, glm::vec3& cov, float& det, float& alpha_scale, float& alpha_cutoff) {
++		const float det_in = det;
++		if (p.dof_enabled) {
++			const glm::vec2 c = coc_radius(p, depth);
++			cov.x += 0.25f * c.x * c.x;
++			cov.z += 0.25f * c.y * c.y;
++		}
++		if (p.motion_max > 0.0f) {
++			const float len = sqrtf(motion.x * motion.x + motion.y * motion.y);
++			if (len > p.motion_max) motion *= p.motion_max / len;
++		}
++		const float inv12 = 1.0f / 12.0f;
++		cov.x += inv12 * motion.x * motion.x;
++		cov.y += inv12 * motion.x * motion.y;
++		cov.z += inv12 * motion.y * motion.y;
++		mean -= 0.5f * motion;
++
++		det = cov.x * cov.z - cov.y * cov.y;
++		det = fmaxf(det, det_in);
++		alpha_scale = sqrtf(det_in / det);
++		alpha_cutoff = p.scale_alpha_cutoff ? GPSDOF_ALPHA_CUTOFF * alpha_scale : GPSDOF_ALPHA_CUTOFF;
++	}
++
++	// ---------------------------------------------------------------------------------
++	// [SCPS] Explicitly rounded float ops (identical results with and without warp compaction)
++	// ---------------------------------------------------------------------------------
++	GPSDOF_HD float fma_rn(const float a, const float b, const float c) {
++#if defined(__CUDA_ARCH__)
++		return __fmaf_rn(a, b, c);
++#else
++		return std::fma(a, b, c);
++#endif
++	}
++	GPSDOF_HD float mul_rn(const float a, const float b) {
++#if defined(__CUDA_ARCH__)
++		return __fmul_rn(a, b);
++#else
++		return a * b;
++#endif
++	}
++	GPSDOF_HD float add_rn(const float a, const float b) {
++#if defined(__CUDA_ARCH__)
++		return __fadd_rn(a, b);
++#else
++		return a + b;
++#endif
++	}
++	GPSDOF_HD float sub_rn(const float a, const float b) {
++#if defined(__CUDA_ARCH__)
++		return __fsub_rn(a, b);
++#else
++		return a - b;
++#endif
++	}
++	GPSDOF_HD float sqrt_rn(const float a) {
++#if defined(__CUDA_ARCH__)
++		return __fsqrt_rn(a);
++#else
++		return std::sqrt(a);
++#endif
++	}
++	GPSDOF_HD float exp_fast(const float a) {
++#if defined(__CUDA_ARCH__)
++		return __expf(a);
++#else
++		return std::exp(a);
++#endif
++	}
++
++	// ---------------------------------------------------------------------------------
++	// [GPS core] point sampling from the (pinhole) Gaussian, conic, extent, depth key
++	// ---------------------------------------------------------------------------------
++	struct SampleFactor {
++		float c0, c1, c2;
++	};
++	GPSDOF_HD SampleFactor sample_factor(const glm::vec3& cov) {
++		SampleFactor L;
++		L.c0 = sqrt_rn(cov.x);
++		L.c1 = cov.y / L.c0;
++		L.c2 = sqrt_rn(fma_rn(-L.c1, L.c1, cov.z));
++		return L;
++	}
++
++	GPSDOF_HD glm::vec2 sample_point(const glm::vec2& b, const SampleFactor& L, const float ux, const float uy) {
++		return glm::vec2(fma_rn(L.c0, ux, b.x), fma_rn(L.c2, uy, fma_rn(L.c1, ux, b.y)));
++	}
++
++	GPSDOF_HD glm::vec3 splat_conic(const glm::vec3& cov, const float det) {
++		const float inv_det = 1.0f / det;
++		return glm::vec3(mul_rn(cov.z, inv_det), mul_rn(-cov.y, inv_det), mul_rn(cov.x, inv_det));
++	}
++
++	GPSDOF_HD glm::vec2 splat_extent(const glm::vec3& cov, const float trunc) {
++		return glm::vec2(ceilf(mul_rn(trunc, sqrt_rn(cov.x))), ceilf(mul_rn(trunc, sqrt_rn(cov.z))));
++	}
++
++	GPSDOF_HD glm::vec2 ndc_to_pixel(const float nx, const float ny, const int width, const int height) {
++		return glm::vec2(mul_rn(fma_rn(nx, 0.5f, 0.5f), static_cast<float>(width)),
++			mul_rn(fma_rn(ny, 0.5f, 0.5f), static_cast<float>(height)));
++	}
++
++	GPSDOF_HD glm::vec2 pixel_delta(const glm::vec2& m, const int x, const int y) {
++		return glm::vec2(sub_rn(m.x, static_cast<float>(x)), sub_rn(m.y, static_cast<float>(y)));
++	}
++
++	GPSDOF_HD float gaussian_weight(const glm::vec3& conic, const glm::vec2& d) {
++		const float q = fma_rn(mul_rn(conic.x, d.x), d.x, mul_rn(mul_rn(conic.z, d.y), d.y));
++		const float sigma = fma_rn(-0.5f, q, -mul_rn(mul_rn(conic.y, d.x), d.y));
++		if (sigma > 0.0f) return 0.0f;
++		return exp_fast(sigma);
++	}
++
++	GPSDOF_HD uint64_t depth_quantize(const float z, const float near_plane, const float far_plane, const uint64_t depth_max) {
++		const float t = fminf(fmaxf(sub_rn(fabsf(z), near_plane) / sub_rn(far_plane, near_plane), 0.0f), 1.0f);
++		return static_cast<uint64_t>(mul_rn(t, static_cast<float>(depth_max))) & depth_max;
++	}
++
++	// [Motion blur] screen position and depth at shutter open
++	GPSDOF_HD void open_state(const glm::vec4& clip_open, const glm::vec2& p_close, const float z_close,
++		const float motion_max, const int width, const int height, glm::vec2& p_open, float& z_open) {
++		const float nx = clip_open.x / clip_open.w, ny = clip_open.y / clip_open.w;
++		const glm::vec2 d(fma_rn(-fma_rn(nx, 0.5f, 0.5f), static_cast<float>(width), p_close.x),
++			fma_rn(-fma_rn(ny, 0.5f, 0.5f), static_cast<float>(height), p_close.y));
++		const float dz = sub_rn(z_close, clip_open.w);
++		if (motion_max > 0.0f) {
++			const float len = sqrt_rn(fma_rn(d.x, d.x, mul_rn(d.y, d.y)));
++			if (len > motion_max) {
++				const float k = motion_max / len;
++				p_open = glm::vec2(fma_rn(-d.x, k, p_close.x), fma_rn(-d.y, k, p_close.y));
++				z_open = fmaxf(fma_rn(-dz, k, z_close), 0.2f);
++				return;
++			}
++		}
++		p_open = glm::vec2(sub_rn(p_close.x, d.x), sub_rn(p_close.y, d.y));
++		z_open = fmaxf(sub_rn(z_close, dz), 0.2f);
++	}
++
++	GPSDOF_HD glm::vec2 motion_segment(const glm::vec2& p_open, const glm::vec2& p_close) {
++		return glm::vec2(sub_rn(p_close.x, p_open.x), sub_rn(p_close.y, p_open.y));
++	}
++
++
++	// ---------------------------------------------------------------------------------
++	// [SCPS: Subpixel classes] s = (x mod R) + R (y mod R); candidate shift delta_s of class s:
++	//   lens:    f_px * a_s * (1/z_f - 1/z)      shutter: t_s * (p_close - p_open)
++	// ---------------------------------------------------------------------------------
++	GPSDOF_HD int class_of(const int x, const int y, const int R) {
++		const int mx = ((x % R) + R) % R;
++		const int my = ((y % R) + R) % R;
++		return mx + R * my;
++	}
++
++	GPSDOF_HD glm::vec2 shifted_mean(const glm::vec2& mu, const float depth, const float z_f,
++		const glm::vec2& f_px, const glm::vec2& a, const float g_max = 3.0e38f) {
++		const float g = fminf(fmaxf(1.0f / z_f - 1.0f / depth, -g_max), g_max);
++		return mu + f_px * a * g;
++	}
++
++	GPSDOF_HD float defocus_g_max(const CameraEffectsParams& p) {
++		const float fm = fmaxf(p.focal.x, p.focal.y);
++		if (!(p.coc_max > 0.0f) || !(p.aperture_radius > 0.0f) || !(fm > 0.0f)) return 3.0e38f;
++		return p.coc_max / (fm * p.aperture_radius);
++	}
++
++
++	GPSDOF_HD int floor_to_int(const float v) {
++#if defined(__CUDA_ARCH__)
++		return __float2int_rd(v);
++#else
++		return static_cast<int>(std::floor(v));
++#endif
++	}
++
++	GPSDOF_HD float defocus_g(const float inv_zf, const float z, const float g_max) {
++		return fminf(fmaxf(sub_rn(inv_zf, 1.0f / z), -g_max), g_max);
++	}
++
++	GPSDOF_HD float class_depth(const float t, const float z_open, const float dz) {
++		return fma_rn(t, dz, z_open);
++	}
++
++	// candidate position q_s = q0 + delta_s
++	template<bool MOTION, bool DOF>
++	GPSDOF_HD glm::vec2 class_point(const float lx, const float ly, const float t, const glm::vec2& b,
++		const float g, const glm::vec2& motion, const float z_open, const float dz, const float inv_zf, const float g_max) {
++		float gs = g;
++		if constexpr (MOTION && DOF) gs = defocus_g(inv_zf, class_depth(t, z_open, dz), g_max);
++		glm::vec2 r = b;
++		if constexpr (MOTION) r = glm::vec2(fma_rn(t, motion.x, r.x), fma_rn(t, motion.y, r.y));
++		if constexpr (DOF) r = glm::vec2(fma_rn(lx, gs, r.x), fma_rn(ly, gs, r.y));
++		return r;
++	}
++
++	GPSDOF_HD int floor_low_bits(const float v) {
++#if defined(__CUDA_ARCH__)
++		return __float_as_int(__fadd_rd(v, 12582912.0f));
++#else
++		return static_cast<int>(std::floor(v));
++#endif
++	}
++
++	template<int R>
++	GPSDOF_HD int class_of_pow2(const int x, const int y) {
++		static_assert(R == 1 || R == 2 || R == 4, "R must be 1, 2 or 4");
++		return (x & (R - 1)) | ((y & (R - 1)) << (R == 4 ? 2 : (R == 2 ? 1 : 0)));
++	}
++
++	// screen bounds (16-pixel tiles) of a Gaussian over all classes / of one class
++	GPSDOF_HD bool tile_bounds(const glm::vec2& lo, const glm::vec2& hi, const int width, const int height,
++		glm::ivec2& out_min, glm::ivec2& out_max) {
++		const int TILE = 16;
++		int tx0 = static_cast<int>(floorf(lo.x / TILE));
++		int ty0 = static_cast<int>(floorf(lo.y / TILE));
++		int tx1 = static_cast<int>(ceilf(hi.x / TILE));
++		int ty1 = static_cast<int>(ceilf(hi.y / TILE));
++		const int tiles_x = (width + TILE - 1) / TILE;
++		const int tiles_y = (height + TILE - 1) / TILE;
++		if (tx1 <= 0 || ty1 <= 0 || tx0 >= tiles_x || ty0 >= tiles_y) return false;
++		tx0 = tx0 > 0 ? tx0 : 0;
++		ty0 = ty0 > 0 ? ty0 : 0;
++		tx1 = tx1 < tiles_x ? tx1 : tiles_x;
++		ty1 = ty1 < tiles_y ? ty1 : tiles_y;
++		out_min = glm::ivec2(tx0 * TILE, ty0 * TILE);
++		out_max = glm::ivec2(tx1 * TILE, ty1 * TILE);
++		return true;
++	}
++
++	GPSDOF_HD void interleaved_union_box(const CameraEffectsParams& p, const glm::vec2& p_open, const glm::vec2& p_close,
++		const float z_open, const float z_close, const glm::vec2& ext, glm::vec2& lo, glm::vec2& hi) {
++		glm::vec2 m(1.0f);
++		if (p.dof_enabled) {
++			const float gm = defocus_g_max(p);
++			const float g0 = fminf(fabsf(sub_rn(1.0f / p.focus_distance, 1.0f / z_open)), gm);
++			const float g1 = fminf(fabsf(sub_rn(1.0f / p.focus_distance, 1.0f / z_close)), gm);
++			const float g = fmaxf(g0, g1);
++			m = glm::vec2(fma_rn(mul_rn(p.focal.x, p.lens_absmax.x), g, 1.0f), fma_rn(mul_rn(p.focal.y, p.lens_absmax.y), g, 1.0f));
++		}
++		lo = glm::vec2(sub_rn(sub_rn(fminf(p_open.x, p_close.x), m.x), ext.x), sub_rn(sub_rn(fminf(p_open.y, p_close.y), m.y), ext.y));
++		hi = glm::vec2(add_rn(add_rn(fmaxf(p_open.x, p_close.x), m.x), ext.x), add_rn(add_rn(fmaxf(p_open.y, p_close.y), m.y), ext.y));
++	}
++
++
++	GPSDOF_HD bool class_tile_bounds(const glm::vec2& m, const glm::vec2& ext, const int width, const int height,
++		glm::ivec2& out_min, glm::ivec2& out_max) {
++		return tile_bounds(glm::vec2(sub_rn(m.x, ext.x), sub_rn(m.y, ext.y)), glm::vec2(add_rn(m.x, ext.x), add_rn(m.y, ext.y)),
++			width, height, out_min, out_max);
++	}
++
++	// ---------------------------------------------------------------------------------
++	// [SCPS: Class-consistent match + shared-Sigma early screening]
++	// class_hit:   keep iff s(q_s) = s. All candidates share the pinhole covariance, so this test needs only
++	//              q0 and the shift; no Gaussian evaluation before a candidate is known to match.
++	// class_splat: full evaluation of a matched candidate (bounds, Gaussian weight, 1/255 cutoff, depth).
++	// ---------------------------------------------------------------------------------
++	template<int R, bool MOTION, bool DOF>
++	GPSDOF_HD bool class_hit(const float lx, const float ly, const float t, const int s, const glm::vec2& q0,
++		const float g, const glm::vec2& motion, const float z_open, const float dz, const float inv_zf, const float g_max) {
++		const glm::vec2 q = class_point<MOTION, DOF>(lx, ly, t, q0, g, motion, z_open, dz, inv_zf, g_max);
++		return class_of_pow2<R>(floor_low_bits(q.x), floor_low_bits(q.y)) == s;
++	}
++
++	GPSDOF_HD bool splat_accept(const glm::vec2& m, const glm::ivec2& bmin, const glm::ivec2& bmax, const int x, const int y,
++		const glm::vec3& conic, const float opacity) {
++		if (x < bmin.x || x >= bmax.x || y < bmin.y || y >= bmax.y) return false;
++		return !(mul_rn(opacity, gaussian_weight(conic, pixel_delta(m, x, y))) < GPSDOF_ALPHA_CUTOFF);
++	}
++
++	template<bool MOTION, bool DOF>
++	GPSDOF_HD bool class_splat(const float lx, const float ly, const float t, const glm::vec2& q0, const glm::vec2& base,
++		const float g, const glm::vec2& motion, const float z_open, const float dz, const float inv_zf, const float g_max,
++		const glm::vec2& ext, const glm::vec3& conic, const float opacity, const int width, const int height,
++		int& x, int& y, float& z_s) {
++		const glm::vec2 q = class_point<MOTION, DOF>(lx, ly, t, q0, g, motion, z_open, dz, inv_zf, g_max);
++		x = floor_to_int(q.x);
++		y = floor_to_int(q.y);
++		const glm::vec2 m = class_point<MOTION, DOF>(lx, ly, t, base, g, motion, z_open, dz, inv_zf, g_max);
++		glm::ivec2 bmin, bmax;
++		if (!class_tile_bounds(m, ext, width, height, bmin, bmax)) return false;
++		if (!splat_accept(m, bmin, bmax, x, y, conic, opacity)) return false;
++		z_s = MOTION ? class_depth(t, z_open, dz) : 0.0f;
++		return true;
++	}
++
++
++	// ---------------------------------------------------------------------------------
++	// [SCPS: Multi-draw warp compaction] bit tricks for the warp-wide work list and the
++	// shared-memory staging layout (CompactStage)
++	// ---------------------------------------------------------------------------------
++	GPSDOF_HD int popc32(const uint32_t v) {
++#if defined(__CUDA_ARCH__)
++		return __popc(v);
++#else
++		uint32_t x = v - ((v >> 1) & 0x55555555u);
++		x = (x & 0x33333333u) + ((x >> 2) & 0x33333333u);
++		x = (x + (x >> 4)) & 0x0F0F0F0Fu;
++		return static_cast<int>((x * 0x01010101u) >> 24);
++#endif
++	}
++
++	template<int BITS>
++	GPSDOF_HD int nth_set_bit(uint32_t m, int r) {
++		static_assert(BITS == 2 || BITS == 4 || BITS == 8 || BITS == 16 || BITS == 32, "BITS must be a power of two in [2, 32]");
++		int pos = 0;
++#if defined(__CUDA_ARCH__)
++#pragma unroll
++#endif
++		for (int h = BITS / 2; h >= 1; h >>= 1) {
++			const int c = popc32(m & ((1u << h) - 1u));
++			const bool up = r >= c;
++			r = up ? r - c : r;
++			m = up ? (m >> h) : m;
++			pos = up ? pos + h : pos;
++		}
++		return pos;
++	}
++
++#if defined(__CUDACC__) && !defined(__clang__)
++#pragma nv_exec_check_disable
++#endif
++	template<class InclAt>
++	GPSDOF_HD int compact_source_lane(const int j, const InclAt& incl_at) {
++		int L = 0;
++#if defined(__CUDA_ARCH__)
++#pragma unroll
++#endif
++		for (int step = 16; step >= 1; step >>= 1) {
++			const int v = incl_at(L + step - 1);
++			L = (v <= j) ? L + step : L;
++		}
++		return L;
++	}
++
++	template<int BITS>
++	GPSDOF_HD uint32_t compact_pack(const int excl, const uint32_t mask) {
++		static_assert(BITS <= 16, "pack only for masks of at most 16 bits");
++		return (static_cast<uint32_t>(excl) << 16) | mask;
++	}
++	template<int BITS>
++	GPSDOF_HD void compact_unpack(const uint32_t packed, int& excl, uint32_t& mask) {
++		static_assert(BITS <= 16, "pack only for masks of at most 16 bits");
++		excl = static_cast<int>(packed >> 16);
++		mask = packed & 0xFFFFu;
++	}
++
++	GPSDOF_HD uint32_t stage_word(const float v) {
++#if defined(__CUDA_ARCH__)
++		return __float_as_uint(v);
++#else
++		uint32_t u;
++		std::memcpy(&u, &v, sizeof(u));
++		return u;
++#endif
++	}
++	GPSDOF_HD float stage_float(const uint32_t u) {
++#if defined(__CUDA_ARCH__)
++		return __uint_as_float(u);
++#else
++		float v;
++		std::memcpy(&v, &u, sizeof(v));
++		return v;
++#endif
++	}
++
++	template<bool MOTION>
++	struct CompactStage {
++		static constexpr int BASE_X = 0, BASE_Y = 1;
++		static constexpr int G = 2;
++		static constexpr int MOTION_X = 2, MOTION_Y = 3, Z_OPEN = 4, DZ = 5;
++		static constexpr int EXT_X = MOTION ? 6 : 3, EXT_Y = EXT_X + 1;
++		static constexpr int CONIC_X = EXT_X + 2, CONIC_Y = CONIC_X + 1, CONIC_Z = CONIC_X + 2;
++		static constexpr int OPACITY = CONIC_Z + 1;
++		static constexpr int COLOR_LO = OPACITY + 1, COLOR_HI = COLOR_LO + 1;
++		static constexpr int DEPTH_HI = COLOR_HI + 1;
++		static constexpr int WORDS = MOTION ? COLOR_HI + 1 : DEPTH_HI + 1;
++		static constexpr int STRIDE = WORDS | 1;
++	};
++
++}
+diff --git a/src/render_settings.cuh b/src/render_settings.cuh
+index 8c8bc93..b88cb17 100644
+--- a/src/render_settings.cuh
++++ b/src/render_settings.cuh
+@@ -9,6 +9,7 @@
+ #include "utils/utils.cuh"
+ #include <world/camera.h>
+ #include <utils/camera_loader.cuh>
++#include "dof/camera_effects.cuh"
+ 
+ #include <filesystem> 
+ #include <regex> 
+@@ -31,6 +32,12 @@ struct Statistics {
+ 
+     int numGaussiansOne = 0;
+     int numGaussiansTwo = 0;
++
++    // per-stage GPU times (filled when profile_stages is on)
++    float preprocessMs = 0.0f;
++    float distributeMs = 0.0f;
++    float splatMs = 0.0f;
++    float resolveMs = 0.0f;
+ };
+ 
+ struct RenderSettings {
+@@ -74,6 +81,10 @@ struct RenderSettings {
+     bool can_override_resolution = true;
+     bool load_cam_resolution_height_only  = true; //scale it such that it keeps aspect ratio and horizontal pixel count
+ 
++    // [Camera effects] depth of field / motion blur settings (src/dof/camera_effects.cuh)
++    CameraEffectsSettings camera_effects{};
++    bool profile_stages = false;
++
+     int max_eval_count = 40;
+     int frames_per_camera_keyframe = 10;
+     int total_test_keyframes = 0;
+-- 
+2.43.0
+

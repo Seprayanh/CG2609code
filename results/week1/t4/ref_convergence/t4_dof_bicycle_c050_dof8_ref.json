@@ -1,0 +1,12 @@
+{
+  "name": "t4_dof_bicycle_c050_dof8",
+  "samples": 256,
+  "sampler": "sobol",
+  "backend": "gsplat",
+  "linear_average": false,
+  "psnr_n64_vs_n256": 47.119614144178506,
+  "psnr_n256_vs_n256": Infinity,
+  "psnr_checkpoints": {
+    "64_vs_256": 47.119614144178506
+  }
+}

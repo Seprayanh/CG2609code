@@ -1,0 +1,103 @@
+[1] N2_alpha0.5_coincident_c8_sigma1.1: moment=0.0025/m1.088/f4096, per_point_offset=0.0017/m1.292/f4096, interleaved_R1=0.0006/m1.003/f4096, interleaved_R2=0.0006/m0.998/f4096, interleaved_R4=0.0006/m1.008/f4096 (5s)
+[2] N2_alpha0.5_coincident_c8_sigma3.0: moment=0.0064/m1.089/f4096, per_point_offset=0.0075/m1.209/f4096, interleaved_R1=0.0011/m0.998/f9728, interleaved_R2=0.0011/m1.000/f9728, interleaved_R4=0.0010/m0.999/f9728 (9s)
+[3] N2_alpha0.5_coincident_c16_sigma1.1: moment=0.0012/m1.060/f4096, per_point_offset=0.0007/m1.310/f4096, interleaved_R1=0.0004/m1.000/f4096, interleaved_R2=0.0005/m1.013/f4096, interleaved_R4=0.0004/m0.992/f4096 (16s)
+[4] N2_alpha0.5_coincident_c16_sigma3.0: moment=0.0059/m1.101/f4096, per_point_offset=0.0045/m1.290/f4096, interleaved_R1=0.0010/m0.997/f5888, interleaved_R2=0.0010/m1.001/f5888, interleaved_R4=0.0010/m1.003/f5888 (22s)
+[5] N2_alpha0.5_offset_c8_sigma1.1: moment=0.0025/m1.079/f4096, per_point_offset=0.0016/m1.282/f4096, interleaved_R1=0.0005/m1.003/f4096, interleaved_R2=0.0006/m0.997/f4096, interleaved_R4=0.0006/m1.003/f4096 (22s)
+[6] N2_alpha0.5_offset_c8_sigma3.0: moment=0.0046/m1.081/f4096, per_point_offset=0.0054/m1.200/f4096, interleaved_R1=0.0010/m0.999/f5632, interleaved_R2=0.0010/m0.997/f5376, interleaved_R4=0.0009/m1.001/f5632 (32s)
+[7] N2_alpha0.5_offset_c16_sigma1.1: moment=0.0012/m1.052/f4096, per_point_offset=0.0007/m1.300/f4096, interleaved_R1=0.0004/m0.998/f4096, interleaved_R2=0.0005/m0.999/f4096, interleaved_R4=0.0005/m1.001/f4096 (32s)
+[8] N2_alpha0.5_offset_c16_sigma3.0: moment=0.0047/m1.092/f4096, per_point_offset=0.0035/m1.279/f4096, interleaved_R1=0.0010/m0.999/f4096, interleaved_R2=0.0010/m1.000/f4096, interleaved_R4=0.0010/m1.005/f4096 (45s)
+[9] N2_alpha0.9_coincident_c8_sigma1.1: moment=0.0048/m1.199/f4096, per_point_offset=0.0069/m1.736/f4096, interleaved_R1=0.0007/m1.001/f4096, interleaved_R2=0.0007/m1.000/f4096, interleaved_R4=0.0007/m0.998/f4096 (45s)
+[10] N2_alpha0.9_coincident_c8_sigma3.0: moment=0.0143/m1.180/f4096, per_point_offset=0.0289/m1.498/f4096, interleaved_R1=0.0009/m1.001/f14336, interleaved_R2=0.0011/m1.001/f14336, interleaved_R4=0.0010/m1.001/f14336 (52s)
+[11] N2_alpha0.9_coincident_c16_sigma1.1: moment=0.0022/m1.169/f4096, per_point_offset=0.0029/m1.793/f4096, interleaved_R1=0.0006/m1.005/f4096, interleaved_R2=0.0006/m1.001/f4096, interleaved_R4=0.0006/m0.996/f4096 (55s)
+[12] N2_alpha0.9_coincident_c16_sigma3.0: moment=0.0116/m1.227/f4096, per_point_offset=0.0182/m1.731/f4096, interleaved_R1=0.0011/m1.000/f9472, interleaved_R2=0.0011/m0.999/f9216, interleaved_R4=0.0011/m1.001/f9472 (70s)
+[13] N2_alpha0.9_offset_c8_sigma1.1: moment=0.0047/m1.180/f4096, per_point_offset=0.0067/m1.709/f4096, interleaved_R1=0.0008/m1.007/f4096, interleaved_R2=0.0007/m0.997/f4096, interleaved_R4=0.0008/m1.002/f4096 (70s)
+[14] N2_alpha0.9_offset_c8_sigma3.0: moment=0.0101/m1.162/f4096, per_point_offset=0.0209/m1.476/f4096, interleaved_R1=0.0011/m1.001/f8192, interleaved_R2=0.0009/m1.002/f8192, interleaved_R4=0.0009/m1.002/f8192 (77s)
+[15] N2_alpha0.9_offset_c16_sigma1.1: moment=0.0021/m1.154/f4096, per_point_offset=0.0028/m1.763/f4096, interleaved_R1=0.0006/m0.997/f4096, interleaved_R2=0.0006/m1.000/f4096, interleaved_R4=0.0006/m1.013/f4096 (79s)
+[16] N2_alpha0.9_offset_c16_sigma3.0: moment=0.0090/m1.206/f4096, per_point_offset=0.0142/m1.702/f4096, interleaved_R1=0.0008/m0.999/f6144, interleaved_R2=0.0010/m0.999/f6144, interleaved_R4=0.0009/m1.001/f6144 (96s)
+[17] N2_alpha1.0_coincident_c8_sigma1.1: moment=0.0054/m1.228/f4096, per_point_offset=0.0103/m2.010/f4096, interleaved_R1=0.0007/m1.001/f4096, interleaved_R2=0.0008/m1.000/f4096, interleaved_R4=0.0008/m0.994/f4096 (96s)
+[18] N2_alpha1.0_coincident_c8_sigma3.0: moment=0.0169/m1.207/f4096, per_point_offset=0.0418/m1.659/f4096, interleaved_R1=0.0011/m1.000/f15360, interleaved_R2=0.0009/m1.001/f15360, interleaved_R4=0.0009/m1.000/f15360 (101s)
+[19] N2_alpha1.0_coincident_c16_sigma1.1: moment=0.0025/m1.202/f4096, per_point_offset=0.0043/m2.092/f4096, interleaved_R1=0.0006/m1.003/f4096, interleaved_R2=0.0006/m0.997/f4096, interleaved_R4=0.0006/m0.995/f4096 (105s)
+[20] N2_alpha1.0_coincident_c16_sigma3.0: moment=0.0133/m1.264/f4096, per_point_offset=0.0269/m1.996/f4096, interleaved_R1=0.0011/m1.000/f9984, interleaved_R2=0.0010/m1.001/f9984, interleaved_R4=0.0009/m0.999/f9984 (120s)
+[21] N2_alpha1.0_offset_c8_sigma1.1: moment=0.0053/m1.205/f4096, per_point_offset=0.0101/m1.972/f4096, interleaved_R1=0.0009/m0.998/f4096, interleaved_R2=0.0008/m1.003/f4096, interleaved_R4=0.0008/m1.003/f4096 (120s)
+[22] N2_alpha1.0_offset_c8_sigma3.0: moment=0.0118/m1.186/f4096, per_point_offset=0.0304/m1.631/f4096, interleaved_R1=0.0011/m1.000/f8704, interleaved_R2=0.0009/m1.000/f8704, interleaved_R4=0.0010/m1.001/f8704 (128s)
+[23] N2_alpha1.0_offset_c16_sigma1.1: moment=0.0024/m1.183/f4096, per_point_offset=0.0042/m2.050/f4096, interleaved_R1=0.0006/m1.000/f4096, interleaved_R2=0.0006/m1.005/f4096, interleaved_R4=0.0006/m1.004/f4096 (130s)
+[24] N2_alpha1.0_offset_c16_sigma3.0: moment=0.0103/m1.239/f4096, per_point_offset=0.0211/m1.957/f4096, interleaved_R1=0.0010/m1.001/f6656, interleaved_R2=0.0010/m1.001/f6656, interleaved_R4=0.0010/m1.002/f6656 (148s)
+[25] N4_alpha0.5_coincident_c8_sigma1.1: moment=0.0053/m1.342/f4096, per_point_offset=0.0050/m1.576/f4096, interleaved_R1=0.0008/m1.004/f4096, interleaved_R2=0.0007/m1.011/f4096, interleaved_R4=0.0007/m1.004/f4096 (148s)
+[26] N4_alpha0.5_coincident_c8_sigma3.0: moment=0.0153/m1.249/f4096, per_point_offset=0.0201/m1.379/f4096, interleaved_R1=0.0009/m1.000/f13824, interleaved_R2=0.0009/m1.000/f13824, interleaved_R4=0.0009/m1.001/f13824 (149s)
+[27] N4_alpha0.5_coincident_c16_sigma1.1: moment=0.0024/m1.319/f4096, per_point_offset=0.0021/m1.621/f4096, interleaved_R1=0.0005/m0.997/f4096, interleaved_R2=0.0005/m0.995/f4096, interleaved_R4=0.0006/m1.006/f4096 (159s)
+[28] N4_alpha0.5_coincident_c16_sigma3.0: moment=0.0127/m1.342/f4096, per_point_offset=0.0130/m1.562/f4096, interleaved_R1=0.0010/m1.001/f8960, interleaved_R2=0.0011/m0.999/f8960, interleaved_R4=0.0011/m1.001/f8960 (169s)
+[29] N4_alpha0.5_offset_c8_sigma1.1: moment=0.0050/m1.276/f4096, per_point_offset=0.0045/m1.492/f4096, interleaved_R1=0.0008/m1.000/f4096, interleaved_R2=0.0007/m1.003/f4096, interleaved_R4=0.0007/m1.003/f4096 (169s)
+[30] N4_alpha0.5_offset_c8_sigma3.0: moment=0.0095/m1.189/f4096, per_point_offset=0.0129/m1.313/f4096, interleaved_R1=0.0009/m1.002/f8192, interleaved_R2=0.0011/m0.998/f8192, interleaved_R4=0.0009/m0.999/f8192 (183s)
+[31] N4_alpha0.5_offset_c16_sigma1.1: moment=0.0023/m1.256/f4096, per_point_offset=0.0019/m1.533/f4096, interleaved_R1=0.0006/m1.004/f4096, interleaved_R2=0.0006/m1.003/f4096, interleaved_R4=0.0006/m1.001/f4096 (183s)
+[32] N4_alpha0.5_offset_c16_sigma3.0: moment=0.0092/m1.268/f4096, per_point_offset=0.0093/m1.476/f4096, interleaved_R1=0.0010/m1.000/f5888, interleaved_R2=0.0009/m1.002/f5888, interleaved_R4=0.0010/m0.999/f5888 (199s)
+[33] N4_alpha0.9_coincident_c8_sigma1.1: moment=0.0109/m1.648/f4096, per_point_offset=0.0169/m2.351/f4096, interleaved_R1=0.0008/m1.003/f4096, interleaved_R2=0.0009/m1.003/f4096, interleaved_R4=0.0009/m0.997/f4096 (199s)
+[34] N4_alpha0.9_coincident_c8_sigma3.0: moment=0.0329/m1.433/f4096, per_point_offset=0.0564/m1.752/f4096, interleaved_R1=0.0010/m1.000/f18432, interleaved_R2=0.0009/m1.000/f18432, interleaved_R4=0.0009/m1.000/f18432 (212s)
+[35] N4_alpha0.9_coincident_c16_sigma1.1: moment=0.0048/m1.647/f4096, per_point_offset=0.0073/m2.501/f4096, interleaved_R1=0.0007/m1.002/f4096, interleaved_R2=0.0007/m1.002/f4096, interleaved_R4=0.0006/m1.002/f4096 (212s)
+[36] N4_alpha0.9_coincident_c16_sigma3.0: moment=0.0265/m1.648/f4096, per_point_offset=0.0423/m2.279/f4096, interleaved_R1=0.0009/m1.000/f12544, interleaved_R2=0.0010/m1.001/f12544, interleaved_R4=0.0010/m1.001/f12544 (239s)
+[37] N4_alpha0.9_offset_c8_sigma1.1: moment=0.0100/m1.520/f4096, per_point_offset=0.0158/m2.162/f4096, interleaved_R1=0.0007/m1.000/f4096, interleaved_R2=0.0010/m0.998/f4096, interleaved_R4=0.0010/m0.999/f4096 (239s)
+[38] N4_alpha0.9_offset_c8_sigma3.0: moment=0.0208/m1.333/f4096, per_point_offset=0.0382/m1.637/f4096, interleaved_R1=0.0010/m1.001/f11008, interleaved_R2=0.0010/m1.001/f11008, interleaved_R4=0.0011/m1.000/f11008 (244s)
+[39] N4_alpha0.9_offset_c16_sigma1.1: moment=0.0046/m1.519/f4096, per_point_offset=0.0068/m2.296/f4096, interleaved_R1=0.0007/m1.001/f4096, interleaved_R2=0.0007/m1.002/f4096, interleaved_R4=0.0007/m1.000/f4096 (251s)
+[40] N4_alpha0.9_offset_c16_sigma3.0: moment=0.0191/m1.515/f4096, per_point_offset=0.0314/m2.094/f4096, interleaved_R1=0.0009/m1.001/f8704, interleaved_R2=0.0010/m1.000/f8704, interleaved_R4=0.0009/m1.001/f8704 (272s)
+[41] N4_alpha1.0_coincident_c8_sigma1.1: moment=0.0124/m1.724/f4096, per_point_offset=0.0234/m2.759/f4096, interleaved_R1=0.0010/m1.002/f4096, interleaved_R2=0.0009/m0.999/f4096, interleaved_R4=0.0009/m1.005/f4096 (272s)
+[42] N4_alpha1.0_coincident_c8_sigma3.0: moment=0.0372/m1.474/f4096, per_point_offset=0.0719/m1.897/f4096, interleaved_R1=0.0010/m1.001/f19200, interleaved_R2=0.0011/m1.000/f19200, interleaved_R4=0.0010/m1.001/f19200 (284s)
+[43] N4_alpha1.0_coincident_c16_sigma1.1: moment=0.0055/m1.730/f4096, per_point_offset=0.0102/m2.984/f4096, interleaved_R1=0.0007/m1.001/f4096, interleaved_R2=0.0007/m1.003/f4096, interleaved_R4=0.0007/m1.002/f4096 (284s)
+[44] N4_alpha1.0_coincident_c16_sigma3.0: moment=0.0302/m1.722/f4096, per_point_offset=0.0575/m2.634/f4096, interleaved_R1=0.0010/m1.000/f13056, interleaved_R2=0.0010/m1.000/f13056, interleaved_R4=0.0009/m1.000/f13056 (314s)
+[45] N4_alpha1.0_offset_c8_sigma1.1: moment=0.0114/m1.580/f4096, per_point_offset=0.0221/m2.522/f4096, interleaved_R1=0.0010/m1.003/f4096, interleaved_R2=0.0010/m1.000/f4096, interleaved_R4=0.0009/m0.999/f4096 (314s)
+[46] N4_alpha1.0_offset_c8_sigma3.0: moment=0.0238/m1.367/f4096, per_point_offset=0.0497/m1.774/f4096, interleaved_R1=0.0009/m1.000/f11520, interleaved_R2=0.0010/m1.001/f11520, interleaved_R4=0.0010/m1.001/f11520 (319s)
+[47] N4_alpha1.0_offset_c16_sigma1.1: moment=0.0052/m1.585/f4096, per_point_offset=0.0097/m2.723/f4096, interleaved_R1=0.0008/m1.003/f4096, interleaved_R2=0.0007/m1.000/f4096, interleaved_R4=0.0007/m1.007/f4096 (326s)
+[48] N4_alpha1.0_offset_c16_sigma3.0: moment=0.0218/m1.576/f4096, per_point_offset=0.0432/m2.411/f4096, interleaved_R1=0.0010/m0.999/f8960, interleaved_R2=0.0009/m1.000/f8960, interleaved_R4=0.0009/m1.002/f8960 (350s)
+[49] N8_alpha0.5_coincident_c8_sigma1.1: moment=0.0134/m1.803/f4096, per_point_offset=0.0146/m2.103/f4096, interleaved_R1=0.0010/m0.997/f4096, interleaved_R2=0.0009/m0.999/f4096, interleaved_R4=0.0009/m1.005/f4096 (350s)
+[50] N8_alpha0.5_coincident_c8_sigma3.0: moment=0.0371/m1.481/f4096, per_point_offset=0.0473/m1.619/f4096, interleaved_R1=0.0011/m1.000/f17920, interleaved_R2=0.0010/m1.001/f17920, interleaved_R4=0.0010/m1.001/f17920 (358s)
+[51] N8_alpha0.5_coincident_c16_sigma1.1: moment=0.0060/m1.822/f4096, per_point_offset=0.0063/m2.221/f4096, interleaved_R1=0.0006/m0.999/f4096, interleaved_R2=0.0007/m0.999/f4096, interleaved_R4=0.0007/m1.002/f4096 (365s)
+[52] N8_alpha0.5_coincident_c16_sigma3.0: moment=0.0317/m1.763/f4096, per_point_offset=0.0363/m2.037/f4096, interleaved_R1=0.0009/m1.000/f12032, interleaved_R2=0.0010/m1.000/f12032, interleaved_R4=0.0011/m1.000/f12032 (386s)
+[53] N8_alpha0.5_offset_c8_sigma1.1: moment=0.0103/m1.455/f4096, per_point_offset=0.0110/m1.691/f4096, interleaved_R1=0.0008/m0.999/f4096, interleaved_R2=0.0010/m1.000/f4096, interleaved_R4=0.0010/m1.004/f4096 (386s)
+[54] N8_alpha0.5_offset_c8_sigma3.0: moment=0.0167/m1.248/f4096, per_point_offset=0.0233/m1.365/f4096, interleaved_R1=0.0010/m1.001/f12544, interleaved_R2=0.0010/m1.001/f12544, interleaved_R4=0.0011/m1.000/f12544 (402s)
+[55] N8_alpha0.5_offset_c16_sigma1.1: moment=0.0051/m1.470/f4096, per_point_offset=0.0049/m1.779/f4096, interleaved_R1=0.0008/m1.001/f4096, interleaved_R2=0.0008/m0.994/f4096, interleaved_R4=0.0007/m0.993/f4096 (402s)
+[56] N8_alpha0.5_offset_c16_sigma3.0: moment=0.0181/m1.420/f4096, per_point_offset=0.0212/m1.638/f4096, interleaved_R1=0.0009/m1.000/f9728, interleaved_R2=0.0010/m1.001/f9728, interleaved_R4=0.0010/m1.000/f9728 (431s)
+[57] N8_alpha0.9_coincident_c8_sigma1.1: moment=0.0264/m2.373/f4096, per_point_offset=0.0393/m3.308/f4096, interleaved_R1=0.0010/m1.003/f4096, interleaved_R2=0.0011/m1.000/f4096, interleaved_R4=0.0011/m1.000/f4096 (431s)
+[58] N8_alpha0.9_coincident_c8_sigma3.0: moment=0.0622/m1.697/f4096, per_point_offset=0.0890/m1.953/f4096, interleaved_R1=0.0010/m1.000/f20000, interleaved_R2=0.0011/m1.000/f20000, interleaved_R4=0.0010/m1.000/f20000 (448s)
+[59] N8_alpha0.9_coincident_c16_sigma1.1: moment=0.0123/m2.482/f4096, per_point_offset=0.0183/m3.730/f4096, interleaved_R1=0.0008/m0.998/f4096, interleaved_R2=0.0008/m1.002/f4096, interleaved_R4=0.0008/m1.003/f4096 (448s)
+[60] N8_alpha0.9_coincident_c16_sigma3.0: moment=0.0601/m2.268/f4096, per_point_offset=0.0899/m3.027/f4096, interleaved_R1=0.0009/m1.000/f15616, interleaved_R2=0.0010/m1.000/f15616, interleaved_R4=0.0010/m1.001/f15616 (490s)
+[61] N8_alpha0.9_offset_c8_sigma1.1: moment=0.0210/m1.814/f4096, per_point_offset=0.0331/m2.528/f4096, interleaved_R1=0.0010/m1.001/f5376, interleaved_R2=0.0010/m1.002/f5376, interleaved_R4=0.0011/m1.000/f5376 (490s)
+[62] N8_alpha0.9_offset_c8_sigma3.0: moment=0.0331/m1.399/f4096, per_point_offset=0.0539/m1.645/f4096, interleaved_R1=0.0009/m1.001/f15616, interleaved_R2=0.0011/m1.000/f15616, interleaved_R4=0.0010/m1.000/f15616 (502s)
+[63] N8_alpha0.9_offset_c16_sigma1.1: moment=0.0105/m1.901/f4096, per_point_offset=0.0159/m2.826/f4096, interleaved_R1=0.0010/m1.003/f4096, interleaved_R2=0.0009/m1.001/f4096, interleaved_R4=0.0008/m0.998/f4096 (506s)
+[64] N8_alpha0.9_offset_c16_sigma3.0: moment=0.0367/m1.744/f4096, per_point_offset=0.0594/m2.338/f4096, interleaved_R1=0.0010/m1.000/f12800, interleaved_R2=0.0010/m1.001/f12800, interleaved_R4=0.0010/m1.001/f12800 (546s)
+[65] N8_alpha1.0_coincident_c8_sigma1.1: moment=0.0296/m2.500/f4096, per_point_offset=0.0506/m3.854/f4096, interleaved_R1=0.0009/m1.001/f4352, interleaved_R2=0.0010/m1.003/f4352, interleaved_R4=0.0009/m0.999/f4352 (546s)
+[66] N8_alpha1.0_coincident_c8_sigma3.0: moment=0.0670/m1.734/f4096, per_point_offset=0.1001/m2.034/f4096, interleaved_R1=0.0008/m1.000/f20000, interleaved_R2=0.0011/m1.000/f20000, interleaved_R4=0.0010/m1.000/f20000 (559s)
+[67] N8_alpha1.0_coincident_c16_sigma1.1: moment=0.0139/m2.647/f4096, per_point_offset=0.0243/m4.479/f4096, interleaved_R1=0.0008/m0.998/f4096, interleaved_R2=0.0008/m1.001/f4096, interleaved_R4=0.0008/m1.003/f4096 (561s)
+[68] N8_alpha1.0_coincident_c16_sigma3.0: moment=0.0666/m2.376/f4096, per_point_offset=0.1118/m3.426/f4096, interleaved_R1=0.0012/m1.001/f16128, interleaved_R2=0.0009/m1.000/f16128, interleaved_R4=0.0009/m1.001/f16128 (609s)
+[69] N8_alpha1.0_offset_c8_sigma1.1: moment=0.0238/m1.897/f4096, per_point_offset=0.0438/m2.931/f4096, interleaved_R1=0.0010/m1.001/f5632, interleaved_R2=0.0010/m0.999/f5632, interleaved_R4=0.0009/m1.002/f5632 (609s)
+[70] N8_alpha1.0_offset_c8_sigma3.0: moment=0.0367/m1.429/f4096, per_point_offset=0.0646/m1.740/f4096, interleaved_R1=0.0010/m1.000/f16128, interleaved_R2=0.0010/m1.001/f16128, interleaved_R4=0.0011/m1.000/f16128 (619s)
+[71] N8_alpha1.0_offset_c16_sigma1.1: moment=0.0119/m2.004/f4096, per_point_offset=0.0217/m3.372/f4096, interleaved_R1=0.0009/m1.002/f4096, interleaved_R2=0.0009/m1.000/f4096, interleaved_R4=0.0009/m1.000/f4096 (624s)
+[72] N8_alpha1.0_offset_c16_sigma3.0: moment=0.0413/m1.819/f4096, per_point_offset=0.0762/m2.647/f4096, interleaved_R1=0.0011/m1.000/f13312, interleaved_R2=0.0010/m1.000/f13312, interleaved_R4=0.0011/m1.001/f13568 (669s)
+# T3b: multi-layer DoF bias (results/multilayer)
+
+72 configurations; reference = lens average (2048 Sobol samples) of the analytic front-to-back composite of GPS pinhole layer coverages. v1/per-point converged values are closed form; interleaved values are Monte Carlo (frames and standard error in table.csv).
+
+## Pass criteria
+
+- A_interleaved_R124_decrease_and_below_2e-3: **FAIL** (interleaved R=1/2/4: RMSE at 16 >= 256 >= 4096 >= final frames (2% slack), final < 0.5x the 16-frame value, and final MC RMSE < 2e-3, in every configuration)
+- B_moment_too_opaque_and_rmse_floor: **PASS** (moment: mass ratio > 1.05, MC RMSE >= 0.9x closed-form floor, floor > 2x the R=1 MC RMSE, in every configuration)
+- C_per_point_offset_biased: **PASS** (per_point_offset: mass ratio > 1.05 and closed-form RMSE > the R=1 MC RMSE, in every configuration)
+- D_R2_R4_same_converged_rmse_as_R1: **PASS** (pooled bias estimate sqrt(mean(rmse_mc^2 - se^2)) of R=2/4 <= that of R=1 + 5e-4, and R=2/4 MC RMSE < 2e-3 in every configuration)
+
+Stricter first-draft variants (see summary.json `criteria_definitions.strict_variants`):
+
+- B_strict_floor_above_2e-3: fail; failing: [[2, 0.5, 'coincident', 16, 1.1], [2, 0.5, 'offset', 16, 1.1]]
+- C_strict_rmse_above_2e-3_and_3x_R1: fail; failing: [[2, 0.5, 'coincident', 8, 1.1], [2, 0.5, 'coincident', 16, 1.1], [2, 0.5, 'offset', 8, 1.1], [2, 0.5, 'offset', 16, 1.1], [4, 0.5, 'offset', 16, 1.1]]
+- D_strict_per_config_debiased_within_5e-4: fail; failing: [[[8, 0.5, 'coincident', 16, 3.0], 'interleaved_R4']]
+
+Pooled noise analysis of the interleaved estimators (rmse_mc^2 / se^2 is 1 for an unbiased estimator up to noise):
+
+| method | pooled bias RMSE | 2-sigma upper bound | rmse^2/se^2 mean (min-max) |
+|---|---|---|---|
+| shared sample (R=1) | 7.6e-05 | 2.1e-04 | 1.012 (0.60-1.42) |
+| interleaved R=2 | 9.2e-05 | 1.7e-04 | 1.011 (0.78-1.25) |
+| interleaved R=4 | 6.2e-05 | 1.8e-04 | 1.007 (0.78-1.37) |
+
+{
+ "A_interleaved_R124_decrease_and_below_2e-3": false,
+ "B_moment_too_opaque_and_rmse_floor": true,
+ "C_per_point_offset_biased": true,
+ "D_R2_R4_same_converged_rmse_as_R1": true
+} 670s

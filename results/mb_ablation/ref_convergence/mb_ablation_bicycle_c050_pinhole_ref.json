@@ -1,0 +1,7 @@
+{
+  "name": "mb_ablation_bicycle_c050_pinhole",
+  "samples": 128,
+  "sampler": "sobol",
+  "backend": "gsplat",
+  "linear_average": false
+}

@@ -1,0 +1,110 @@
+{
+ "e1_interleave_bicycle_c000_pinhole": {
+  "median_depth": 5.213423689163706
+ },
+ "e1_interleave_bicycle_c000_dof4": {
+  "median_depth": 5.213423689163706,
+  "aperture_radius": 0.017408584676055334,
+  "focus_distance": 5.213423689163706,
+  "coc_px_at_2zf": 2.9999999999999996,
+  "coc_px_at_median": 0.0
+ },
+ "e1_interleave_bicycle_c000_dof8": {
+  "median_depth": 5.213423689163706,
+  "aperture_radius": 0.03481716935211067,
+  "focus_distance": 5.213423689163706,
+  "coc_px_at_2zf": 5.999999999999999,
+  "coc_px_at_median": 0.0
+ },
+ "e1_interleave_bicycle_c000_dof16": {
+  "median_depth": 5.213423689163706,
+  "aperture_radius": 0.06963433870422134,
+  "focus_distance": 5.213423689163706,
+  "coc_px_at_2zf": 11.999999999999998,
+  "coc_px_at_median": 0.0
+ },
+ "e1_interleave_bicycle_c000_mbcam16": {
+  "median_depth": 5.213423689163706,
+  "camera_shift_world": 0.0464228924694809
+ },
+ "e1_interleave_bicycle_c000_mbcam48": {
+  "median_depth": 5.213423689163706,
+  "camera_shift_world": 0.1392686774084427
+ },
+ "e1_interleave_bicycle_c000_mbobj32": {
+  "median_depth": 5.213423689163706,
+  "object_shift_world": 0.0928457849389618
+ },
+ "e1_interleave_bicycle_c050_pinhole": {
+  "median_depth": 13.218218072978988
+ },
+ "e1_interleave_bicycle_c050_dof4": {
+  "median_depth": 13.218218072978988,
+  "aperture_radius": 0.04413807169908573,
+  "focus_distance": 13.218218072978988,
+  "coc_px_at_2zf": 2.9999999999999996,
+  "coc_px_at_median": 0.0
+ },
+ "e1_interleave_bicycle_c050_dof8": {
+  "median_depth": 13.218218072978988,
+  "aperture_radius": 0.08827614339817146,
+  "focus_distance": 13.218218072978988,
+  "coc_px_at_2zf": 5.999999999999999,
+  "coc_px_at_median": 0.0
+ },
+ "e1_interleave_bicycle_c050_dof16": {
+  "median_depth": 13.218218072978988,
+  "aperture_radius": 0.1765522867963429,
+  "focus_distance": 13.218218072978988,
+  "coc_px_at_2zf": 11.999999999999998,
+  "coc_px_at_median": 0.0
+ },
+ "e1_interleave_bicycle_c050_mbcam16": {
+  "median_depth": 13.218218072978988,
+  "camera_shift_world": 0.11770152453089529
+ },
+ "e1_interleave_bicycle_c050_mbcam48": {
+  "median_depth": 13.218218072978988,
+  "camera_shift_world": 0.3531045735926859
+ },
+ "e1_interleave_bicycle_c050_mbobj32": {
+  "median_depth": 13.218218072978988,
+  "object_shift_world": 0.23540304906179058
+ },
+ "e1_interleave_bicycle_c100_pinhole": {
+  "median_depth": 4.521142517931036
+ },
+ "e1_interleave_bicycle_c100_dof4": {
+  "median_depth": 4.521142517931036,
+  "aperture_radius": 0.01509692997319808,
+  "focus_distance": 4.521142517931036,
+  "coc_px_at_2zf": 2.9999999999999996,
+  "coc_px_at_median": 0.0
+ },
+ "e1_interleave_bicycle_c100_dof8": {
+  "median_depth": 4.521142517931036,
+  "aperture_radius": 0.03019385994639616,
+  "focus_distance": 4.521142517931036,
+  "coc_px_at_2zf": 5.999999999999999,
+  "coc_px_at_median": 0.0
+ },
+ "e1_interleave_bicycle_c100_dof16": {
+  "median_depth": 4.521142517931036,
+  "aperture_radius": 0.06038771989279232,
+  "focus_distance": 4.521142517931036,
+  "coc_px_at_2zf": 11.999999999999998,
+  "coc_px_at_median": 0.0
+ },
+ "e1_interleave_bicycle_c100_mbcam16": {
+  "median_depth": 4.521142517931036,
+  "camera_shift_world": 0.04025847992852822
+ },
+ "e1_interleave_bicycle_c100_mbcam48": {
+  "median_depth": 4.521142517931036,
+  "camera_shift_world": 0.12077543978558465
+ },
+ "e1_interleave_bicycle_c100_mbobj32": {
+  "median_depth": 4.521142517931036,
+  "object_shift_world": 0.08051695985705644
+ }
+}

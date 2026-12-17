@@ -1,0 +1,11 @@
+# Sanity check: the accumulation-buffer reference converges (PSNR of N=64 vs. N=256).
+name: t2_reference_convergence
+scene: {model_path: data/models/bicycle, width: 1920}
+cameras: [0, 50, 100]
+resources: {ref_gb: 8}
+reference: {samples: 256, checkpoints: [64, 256]}
+effects:
+  - name: dof8
+    dof: {focus: auto, coc_px: 8, at_depth_factor: 3.0}
+  - name: dof16
+    dof: {focus: auto, coc_px: 16, at_depth_factor: 3.0}

@@ -1,0 +1,32 @@
+# Foreground (overlapping Gaussians) bias: SCPS vs. v1 moment matching vs. DOF-GS-style, crop metrics.
+name: e3_multilayer_bias
+scene: {model_path: data/models/bicycle, width: 1920}
+cameras: [0, 50, 100]
+resources: {gps_gb: 10, ref_gb: 8}
+gps:
+  samples_per_pixel: 1
+  supersampling_factor: 2
+  frames: [1, 4, 16, 64]
+  warmup_frames: 4
+  occlusion_culling: false
+  hierarchical_culling: true
+reference: {samples: 256, checkpoints: [32, 64, 128, 256]}
+reference_from: [runs/t4_dof_bicycle, runs/mb_ablation_bicycle]
+effects:
+  - name: dof16
+    dof: {focus: auto, coc_px: 16, at_depth_factor: 3.0, coc_max_px: 0}
+  - name: mbcam48
+    motion: {camera_shift_px: 48, motion_max_px: 0}
+    reference_samples: 128
+methods:
+  - {name: moment, method: moment}
+  - {name: r2, method: interleaved, interleave: 2}
+  - {name: r4, method: interleaved, interleave: 4}
+baselines:
+  - {name: dofgs, script: dofgs_gsplat, effects: [dof16]}
+crops:
+  - {name: backrest, camera: 50, rect: [390, 900, 1620, 1260]}
+  - {name: white_object, camera: 50, rect: [945, 840, 1365, 975]}
+  - {name: bike_frame, camera: 0, rect: [585, 270, 1230, 735]}
+variants:
+  - {name: ours}
