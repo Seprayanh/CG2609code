@@ -54,7 +54,7 @@ if [ "$STEP" = all ] || [ "$STEP" = build ]; then
 fi
 
 if [ "$STEP" = all ] || [ "$STEP" = data ]; then
-  echo "=== [3/4] scenes: bicycle, truck (pretrained 3DGS, iteration 30000) ==="
+  echo "=== [3/4] scenes: bicycle, truck (release v1.0.0 or Inria, SHA-256 checked) ==="
   python scripts/fetch_scenes.py bicycle truck || scripts/download_scenes.sh bicycle truck
 fi
 

@@ -1,0 +1,7 @@
+# SHA-256 of the pretrained 3DGS scenes (official Inria models; GitHub release v1.0.0)
+5f0ebcb6b33e415061a485ed9961fb277cf7e875586f0d82d88b746d9d9fd502  bicycle/cameras.json
+647990d4a9d5217444c9ab87109d743d75be87b3977bd6fc5ba0ce9d77ef5918  bicycle/cfg_args
+64d357cb25bd85f710f8551a18d830f8497277fbd8c5805adfd72ffe9ca78227  bicycle/point_cloud/iteration_30000/point_cloud.ply
+802e9eb9ee7deb034309baecca6d7de2a02b0cb70897a06bdb9ae36ba5bfd5c6  truck/cameras.json
+ce4b69ffe38781c93921aa590fe5698ee3b531100e9d7522841fa45f7827758e  truck/cfg_args
+65ecf4058135a030cddd2198326f67172a4101344b0b54a3fa370cf45ea9688c  truck/point_cloud/iteration_30000/point_cloud.ply

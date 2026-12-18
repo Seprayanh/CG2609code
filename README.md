@@ -88,9 +88,11 @@ git submodule update --init
 scripts/apply_patches.sh
 CUDA_ARCHS=80 scripts/build_gps.sh          # --viewer also builds the interactive viewer (X11 + OpenGL)
 
-# 3. scenes (pretrained 3DGS models; only the needed files, ~2.1 GB)
+# 3. scenes: official pretrained 3DGS models bicycle (6.1 M Gaussians) and truck (2.5 M), ~1.9 GB,
+#    from this repository's release v1.0.0 (falls back to the Inria archive), checked against data/SHA256SUMS
 python scripts/fetch_scenes.py bicycle truck     # -> data/models/{bicycle,truck}
-# (alternative: scripts/download_scenes.sh downloads the full 14 GB archive)
+# private repository: run `gh auth login` first, or download bicycle.zip / truck.zip from the
+# Releases page and unzip them into data/models/, then: python scripts/fetch_scenes.py --check-only
 
 # 4. checks without a GPU (unit tests, CUDA/Python parity, CUDA syntax check)
 scripts/check_cpu.sh
