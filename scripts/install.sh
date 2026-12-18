@@ -48,7 +48,7 @@ fi
 
 if [ "$STEP" = all ] || [ "$STEP" = build ]; then
   echo "=== [2/4] renderer: upstream GPS + patches/ -> build/gps/build/gps_headless (CUDA_ARCHS=$CUDA_ARCHS) ==="
-  git submodule update --init third_party/gaussian-point-splatting
+  [ -d .git ] && git submodule update --init third_party/gaussian-point-splatting || true
   [ -d build/gps ] || scripts/apply_patches.sh
   CUDA_ARCHS="$CUDA_ARCHS" scripts/build_gps.sh
 fi

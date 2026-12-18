@@ -36,3 +36,4 @@ results/**/*.npy
 .idea/
 .DS_Store
 *.swp
+scps_results_*.tar.gz
