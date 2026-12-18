@@ -158,16 +158,9 @@ def fig_scaling_ms(out):
     ng = {t: coc[t]["n_gaussians"] / 1e6 for t in tags}
     order = sorted(tags, key=lambda t: ng[t])
     series = [("GPS pinhole", lambda t, e: med.get((t, e, "gps_pinhole")), "#8a8a8a", "o--"),
-              ("ours (GPS + interleaved R=2)", lambda t, e: med.get((t, e, "r2")), CLS[0], "o-"),
+              ("SCPS R=2 (ours)", lambda t, e: med.get((t, e, "r2")), CLS[0], "o-"),
               ("GPS + v1 moment matching", lambda t, e: med.get((t, e, "moment")), "#c8553d", "s-"),
-              ("3DGS pinhole (gsplat)", lambda t, e: med.get((t, "pinhole", "gs_pinhole")), "#b0b0b0", "^--"),
-              ("3DGS + DOF-GS-style CoC", lambda t, e: med.get((t, "pinhole", "dofgs")) if False else None, "#d99a1e", "D-")]
-    def dofgs(t, e):
-        for k, v in med.items():
-            if k[0] == t and k[2] == "dofgs" and k[1] == e:
-                return v
-        return None
-    series[4] = ("3DGS + DOF-GS-style CoC", dofgs, "#d99a1e", "D-")
+              ("3DGS pinhole (gsplat)", lambda t, e: med.get((t, "pinhole", "gs_pinhole")), "#b0b0b0", "^--")]
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
     for ax, e, title in ((axes[0], "dof16", "depth of field (dof16)"), (axes[1], "mbcam48", "camera motion blur (mbcam48)")):
         for name, fn, col, mk in series:

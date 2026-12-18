@@ -132,10 +132,7 @@ Do not pass `--resolution` to `gps_headless`: GPS then ignores the camera's fiel
   pixels, from the FMA pinning. `eval/make_jobs.py` writes
   `coc_max_px` for every DoF job, using 64 when the effect definition omits it, so a config gets the
   unclamped behaviour only with an explicit `coc_max_px: 0`. `motion_max_px` is written only if the
-  effect sets it, so motion jobs without it change from 256 to no clamp with a 0010 binary.
-- Baselines: `eval/baselines/dofgs_gsplat.py` (via `blur_model.py`) and `postprocess_dof.py` clamp
-  the CoC only for a truthy `coc_max_px`, so absent, `null` and 0 already mean no clamp there. The
-  DOF-GS-style baseline never applies `motion_max_px`.
+  effect sets it, so motion jobs without it have no clamp.
 - Cost of no clamp: with moderate blur the frame time is unchanged. With a huge depth range (x16,
   near CoC of hundreds of pixels) an interleaved R = 2 frame goes from ≈ 1.25× to 1.5–1.9× the
   pinhole frame.
@@ -143,13 +140,13 @@ Do not pass `--resolution` to `gps_headless`: GPS then ignores the camera's fiel
 ## E8: gsplat timing jobs and the timing protocol
 
 `eval/tools/time_gsplat.py` (run_eval step `gsplat_time`) reads `<run>/jobs_gsplat_time.json`,
-written by `eval/make_jobs.py` from a config's `gsplat_time:` block (`eval/configs/e8_baselines.yaml`).
+written by `eval/make_jobs.py` from a config's `gsplat_time:` block (`eval/configs/e8_main_table.yaml`).
 Each job is a reference job (camera, `dof` / `motion`, no `reference`) plus a `timer` block:
 
 ```jsonc
-{"name": "e8_baselines_x4_c025_dof16_accum64_time", "camera_index": 25, "seed": 7,
+{"name": "e8_main_table_x4_c025_dof16_accum64_time", "camera_index": 25, "seed": 7,
  "dof": {"aperture_radius": 0.012, "focus_distance": 5.2, "coc_max_px": 64},
- "timer": {"mode": "accum",               // "pinhole" | "accum" | "dofgs"
+ "timer": {"mode": "accum",               // "pinhole" | "accum"
            "samples": 64,                 // accum: lens / shutter samples per frame (Sobol, as the reference)
            "batch": 1,                    // accum: views per rasterization call (1 = least memory)
            "frames": 32, "warmup_frames": 8, "supersampling_factor": 2}}
@@ -163,7 +160,7 @@ per timed frame and their medians (`gpu_ms_median`), `peak_mem_mb`
 plus `run_summary.json`. Out of memory at scene upload or in any frame is recorded as `OOM` and
 the run continues, so the 55M / 98M Gaussian rows show where tile-based rendering fails.
 `eval/metrics.py` turns these files into `metrics.csv` rows with `variant: timing` and
-`method` = the row name (`gs_pinhole`, `accum16`, `accum64`, `dofgs`).
+`method` = the row name (`gs_pinhole`, `accum16`, `accum64`).
 
 **Timing protocol (all E8 speed rows).** Same GPU (`gpu_pick`, `GPU_PICK_ALLOWED`), same scene,
 same 8 cameras (E4 path: every 25th, at most 8), output width 1920 (height from the camera
@@ -177,10 +174,8 @@ over frames; the table cell is the median over the 8 cameras. What one timed **f
 | GPS pinhole / moment / interleaved R (gps_headless) | one `gps.render()` (stages preprocess, distribute, splat, resolve): 1 sample per pixel of stochastic splatting at the internal 3840x2552 and the resolve to 1920x1276 including the progressive average (R^2 lens/shutter classes live inside this one render) | many frames (the 64-frame quality columns) |
 | 3DGS pinhole (`pinhole`) | one gsplat rasterization at 3840x2552 (K scaled by 2, SH evaluation included) + 2x2 box downsample | 1 frame (no blur) |
 | accumulation buffer N (`accum`) | N rasterizations at 3840x2552 (the reference's lens / shutter camera family, N Sobol samples), summed on the GPU, / N, downsampled; pinhole jobs have 1 sample | 1 frame (= the reference estimator with N samples) |
-| DOF-GS-style (`dofgs`) | the per-frame, view-dependent blur parameters (`eval/baselines/blur_model.py`: CoC dilation, shutter segment d d^T/12, mean shift, opacity scaling; CoC clamp scaled to internal pixels) + one rasterization with the enlarged covariances at 3840x2552 + downsample | 1 frame (deterministic) |
-| post-process DoF | not timed (CPU reference filter) | - |
 
-So a GPS frame and a gsplat pinhole / DOF-GS frame are the same unit of work per displayed
+So a GPS frame and a gsplat pinhole frame are the same unit of work per displayed
 frame; the accumulation buffer's frame is N renders. Memory is not measured identically:
 GPS reports device memory in use (`gpu_mem_used_mb`, cudaMemGetInfo, incl. the CUDA context
 and anything else on the GPU), the gsplat rows report torch's peak allocation (excl. context;

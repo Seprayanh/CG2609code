@@ -28,6 +28,7 @@ if git -C "$SUB" rev-parse HEAD >/dev/null 2>&1; then
   BASE="$(git -C "$ROOT" ls-tree HEAD third_party/gaussian-point-splatting 2>/dev/null | awk '{print $3}')"
   [ -n "$BASE" ] || BASE="$(git -C "$SUB" rev-parse HEAD)"
   echo "GPS base commit: $BASE"
+  git -C "$SUB" worktree prune
   git -C "$SUB" worktree add --detach "$DEST" "$BASE"
 else
   [ -f "$SUB/CMakeLists.txt" ] || { echo "missing upstream GPS sources in $SUB (git clone --recursive, or use the full zip)" >&2; exit 1; }

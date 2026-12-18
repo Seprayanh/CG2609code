@@ -11,7 +11,6 @@ gps:
   occlusion_culling: false
   hierarchical_culling: true
 reference: {samples: 256, checkpoints: [32, 64, 128, 256]}
-reference_from: [runs/t4_dof_bicycle, runs/mb_ablation_bicycle]
 effects:
   - {name: pinhole}
   - name: dof4

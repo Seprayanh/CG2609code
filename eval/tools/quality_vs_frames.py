@@ -15,12 +15,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-GPS = {"r2": "GPS + interleaved R=2 (ours)", "r4": "GPS + interleaved R=4",
+GPS = {"r2": "SCPS R=2 (ours)", "r4": "SCPS R=4",
        "moment": "GPS + v1 moment matching", "gps_pinhole": "GPS pinhole"}
-BASE = {"postdof": "GPS + post-process DoF", "dofgs": "3DGS + DOF-GS-style CoC",
-        "gs_pinhole": "3DGS pinhole"}
+BASE = {"gs_pinhole": "3DGS pinhole"}
 COLOR = {"r2": "#1f5fbf", "r4": "#6fa0e8", "moment": "#c8553d", "gps_pinhole": "#8a8a8a",
-         "postdof": "#2e9e6a", "dofgs": "#d99a1e", "gs_pinhole": "#b0b0b0"}
+         "gs_pinhole": "#b0b0b0"}
 METRICS = [("psnr", "PSNR (dB) ↑"), ("ssim", "SSIM ↑"), ("lpips", "LPIPS ↓"), ("flip", "FLIP ↓")]
 EFFECTS = ["dof16", "mbcam48"]
 

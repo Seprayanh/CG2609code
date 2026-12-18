@@ -1,5 +1,5 @@
 # Main table, extra rows: GPS-based methods at 256 and 1024 accumulated frames.
-# Run: python eval/run_eval.py eval/configs/e8_quality_frames.yaml --reference-from runs/e8_baselines_quality
+# Run: python eval/run_eval.py eval/configs/e8_quality_frames.yaml --reference-from runs/e8_main_table_quality
 name: e8_quality_frames
 scene: {model_path: data/models/bicycle, width: 1920}
 cameras: [0, 50, 100]
@@ -12,7 +12,7 @@ gps:
   occlusion_culling: false
   hierarchical_culling: true
 reference: {samples: 256, checkpoints: [32, 64, 128, 256]}
-reference_from: [runs/e8_baselines_quality]
+reference_from: [runs/e8_main_table_quality]
 effects:
   - {name: pinhole}
   - name: dof16

@@ -22,7 +22,6 @@ GPU time on an A100 (E8 timing protocol, median over the 3 quality cameras) agai
 | dof16nc | accum | 4 | 45.3 | 28.45 | 0.1098 |
 | dof16nc | accum | 16 | 181.2 | 36.67 | 0.0476 |
 | dof16nc | accum | 64 | 724.8 | 44.76 | 0.0205 |
-| dof16nc | dofgs | 1 | 28.5 | 26.41 | 0.1362 |
 | mbcam48nc | r2 | 1 | 6.8 | 19.00 | 0.1803 |
 | mbcam48nc | r2 | 4 | 27.2 | 25.14 | 0.0957 |
 | mbcam48nc | r2 | 16 | 108.9 | 31.09 | 0.0611 |
@@ -39,7 +38,6 @@ GPU time on an A100 (E8 timing protocol, median over the 3 quality cameras) agai
 | mbcam48nc | accum | 4 | 45.3 | 28.45 | 0.1101 |
 | mbcam48nc | accum | 16 | 181.2 | 39.45 | 0.0339 |
 | mbcam48nc | accum | 64 | 724.8 | 52.41 | 0.0086 |
-| mbcam48nc | dofgs | 1 | 28.5 | 23.02 | 0.1662 |
 
 Measured per image: 3DGS pinhole 11.32 ms, accumulation N=16 175.1 ms (the curve uses 16 x pinhole = 181.2 ms). GPS per frame: dof16 gps_pinhole 5.17, dof16 moment 5.17, dof16 r2 6.36, dof16nc gps_pinhole 5.17, dof16nc moment 5.17, dof16nc r2 6.38, mbcam48 gps_pinhole 5.16, mbcam48 moment 5.16, mbcam48 r2 6.79, mbcam48nc gps_pinhole 5.16, mbcam48nc moment 5.17, mbcam48nc r2 6.81 ms.
 
@@ -63,7 +61,6 @@ Measured per image: 3DGS pinhole 11.32 ms, accumulation N=16 175.1 ms (the curve
 | dof16nc | accum | 4 | 136.3 | 23.63 | 0.2316 |
 | dof16nc | accum | 16 | 545.1 | 30.59 | 0.1265 |
 | dof16nc | accum | 64 | 2180.4 | 37.01 | 0.0712 |
-| dof16nc | dofgs | 1 | 285.9 | 19.10 | 0.3060 |
 | mbcam48nc | r2 | 1 | 18.2 | 19.43 | 0.2080 |
 | mbcam48nc | r2 | 4 | 73.0 | 25.76 | 0.1085 |
 | mbcam48nc | r2 | 16 | 292.0 | 32.01 | 0.0588 |
@@ -80,6 +77,5 @@ Measured per image: 3DGS pinhole 11.32 ms, accumulation N=16 175.1 ms (the curve
 | mbcam48nc | accum | 4 | 136.3 | 25.40 | 0.1797 |
 | mbcam48nc | accum | 16 | 545.1 | 33.76 | 0.0843 |
 | mbcam48nc | accum | 64 | 2180.4 | 42.81 | 0.0350 |
-| mbcam48nc | dofgs | 1 | 285.9 | 19.86 | 0.2892 |
 
 Measured per image: 3DGS pinhole 34.07 ms, accumulation N=16 546.9 ms (the curve uses 16 x pinhole = 545.1 ms). GPS per frame: dof16 gps_pinhole 12.04, dof16 moment 12.34, dof16 r2 15.24, dof16nc gps_pinhole 12.03, dof16nc moment 30.16, dof16nc r2 23.08, mbcam48 gps_pinhole 12.03, mbcam48 moment 12.11, mbcam48 r2 15.43, mbcam48nc gps_pinhole 12.02, mbcam48nc moment 15.39, mbcam48nc r2 18.25 ms.

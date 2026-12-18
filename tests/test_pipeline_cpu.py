@@ -110,7 +110,6 @@ def main():
     assert {r_["method"] for r_ in rows} == {"default"}
 
     methods_and_crops(tmp, scene_dir, run, cfg)
-    blur_model_motion()
     e8_pipeline(tmp, scene_dir, run, cfg)
     repo_configs_parse()
     if os.environ.get("KEEP_TMP"):
@@ -146,10 +145,6 @@ def fake_gps(run, jobs, rng, gpu_ms=lambda j: 10.0):
 
 def methods_and_crops(tmp, scene_dir, run1, cfg1):
     import plots
-    sys.path.insert(0, os.path.join(ROOT, "eval", "tools"))
-    import compare_e0
-    import ghosting_grid
-
     eff = {e["name"]: e for e in cfg1["effects"]}
     cfg = {
         "name": "cpu_methods",
@@ -162,7 +157,6 @@ def methods_and_crops(tmp, scene_dir, run1, cfg1):
         "methods": [{"name": "r1", "method": "interleaved", "interleave": 1, "frame_sampler": "random"},
                     {"name": "r4", "method": "interleaved", "interleave": 4},
                     {"name": "moment", "method": "moment"}],
-        "baselines": [{"name": "dofgs", "script": "dofgs_gsplat", "effects": ["dof4"]}],
         "crops": [{"name": "fg", "camera": 0, "rect": CROP}],
     }
     cfg_path = os.path.join(tmp, "cfg_methods.yaml")
@@ -193,36 +187,26 @@ def methods_and_crops(tmp, scene_dir, run1, cfg1):
     make_jobs.main([os.path.join(tmp, "cfg_b.yaml"), "--out", os.path.join(tmp, "run_b")])
     assert not os.path.exists(os.path.join(tmp, "run_b", "ref", "reused.json"))
     assert all((p["meta"]["camera"] == 0) == bool(p.get("crops")) for p in man["pairs"])
-    base = [p for p in man["pairs"] if p["meta"]["variant"] == "baseline"]
-    assert len(base) == 2 and {p["meta"]["method"] for p in base} == {"dofgs"}
-    assert len(json.load(open(os.path.join(run, "jobs_baseline_dofgs.json")))["jobs"]) == 2
 
     rng = np.random.default_rng(2)
     fake_gps(run, jobs, rng, gpu_ms=lambda j: 10.0 + (0.5 if j.get("interleave") == 4 else 0.0))
-    os.makedirs(os.path.join(run, "baseline_dofgs"))
-    for p in base:
-        img = read_pfm(p["ref"]).copy()
-        if p["meta"]["camera"] == 0:
-            img[CROP[1]:CROP[3], CROP[0]:CROP[2]] += 0.05
-        write_pfm(p["test"], img)
 
     crop_rows = []
     rows = metrics.evaluate_manifest(os.path.join(run, "manifest.json"), use_lpips=False, use_flip=False,
                                      crop_rows=crop_rows)
-    assert len(rows) == len(jobs) + 2, len(rows)
-    assert {r["method"] for r in rows} == {"default", "r1", "r4", "moment", "dofgs"}
+    assert len(rows) == len(jobs), len(rows)
+    assert {r["method"] for r in rows} == {"default", "r1", "r4", "moment"}
     assert all(r["method_echo"] == {"r1": "interleaved", "r4": "interleaved", "moment": "moment"}[r["method"]]
                for r in rows if r["method"] in ("r1", "r4", "moment"))
     assert all(r["frame_sampler"] == ("random" if r["method"] == "r1" else "ld_fixed_jitter")
                for r in rows if r["method"] in ("r1", "r4", "moment"))
-    assert all("frame_sampler" not in r for r in rows if r["method"] in ("default", "dofgs"))
+    assert all("frame_sampler" not in r for r in rows if r["method"] == "default")
     metrics.write_csv(rows, os.path.join(run, "metrics.csv"))
     metrics.write_csv(crop_rows, os.path.join(run, "metrics_crops.csv"))
-    assert len(crop_rows) == 3 + 9 + 1, len(crop_rows)
+    assert len(crop_rows) == 3 + 9, len(crop_rows)
     cb = {(c["effect"], c["method"], c["frames"]): c for c in crop_rows}
     assert abs(cb[("dof4", "moment", 16)]["bias"] - MOMENT_BIAS) < 0.01, cb[("dof4", "moment", 16)]
     assert abs(cb[("dof4", "r4", 16)]["bias"]) < 0.01
-    assert abs(cb[("dof4", "dofgs", 1)]["lum_bias"] - 0.05) < 1e-4
     assert cb[("dof4", "moment", 16)]["rmse"] > 3 * cb[("dof4", "r4", 16)]["rmse"]
     mrow = next(r for r in rows if r["test"] == "cpu_methods_c000_dof4_ours_moment_f16.pfm")
     assert abs(mrow["crop_fg_bias"] - MOMENT_BIAS) < 0.01 and "crop_fg_rmse" in mrow
@@ -243,27 +227,7 @@ def methods_and_crops(tmp, scene_dir, run1, cfg1):
         assert os.path.exists(os.path.join(pdir, fn)), fn
     assert len(written) == 3
     cbj = json.load(open(os.path.join(pdir, "crop_bias.json")))
-    assert {(c["method"], c["frames"]) for c in cbj} >= {("moment", 16), ("r4", 16), ("dofgs", 1)}
-
-    outs = ghosting_grid.main([run, "--auto", "--out-dir", os.path.join(run, "grids")])
-    assert len(outs) == 2 and all(os.path.exists(o) for o in outs)
-    man2 = ghosting_grid.load_manifest(run)
-    grid, cell, cells = ghosting_grid.build_grid(man2, 0, "dof4", CROP, ["moment", "r4", "dofgs", "ref"],
-                                                 [1, 4, 16], scale=1)
-    assert grid.shape == (3 * 30 + 2 * 4, 4 * 50 + 3 * 4, 3) and cell == (50, 30)
-    assert cells[(4, "dofgs")] is not None and cells[(16, "ref")] is not None
-    assert cells[(16, "moment")].mean() > cells[(16, "ref")].mean() + 0.05
-
-    r1 = {(r["camera"], r["effect"], r["frames"]): r["psnr"] for r in rows if r["method"] == "r1"}
-    shared = {f"other_config_c{c:03d}_{e}_f{fr}": {"shared": {"psnr": v + 0.1}} for (c, e, fr), v in r1.items()}
-    sp = os.path.join(tmp, "shared.json")
-    with open(sp, "w") as f:
-        json.dump(shared, f)
-    res = compare_e0.compare(run, "r1", 0.3, [sp])
-    assert res["pass"] and len(res["cases"]) == len(r1), res
-    assert all(abs(c["psnr_diff"] + 0.1) < 1e-9 for c in res["cases"])
-    assert all(abs(c["time_ratio_vs_pinhole"] - 1.0) < 1e-9 for c in res["cases"])
-    assert not compare_e0.compare(run, "r1", 0.05, [sp])["pass"]
+    assert {(c["method"], c["frames"]) for c in cbj} >= {("moment", 16), ("r4", 16)}
 
     cfg_s = {"name": "cpu_scal", "scene": {"model_path": scene_dir, "width": 96},
              "scenes": [{"tag": "a", "model_path": scene_dir}, {"tag": "b", "model_path": scene_dir}],
@@ -286,58 +250,7 @@ def methods_and_crops(tmp, scene_dir, run1, cfg1):
     assert set(sj) == {"pinhole", "dof4/r4", "dof4/moment"}, sj
     rj = json.load(open(os.path.join(tmp, "scal", "plots", "scaling_ratio.json")))
     assert abs(rj["dof4/r4"][0][1] - 1.1) < 1e-9
-    print("plan-v2 methods / crops / reuse / baselines / scenes: OK")
-
-
-def blur_model_motion():
-    sys.path.insert(0, os.path.join(ROOT, "eval", "baselines"))
-    import blur_model as bm
-    import dofgs_gsplat
-    from cameras import pose_to_c2w
-    rng = np.random.default_rng(7)
-    f, n, eps = 900.0, 64, 0.3
-    w2c = np.eye(4)
-    d = np.zeros((n, 3))
-    d[:, :2] = rng.uniform(-0.05, 0.05, (n, 2))
-    z = rng.uniform(2.0, 9.0, n)
-    mu_b = np.stack([np.zeros(n), np.zeros(n), z], -1)
-    x_close = mu_b + 0.5 * d
-    q = rng.normal(size=(n, 4))
-    cov3 = bm.covariances(q, rng.uniform(0.01, 0.08, (n, 3)))
-    op = rng.uniform(0.2, 1.0, n)
-    dof = {"aperture_radius": 0.03, "focus_distance": 4.0, "coc_max_px": 64}
-    for use_dof in (False, True):
-        mu, cov, ob, info = bm.blurred_gaussians(x_close, cov3, op, w2c, f, dof if use_dof else None, d)
-        assert np.allclose(mu, x_close - 0.5 * d) and np.allclose(mu, mu_b)
-        a, b = info["cov2"], info["cov2b"]
-        d2 = f * d[:, :2] / z[:, None]
-        c2 = (info["c"] ** 2 / 4.0) if use_dof else 0.0
-        if use_dof:
-            assert np.allclose(info["c"], np.minimum(f * 0.03 * np.abs(1 / z - 1 / 4.0), 64))
-        assert np.allclose(b[0] - a[0], c2 + d2[:, 0] ** 2 / 12, rtol=1e-9, atol=1e-9)
-        assert np.allclose(b[2] - a[2], c2 + d2[:, 1] ** 2 / 12, rtol=1e-9, atol=1e-9)
-        assert np.allclose(b[1] - a[1], d2[:, 0] * d2[:, 1] / 12, rtol=1e-9, atol=1e-9)
-        det = (a[0] + eps) * (a[2] + eps) - a[1] ** 2
-        detb = (b[0] + eps) * (b[2] + eps) - b[1] ** 2
-        assert np.allclose(ob, op * np.sqrt(det / detb)) and np.all(ob <= op + 1e-12)
-        assert np.allclose(ob * np.sqrt(detb), op * np.sqrt(det))
-        assert np.allclose(cov - cov3, np.einsum("ni,nj->nij", d, d) / 12
-                           + (((info["c"] * z / f) ** 2 / 4)[:, None, None] * np.eye(3) if use_dof else 0))
-    mu, cov, ob, _ = bm.blurred_gaussians(x_close, cov3, op, w2c, f)
-    assert mu is x_close and cov is cov3 and ob is op
-    c2w_close = pose_to_c2w([0.2, -0.1, 0.0], np.eye(3))
-    ang = 0.05
-    Rz = np.array([[np.cos(ang), -np.sin(ang), 0], [np.sin(ang), np.cos(ang), 0], [0, 0, 1]])
-    c2w_open = pose_to_c2w([0.35, -0.1, 0.05], Rz)
-    M = bm.open_to_close(c2w_close, np.linalg.inv(c2w_open))
-    xs = rng.uniform(-1, 1, (20, 3)) + [0, 0, 5]
-    dd, xc = bm.motion_displacement(xs, M)
-    proj = lambda c2w, p: (np.linalg.inv(c2w)[:3, :3] @ p.T).T + np.linalg.inv(c2w)[:3, 3]
-    assert np.allclose(proj(c2w_open, xs), proj(c2w_close, xs - dd)) and xc is xs
-    sel = (np.arange(20) % 2).astype(float)
-    dd, xc = bm.motion_displacement(xs, None, sel, np.array([0.1, 0, 0]), np.zeros(3))
-    assert np.allclose(dd[1::2], [-0.1, 0, 0]) and np.allclose(dd[::2], 0) and np.allclose(xc, xs)
-    print("blur model (DOF-GS-style motion): OK")
+    print("methods / crops / reuse / scenes: OK")
 
 
 def e8_pipeline(tmp, scene_dir, run1, cfg1):
@@ -345,7 +258,7 @@ def e8_pipeline(tmp, scene_dir, run1, cfg1):
     import plots
     sys.path.insert(0, os.path.join(ROOT, "eval", "tools"))
     import time_gsplat
-    e8 = yaml.safe_load(open(os.path.join(ROOT, "eval", "configs", "e8_baselines.yaml")))
+    e8 = yaml.safe_load(open(os.path.join(ROOT, "eval", "configs", "e8_main_table.yaml")))
     eff1 = {e["name"]: e for e in cfg1["effects"]}
     fx = [{"name": "pinhole"}, {"name": "dof16", "dof": eff1["dof4"]["dof"]},
           {"name": "mbcam48", "motion": eff1["mbcam"]["motion"]}]
@@ -372,7 +285,7 @@ def e8_pipeline(tmp, scene_dir, run1, cfg1):
         yaml.safe_dump(cfg, f)
     out = os.path.join(tmp, "e8")
     runs = run_eval.main([cp, "--out", out, "--steps", "jobs"])
-    assert [os.path.basename(r) for r in runs] == [f"e8_baselines_{t}" for t in ("quality", "x1", "x4", "x9")], runs
+    assert [os.path.basename(r) for r in runs] == [f"e8_main_table_{t}" for t in ("quality", "x1", "x4", "x9")], runs
     rq, rx1, rx4, rx9 = runs
 
     man = json.load(open(os.path.join(rq, "manifest.json")))
@@ -386,15 +299,10 @@ def e8_pipeline(tmp, scene_dir, run1, cfg1):
             assert j["method"] == {"moment": "moment", "r2": "interleaved", "r4": "interleaved"}[tag], j
             assert ("dof" in j) != ("motion" in j)
     assert {p["meta"]["method"] for p in man["pairs"]} == {"default", "gps_pinhole", "moment", "r2", "r4",
-                                                           "gs_pinhole", "accum64", "dofgs", "postdof"}
+                                                           "gs_pinhole", "accum64"}
     assert not any("expect" in p for p in man["pairs"] if p["meta"]["method"] == "gps_pinhole")
     assert len(json.load(open(os.path.join(rq, "ref", "reused.json")))) == 6
-    assert sorted(b["name"] for b in man["baselines"]) == ["dofgs", "postdof"]
-    pp = json.load(open(os.path.join(rq, "jobs_baseline_postdof.json")))["jobs"]
-    assert len(pp) == 2 and all(j["color_from"].endswith("_dof16_ours_gps_pinhole_f64.pfm") for j in pp)
-    assert all("dof" in j for j in pp)
-    dg = json.load(open(os.path.join(rq, "jobs_baseline_dofgs.json")))["jobs"]
-    assert sorted(("dof" in j, "motion" in j) for j in dg) == [(False, True)] * 2 + [(True, False)] * 2
+    assert "baselines" not in man
     gsp = [p for p in man["pairs"] if p["meta"]["method"] == "gs_pinhole"]
     assert len(gsp) == 4 and all(p["test"].endswith(f"_c00{p['meta']['camera']}_pinhole.pfm") for p in gsp)
     acc = [p for p in man["pairs"] if p["meta"]["method"] == "accum64"]
@@ -402,23 +310,16 @@ def e8_pipeline(tmp, scene_dir, run1, cfg1):
     assert "gsplat_time" not in man and "timing_rows" not in man
     rng = np.random.default_rng(5)
     fake_gps(rq, jobs, rng, gpu_ms=lambda j: 10.0)
-    for p in man["pairs"]:
-        if p["meta"]["method"] in ("dofgs", "postdof"):
-            os.makedirs(os.path.dirname(p["test"]), exist_ok=True)
-            img = read_pfm(p["ref"]).copy()
-            if p["meta"]["method"] == "dofgs" and p["meta"]["camera"] == 0:
-                img[CROP[1]:CROP[3], CROP[0]:CROP[2]] += 0.05
-            write_pfm(p["test"], img + (0.02 if p["meta"]["method"] == "postdof" else 0.0))
     run_eval.main([cp, "--out", out, "--scene", "quality", "--steps", "metrics", "--no-lpips", "--no-flip"])
     qrows = plots.read_rows(os.path.join(rq, "metrics.csv"))
     qm = {r["method"] for r in qrows}
-    assert qm == {"default", "gps_pinhole", "moment", "r2", "r4", "gs_pinhole", "accum64", "dofgs", "postdof"}, qm
+    assert qm == {"default", "gps_pinhole", "moment", "r2", "r4", "gs_pinhole", "accum64"}, qm
 
     for r_, n_ in ((rx1, 150), (rx4, 300), (rx9, 500)):
         m_ = json.load(open(os.path.join(r_, "manifest.json")))
         assert m_["timing_rows"] is True and m_["n_gaussians"] == n_
         tj = json.load(open(m_["gsplat_time"]["jobs"]))["jobs"]
-        assert len(tj) == 2 * 3 * 4 and len(m_["timings"]) == len(tj)
+        assert len(tj) == 2 * 3 * 3 and len(m_["timings"]) == len(tj)
         t0 = next(j for j in tj if j["name"].endswith("_c000_dof16_accum64_time"))
         assert t0["timer"] == {"mode": "accum", "samples": 64, "batch": 1, "frames": 4, "warmup_frames": 1,
                                "supersampling_factor": 2}, t0["timer"]
@@ -433,11 +334,11 @@ def e8_pipeline(tmp, scene_dir, run1, cfg1):
                            "interleave": j.get("interleave", 2)}, f)
     run_eval.main([cp, "--out", out, "--scene", "x1,x4,x9", "--steps", "gsplat_time,metrics", "--ref-gpu", "0",
                    "--gsplat-time-backend", "fake", "--fake-oom-gaussians", "400", "--no-lpips", "--no-flip"])
-    rep = json.load(open(os.path.join(rx4, "gsplat_time", "e8_baselines_x4_c000_dof16_dofgs_time.json")))
-    assert rep["status"] == "OOM" and rep["gpu_ms_median"] is None and rep["n_gaussians"] == 300
+    rep = json.load(open(os.path.join(rx9, "gsplat_time", "e8_main_table_x9_c000_dof16_gs_pinhole_time.json")))
+    assert rep["status"] == "OOM" and rep["gpu_ms_median"] is None and rep["n_gaussians"] == 500
     s1 = plots.read_rows(os.path.join(rx1, "metrics.csv"))
     tr = [r for r in s1 if r["variant"] == "timing"]
-    assert len(tr) == 24 and {r["status"] for r in tr} == {"ok"}
+    assert len(tr) == 18 and {r["status"] for r in tr} == {"ok"}
     a64 = next(r for r in tr if r["method"] == "accum64" and r["effect"] == "dof16" and r["camera"] == "0")
     assert int(a64["renders_per_frame"]) == 64 and abs(float(a64["gpu_ms_median"]) - 64 * 1.15) < 1e-9
     pa = next(r for r in tr if r["method"] == "accum64" and r["effect"] == "pinhole")
@@ -456,25 +357,21 @@ def e8_pipeline(tmp, scene_dir, run1, cfg1):
     assert all(os.path.exists(p) for p in written) and written[2].endswith("main_figure.png")
     tab = plots.read_rows(written[1])
     order = [r["method"] for r in tab]
-    assert order == ["gs_pinhole", "gps_pinhole", "accum16", "accum64", "dofgs", "postdof", "moment", "r2", "r4"], order
+    assert order == ["gs_pinhole", "gps_pinhole", "accum16", "accum64", "moment", "r2", "r4"], order
     row = {r["method"]: r for r in tab}
     ref_ps = [metrics.psnr(np.clip(read_pfm(p["test"]), 0, 1).astype(np.float64),
                            np.clip(read_pfm(p["ref"]), 0, 1).astype(np.float64))
               for p in gsp if p["meta"]["effect"] == "dof16"]
     assert abs(float(row["gs_pinhole"]["dof16_psnr"]) - np.mean(ref_ps)) < 1e-6
-    assert row["postdof"]["mbcam48_psnr"] == "" and row["accum16"]["dof16_psnr"] == ""
-    assert abs(float(row["dofgs"]["dof16_crop_fg_bias"]) - 0.05) < 1e-4
+    assert row["accum16"]["dof16_psnr"] == ""
     assert abs(float(row["moment"]["dof16_crop_fg_bias"]) - MOMENT_BIAS) < 0.01
     assert abs(float(row["r2"]["x1_dof16_ms"]) - 12.0) < 1e-9 and abs(float(row["r4"]["x4_mbcam48_ms"]) - 36.0) < 1e-9
     assert float(row["moment"]["x1_pinhole_ms"]) == 10.0
-    assert row["dofgs"]["x4_dof16_ms"] == "OOM" and row["gs_pinhole"]["x4_dof16_ms"] != "OOM"
+    assert row["gs_pinhole"]["x4_dof16_ms"] != "OOM" and row["gs_pinhole"]["x9_dof16_ms"] == "OOM"
     assert row["accum64"]["x9_dof16_ms"] == "OOM" and float(row["r2"]["x9_dof16_ms"]) > 0
     assert float(row["gs_pinhole"]["x4_n_gaussians"]) == 300
-    for s in ("= ref", "OOM", "n.a. (DoF only)", "n.a. (CPU filter)", "x4 (300) ms dof16 / mbcam48", "†",
-              "## Speed detail", "GPS + interleaved R=2 (ours)"):
+    for s in ("= ref", "OOM", "x4 (300) ms dof16 / mbcam48", "†", "## Speed detail", "SCPS R=2 (ours)"):
         assert s in md, s
-    line = next(l_ for l_ in md.splitlines() if l_.startswith("| 3DGS + DOF-GS-style CoC |"))
-    assert "OOM / OOM" in line
     print("E8 config / gsplat_time / timing rows / e8_table: OK")
 
 
@@ -489,7 +386,7 @@ def _no_clamp(d):
 
 
 def repo_configs_parse():
-    """Every committed config parses (methods, crops, baselines, scenes)."""
+    """Every committed config parses (methods, crops, reference rows, scenes)."""
     import glob
     for p in sorted(glob.glob(os.path.join(ROOT, "eval", "configs", "*.yaml"))):
         cfg = yaml.safe_load(open(p))
@@ -497,8 +394,7 @@ def repo_configs_parse():
             c = make_jobs.select_scene(cfg, tag)
             make_jobs.parse_methods(c)
             make_jobs.parse_crops(c)
-            for b in make_jobs.parse_baselines(c):
-                assert b["script"] is None or os.path.exists(b["script"]), b
+            make_jobs.parse_baselines(c)
             make_jobs.parse_gsplat_time(c, dict(make_jobs.GPS_DEFAULTS, **(c.get("gps") or {})))
     e1 = yaml.safe_load(open(os.path.join(ROOT, "eval", "configs", "e1_interleave_bicycle.yaml")))
     rnd = {"frame_sampler": "random"}
@@ -506,32 +402,24 @@ def repo_configs_parse():
         ("r1", {"method": "interleaved", "interleave": 1, **rnd}), ("r2", {"method": "interleaved", "interleave": 2, **rnd}),
         ("r4", {"method": "interleaved", "interleave": 4, **rnd}), ("moment", {"method": "moment"}),
         ("r2_ld", {"method": "interleaved", "interleave": 2})]
-    t4 = {e["name"]: e for e in yaml.safe_load(open(os.path.join(ROOT, "eval", "configs", "t4_dof_bicycle.yaml")))["effects"]}
-    mb = {e["name"]: e for e in yaml.safe_load(open(os.path.join(ROOT, "eval", "configs", "mb_ablation_bicycle.yaml")))["effects"]}
-    e0 = yaml.safe_load(open(os.path.join(ROOT, "eval", "configs", "e0_interleave_parity.yaml")))
-    assert make_jobs.top_frame_sampler(e0) == "random"
     assert make_jobs.top_frame_sampler(e1) is None
-    for fn in ["e0_interleave_parity", "e1_interleave_bicycle", "e3_multilayer_bias"]:
-        c = yaml.safe_load(open(os.path.join(ROOT, "eval", "configs", fn + ".yaml")))
-        for e in c["effects"]:
-            src = t4.get(e["name"]) or mb[e["name"]]
-            for k in ("dof", "motion"):
-                assert _no_clamp(e.get(k)) == _no_clamp(src.get(k)), (fn, e["name"], k)
-            samples = e.get("reference_samples", c["reference"]["samples"])
-            assert samples == (256 if e["name"] in t4 else 128), (fn, e["name"], samples)
-    e8 = yaml.safe_load(open(os.path.join(ROOT, "eval", "configs", "e8_baselines.yaml")))
+    e1fx = {e["name"]: e for e in e1["effects"]}
+    e8 = yaml.safe_load(open(os.path.join(ROOT, "eval", "configs", "e8_main_table.yaml")))
     assert make_jobs.scene_tags(e8) == ["quality", "x1", "x4", "x9", "x16", "truck"]
     q8 = make_jobs.select_scene(e8, "quality")
     assert q8["cameras"] == [0, 50, 100] and q8["gps"]["frames"] == [64] and not q8.get("gsplat_time")
     assert q8["scene"]["model_path"] == "data/models/bicycle" and not q8.get("timing_rows")
-    for e in q8["effects"]:
-        src = t4.get(e["name"]) or mb[e["name"]]
-        assert all(_no_clamp(e.get(k)) == _no_clamp(src.get(k)) for k in ("dof", "motion")), e
-        assert e.get("reference_samples", q8["reference"]["samples"]) == (256 if e["name"] in t4 else 128), e
-    e3c = yaml.safe_load(open(os.path.join(ROOT, "eval", "configs", "e3_multilayer_bias.yaml")))
-    assert q8["crops"] == e3c["crops"]
-    assert {b["name"]: (b["script"] is None) for b in make_jobs.parse_baselines(q8)} == {
-        "gs_pinhole": True, "accum64": True, "dofgs": False, "postdof": False}
+    qf = yaml.safe_load(open(os.path.join(ROOT, "eval", "configs", "e8_quality_frames.yaml")))
+    for c in (q8, qf):
+        for e in c["effects"]:
+            src = e1fx[e["name"]]
+            assert all(_no_clamp(e.get(k)) == _no_clamp(src.get(k)) for k in ("dof", "motion")), e
+            assert e.get("reference_samples", c["reference"]["samples"]) == \
+                src.get("reference_samples", e1["reference"]["samples"]), e
+    crop = lambda c: sorted((x["name"], x["camera"], tuple(x["rect"])) for x in c["crops"])
+    assert crop(q8) == crop(qf) == crop(e1)
+    assert {b["name"]: (b["from_effect"], b["from_reference"]) for b in make_jobs.parse_baselines(q8)} == {
+        "gs_pinhole": ("pinhole", None), "accum64": (None, 64)}
     e4 = yaml.safe_load(open(os.path.join(ROOT, "eval", "configs", "e4_scaling_v2.yaml")))
     s8 = make_jobs.select_scene(e8, "x16")
     assert s8["cameras"] == e4["cameras"] and s8["timing_rows"] and s8["resources"]["gsplat_gb"] == 55
@@ -540,7 +428,7 @@ def repo_configs_parse():
                for a_, b_ in zip(s8["effects"], e4["effects"]))
     gt = make_jobs.parse_gsplat_time(s8, dict(make_jobs.GPS_DEFAULTS, **s8["gps"]))
     assert [(r["name"], r["mode"], r["samples"]) for r in gt["rows"]] == [
-        ("gs_pinhole", "pinhole", 1), ("accum16", "accum", 16), ("accum64", "accum", 64), ("dofgs", "dofgs", 1)]
+        ("gs_pinhole", "pinhole", 1), ("accum16", "accum", 16), ("accum64", "accum", 64)]
     assert (gt["frames"], gt["warmup_frames"], gt["supersampling_factor"], gt["need_gb"]) == (32, 8, 2, 55.0)
     assert [(m["name"], m["fields"]) for m in make_jobs.parse_methods(s8)] == [
         ("gps_pinhole", {}), ("moment", {"method": "moment"}), ("r2", {"method": "interleaved", "interleave": 2}),
@@ -552,7 +440,8 @@ def repo_configs_parse():
             raise AssertionError(f"accepted {bad}")
         except ValueError:
             pass
-    for bad in [{"baselines": [{"name": "x", "from_effect": "pinhole", "script": "dofgs_gsplat"}]},
+    for bad in [{"baselines": [{"name": "x", "from_effect": "pinhole", "script": "any.py"}]},
+                {"baselines": [{"name": "x", "script": "any.py"}]},
                 {"baselines": [{"name": "x", "from_effect": "pinhole", "from_reference": 64}]}]:
         try:
             make_jobs.parse_baselines(bad)

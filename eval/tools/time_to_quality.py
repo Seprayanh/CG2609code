@@ -93,10 +93,9 @@ def collect(a):
     print(f"{len(out)} points -> {a.out}")
 
 
-STYLE = {"r2": ("ours: GPS + interleaved R=2 (frames)", "#1f5fbf", "o-", 2.4),
+STYLE = {"r2": ("SCPS R=2, ours (frames)", "#1f5fbf", "o-", 2.4),
          "moment": ("GPS + v1 moment matching (frames)", "#c8553d", "s-", 1.4),
-         "accum": ("3DGS accumulation buffer (N samples)", "#6a6a6a", "^-", 1.6),
-         "dofgs": ("3DGS + DOF-GS-style CoC (1 image)", "#d99a1e", "D", 0)}
+         "accum": ("3DGS accumulation buffer (N samples)", "#6a6a6a", "^-", 1.6)}
 
 
 def plot(a):
@@ -108,7 +107,6 @@ def plot(a):
     for r in pts:
         for k in ("n", "ms", "psnr", "flip"):
             r[k] = float(r[k])
-    post = [float(x) for x in a.extra_postdof.split(",")] if a.extra_postdof else None
     md = ["# E9 time to quality", "",
           "GPU time on an A100 (E8 timing protocol, median over the 3 quality cameras) against quality "
           "(mean over the same cameras; accumulation buffer also over 2 seeds). GPS methods: frames x per-frame "
@@ -135,9 +133,6 @@ def plot(a):
                         for r in q:
                             ax.annotate(f"{int(r['n'])}", (r["ms"], r[key]), textcoords="offset points",
                                         xytext=(4, -10 if m == "accum" else 5), fontsize=7, color=col)
-                if post and e.startswith("dof16") and scale == "6M":
-                    ax.axhline(post[0 if key == "psnr" else 1], ls=":", color="#2e9e6a", lw=1.3,
-                               label="GPS + post-process DoF (CPU impl., no time)")
                 for frame_ms, txt in ((33.3, "30 fps"), (1000, "1 s")):
                     ax.axvline(frame_ms, color="#bbbbbb", lw=0.8, ls="--")
                     ax.text(frame_ms, ax.get_ylim()[0], f" {txt}", fontsize=7, color="#888888", va="bottom")
@@ -145,7 +140,7 @@ def plot(a):
                 ax.set_xlabel("GPU time to this image (ms, log)")
                 ax.set_title(f"{e}: {lab}", fontsize=10)
                 ax.grid(alpha=0.3, which="both")
-            for m in ("r2", "moment", "accum", "dofgs"):
+            for m in ("r2", "moment", "accum"):
                 for r in sorted((r for r in sp if r["effect"] == e and r["method"] == m), key=lambda r: r["n"]):
                     md.append(f"| {e} | {m} | {int(r['n'])} | {r['ms']:.1f} | {r['psnr']:.2f} | {r['flip']:.4f} |")
         h, l = axes[0][0].get_legend_handles_labels()
@@ -180,7 +175,6 @@ def main():
     c.add_argument("--out", default="results/e9/points.csv")
     p = sub.add_parser("plot")
     p.add_argument("csv")
-    p.add_argument("--extra-postdof", default=None, help="PSNR,FLIP of the post-process DoF (dof16, 6M) for a reference line")
     p.add_argument("--fig-dir", default="results/paper_figs")
     p.add_argument("--md", default="results/e9/time_to_quality.md")
     p.add_argument("--effects", default="dof16nc,mbcam48nc", help="columns of the figure (comma separated)")

@@ -5,8 +5,8 @@ Usage:
     python eval/plots.py methods runs/<run>/metrics.csv --out runs/<run>/plots
     python eval/plots.py crops   runs/<run>/metrics_crops.csv --out runs/<run>/plots
     python eval/plots.py scaling runs/scaling_* --out results/scaling
-    python eval/plots.py e8_table --quality runs/e8_baselines_quality \
-        --speed runs/e8_baselines_x1 ... runs/e8_baselines_truck --out results/e8
+    python eval/plots.py e8_table --quality runs/e8_main_table_quality \
+        --speed runs/e8_main_table_x1 ... runs/e8_main_table_truck --out results/e8
 """
 
 from __future__ import annotations
@@ -132,7 +132,7 @@ def curves(csv_path, out):
 
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
 MARKERS = ["o", "s", "^", "D", "v", "P", "X", "*"]
-METHOD_ORDER = ["r1", "r2", "r4", "moment", "dofgs", "default"]
+METHOD_ORDER = ["r1", "r2", "r4", "moment", "default"]
 INK, MUTED = "#0b0b0b", "#52514e"
 
 
@@ -414,19 +414,15 @@ E8_ROWS = [
     ("gps_pinhole", "GPS pinhole", ""),
     ("accum16", "3DGS accumulation buffer N=16", "ref"),
     ("accum64", "3DGS accumulation buffer N=64", "ref"),
-    ("dofgs", "3DGS + DOF-GS-style CoC", ""),
-    ("postdof", "GPS + post-process DoF", "dof_only"),
     ("moment", "GPS + v1 moment matching", ""),
-    ("r2", "GPS + interleaved R=2 (ours)", ""),
-    ("r4", "GPS + interleaved R=4", ""),
+    ("r2", "SCPS R=2 (ours)", ""),
+    ("r4", "SCPS R=4", ""),
 ]
 E8_STYLE = {
     "gs_pinhole": {"color": MUTED, "marker": "o", "linestyle": ":"},
     "gps_pinhole": {"color": "#9a9893", "marker": "s", "linestyle": "--"},
     "accum16": {"color": SERIES[6], "marker": "^", "linestyle": "-"},
     "accum64": {"color": SERIES[7], "marker": "v", "linestyle": "-"},
-    "dofgs": {"color": SERIES[4], "marker": "D", "linestyle": "-"},
-    "postdof": {"color": SERIES[5], "marker": "P", "linestyle": "-"},
     "moment": {"color": SERIES[3], "marker": "s", "linestyle": "-"},
     "r2": {"color": SERIES[1], "marker": "o", "linestyle": "-"},
     "r4": {"color": SERIES[2], "marker": "X", "linestyle": "-"},
@@ -444,7 +440,7 @@ def _read_run_csv(d, fn="metrics.csv"):
 
 
 def _speed_tag(spec):
-    """'TAG=dir' or a run dir whose basename ends in _<tag> (e8_baselines_x4 -> x4)."""
+    """'TAG=dir' or a run dir whose basename ends in _<tag> (e8_main_table_x4 -> x4)."""
     if "=" in spec and not os.path.exists(spec):
         t, d = spec.split("=", 1)
         return t, d
@@ -513,7 +509,7 @@ def e8_collect(quality_dirs, speed_specs, frames=64, effects=("dof16", "mbcam48"
     known = [k for k, _, _ in E8_ROWS]
     seen = {m for m, _ in quality} | {m for _, m, _ in speed}
     seen.discard("default")
-    methods = [k for k in known if k in seen or k in ("accum16", "accum64")] + sorted(seen - set(known))
+    methods = [k for k in known if k in seen or k in ("accum16", "accum64")]
     cams = sorted({int(fnum(r["camera"])) for r in q if fnum(r.get("camera")) == fnum(r.get("camera"))})
     return {"methods": methods, "quality": quality, "crops": crops, "cameras": cams, "crop_names": crop_names, "speed": speed,
             "scenes": scenes, "effects": list(effects), "speed_effects": list(speed_effects),
@@ -630,17 +626,14 @@ def e8_table(quality_dirs, speed_specs, out, frames=64, effects=("dof16", "mbcam
                 for c, v in zip(crops_n, vs):
                     rec[f"{e}_crop_{c}_bias"] = "" if v is None else v
         for s in scenes:
-            if m == "postdof":
-                cells.append("n.a. (CPU filter)")
-            else:
-                cells.append(" / ".join(_tcell(agg, s["tag"], m, e) for e in blur_fx))
+            cells.append(" / ".join(_tcell(agg, s["tag"], m, e) for e in blur_fx))
             for e in speed_effects:
                 c = agg["speed"].get((s["tag"], m, e))
                 rec[f"{s['tag']}_{e}_ms"] = ("" if c is None else (c["ms"] if c["status"] == "ok" else c["status"]))
                 rec[f"{s['tag']}_{e}_vram_mb"] = "" if c is None or c["vram_mb"] != c["vram_mb"] else c["vram_mb"]
             rec[f"{s['tag']}_n_gaussians"] = s["n_gaussians"]
         for s in scenes:
-            cells.append("n.a." if m == "postdof" else _vram_gb(agg, s["tag"], m))
+            cells.append(_vram_gb(agg, s["tag"], m))
         lines.append("| " + " | ".join(cells) + " |")
         csv_rows.append(rec)
 
@@ -648,8 +641,6 @@ def e8_table(quality_dirs, speed_specs, out, frames=64, effects=("dof16", "mbcam
            + " | " + " | ".join(f"{e} / GPS pinhole" for e in blur_fx) + " | renders / frame | VRAM GB |",
            "|" + "---|" * (5 + len(speed_effects) + len(blur_fx))]
     for m in methods:
-        if m == "postdof":
-            continue
         for s in scenes:
             t = s["tag"]
             if not any((t, m, e) in agg["speed"] for e in speed_effects):
@@ -684,7 +675,7 @@ def e8_table(quality_dirs, speed_specs, out, frames=64, effects=("dof16", "mbcam
         "8 cameras of the E4 path, 32 timed frames after 8 warm-up frames; cell = median over cameras of the "
         "per-camera median GPU ms per frame. Frame definitions: docs/headless_jobs.md 'E8 timing protocol' "
         "(GPS: one 1-spp frame of the progressive estimate; accumulation buffer: N renders = one finished image; "
-        "DOF-GS / 3DGS pinhole: one render = one finished image).",
+        "3DGS pinhole: one render = one finished image).",
         "VRAM: GPS = device memory in use after the job (cudaMemGetInfo, incl. the CUDA context); gsplat rows = "
         "torch.cuda.max_memory_allocated (scene + peak transient, excl. context); OOM = the job ran out of memory.",
         "Post-process DoF: DoF only, the layered gather filter is a CPU reference implementation, so no speed.",
@@ -734,8 +725,6 @@ def e8_figure(agg, out):
     ymax = max([c["ms"] for c in agg["speed"].values() if c["status"] == "ok"] or [1.0]) * 1.5
     oom_drawn = False
     for m in methods:
-        if m == "postdof":
-            continue
         st = E8_STYLE.get(m, method_style(m, methods))
         for e, ls in (("dof16", "-"), ("mbcam48", "--")):
             pts = [(s["n_gaussians"], agg["speed"].get((s["tag"], m, e))) for s in sorted(tiles, key=lambda s: s["n_gaussians"])]

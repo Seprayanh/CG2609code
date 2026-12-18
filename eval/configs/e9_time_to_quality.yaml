@@ -33,7 +33,6 @@ gsplat_time:
   rows:
     - {name: gs_pinhole, mode: pinhole}
     - {name: accum16, mode: accum, samples: 16}
-    - {name: dofgs, mode: dofgs}
 variants:
   - {name: ours}
 scenes:
@@ -54,12 +53,10 @@ scenes:
         hierarchical_culling: true
         save_png: false
       reference: {samples: 256, checkpoints: [64, 256]}
-      reference_from: [runs/e8_baselines_quality]
+      reference_from: [runs/e8_main_table_quality]
       methods:
         - {name: moment, method: moment}
         - {name: r2, method: interleaved, interleave: 2}
-      baselines:
-        - {name: dofgs, script: dofgs_gsplat, effects: [dof16, mbcam48, dof16nc, mbcam48nc]}
   - tag: q98m
     model_path: data/synthetic/bicycle_dc_x16
     config:

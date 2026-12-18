@@ -1,108 +1,71 @@
 # SCPS: Subpixel-Consistent Point Splatting for Depth of Field and Motion Blur
 
-Computer-graphics course project (CG 2609). SCPS renders depth of field and motion blur for
-3D Gaussian Splatting scenes on top of **Gaussian Point Splatting (GPS)**, a sorting-free stochastic
-renderer. Instead of blurring every Gaussian independently (which makes overlapping foreground
-Gaussians too opaque), SCPS assigns one lens sample and one shutter time to each interleaved
-**subpixel class** and keeps a point only where it lands on a subpixel of its own class
-(**class-consistent candidate filtering**). Frames are accumulated over time.
+**CG 2609 course project, Group 3** — Chenhao Guan, Ruihan Su, Xiayan Lyu, Junzhe Yin, Xun Liu
 
-## 1. Code map: which code implements which part
+[Code map](docs/CODE_MAP.md) | [Method notes](docs/math.md) | [Results](results/) | [Scenes (release v1.0.0)](https://github.com/Seprayanh/CG2609code/releases/tag/v1.0.0)
 
-The renderer is upstream GPS (`third_party/gaussian-point-splatting`, pinned, never edited) plus our
-changes in `patches/` (applied by `scripts/apply_patches.sh` into `build/gps/`).
-Every file starts with a comment naming its module; tags in comments follow the overview figure.
+![SCPS overview](assets/overview.jpg)
 
-### Our method (SCPS) — overview figure modules
+Depth of field and motion blur need radiance integrated over the lens and the shutter interval.
+Efficient single-pass methods blur every Gaussian independently before compositing, which replaces
+the expectation of a product of transmittances with the product of expectations: overlapping
+foreground Gaussians become too opaque, and more samples do not remove this bias.
+**SCPS** is an unbiased, sorting-free stochastic renderer built on Gaussian Point Splatting (GPS).
+It assigns a shared lens sample and shutter time to each interleaved **subpixel class**, resolves the
+circular dependency between a point's camera sample and its destination with **class-consistent
+candidate filtering**, and keeps the cost low with **shared-Σ early screening** and
+**multi-draw warp compaction**. Frames are accumulated over time.
 
-| Overview module | CUDA (after `scripts/apply_patches.sh`) | Python twin / test |
-|---|---|---|
-| Lens & shutter samples (a_s, t_s per class, per frame) | `src/dof/camera_effects.cuh`: `make_samples`, `run_offsets`, `InterleaveSamples` | `prototype/interleave.py`: `make_samples` |
-| Subpixel classes s = (x mod R) + R (y mod R) | `camera_effects.cuh`: `class_of`, `class_of_pow2` | `prototype/interleave.py`: `class_of` |
-| (a) Enumerate R² candidates q_s = q0 + δ_s | `camera_effects.cuh`: `class_point`; `gaussian_point_splatting.cu`: `splatGaussianPointInterleaved` | `prototype/interleave.py`: `shifted_mean`; `prototype/gps_proto.py`: `render_frame_chunks` |
-| (a) Class-consistent match, keep iff s(q_s) = s | `camera_effects.cuh`: `class_hit`, `class_splat` | `prototype/gps_proto.py` (mode `interleaved`) |
-| (c) Shared-Σ early screening | `camera_effects.cuh`: `class_hit` (class test before any Gaussian evaluation) | `tests/cpp/test_camera_effects.cpp` (`selfcheck`) |
-| (c) Multi-draw warp compaction | `gaussian_point_splatting.cu`: `splatGaussianPointInterleavedCompact`; `camera_effects.cuh`: `popc32`, `nth_set_bit`, `CompactStage` | `tests/cpp/test_camera_effects.cpp` (`compaction`) |
-| (b) Per-class statistical property (unbiasedness) | — | `prototype/test_multilayer.py`, `tests/test_interleave_proto.py` |
-| Frame accumulation | `src/dof/headless_main.cu`: `accumulateKernel`; frame sampler in `make_samples` | `prototype/ld_study.py`, `eval/tools/quality_vs_frames.py` |
-| Per-Gaussian preprocess for SCPS (open/close position, bounds) | `gaussian_point_splatting.cu`: `loadAndTransformGaussianInterleaved`, `preprocessGaussiansKernel<true>` | — |
-
-### Baselines and reference (rows of `results/e8/main_table.md`)
-
-| Table row | Code |
-|---|---|
-| 3DGS pinhole | `reference/rasterize.py` (gsplat) |
-| GPS pinhole | upstream GPS kernels (`splatGaussianPointsKernel`), run by `gps_headless` |
-| 3DGS accumulation buffer (reference) | `reference/render_reference.py` (+ `cameras.py`, `lens_sampling.py`) |
-| 3DGS + DOF-GS-style CoC | `eval/baselines/dofgs_gsplat.py`, `eval/baselines/blur_model.py` |
-| GPS + post-process DoF | `eval/baselines/postprocess_dof.py` |
-| GPS + v1 moment matching (independent per-Gaussian blur) | `camera_effects.cuh`: `blur_footprint`; `gaussian_point_splatting.cu`: `loadAndTransformGaussian`; Python: `prototype/dof_footprint.py` |
-| SCPS R = 2 (ours) / R = 4 | see the table above |
-
-### Evaluation pipeline
-
-| Step | Code |
-|---|---|
-| Experiment config → render jobs | `eval/configs/*.yaml`, `eval/make_jobs.py` |
-| Driver (jobs → reference → renders → baselines → metrics → plots) | `eval/run_eval.py` |
-| Batch renderer for GPS / SCPS / v1 | `src/dof/headless_main.cu` → `build/gps/build/gps_headless` |
-| Metrics (PSNR, SSIM, LPIPS, FLIP, crop bias) | `eval/metrics.py` |
-| Main table and figures | `eval/plots.py e8_table`, `eval/tools/*` |
-| Timing of the gsplat rows | `eval/tools/time_gsplat.py` |
-| Re-run vs. table check | `eval/tools/verify_table.py`, `scripts/verify_main_table.sh` |
-
-### Patches (renderer changes, one per module)
-
-| Patch | Content |
-|---|---|
-| `0001-scps-camera-effects-settings-...` | `src/dof/camera_effects.cuh` (SCPS sampler, classes, screening, compaction helpers, v1 footprint), settings |
-| `0002-scps-render-pass-SCPS-kernels-...` | `gaussian_point_splatting.cu`: SCPS preprocess/splat kernels, warp compaction, v1 path, stage timing |
-| `0003-scps-interactive-viewer-...` | viewer tab "Camera Effects", right-click focus, command-line flags |
-| `0004-scps-headless-batch-renderer-...` | `gps_headless` (used by all experiments), CMake options |
-| `0005-scps-Linux-build-fix-...` | `sinf` / `cosf` for GCC |
-
-## 2. Installation
-
-Tested on Ubuntu with an NVIDIA A100 (driver ≥ 535), Python 3.10, CUDA toolkit 12.x,
-torch 2.4.1 + cu124, gsplat 1.5.3. Any GPU with compute capability ≥ 7.5 should work.
-
-**One command** (conda environment, renderer build, scenes, CPU checks):
+## Environment Setup
 
 ```bash
 git clone --recursive https://github.com/Seprayanh/CG2609code.git
 cd CG2609code
-scripts/install.sh            # set CUDA_ARCHS=80 (A100), 86 (RTX 30xx) or 89 (RTX 40xx) if nvidia-smi is not available
-```
 
-**Step by step** (what `scripts/install.sh` does):
-
-```bash
-# 1. environment
-conda env create -f environment.yml        # CUDA 12.4 toolchain, CMake, GCC 12, torch 2.4.1+cu124, gsplat, metrics
+conda env create -f environment.yml          # Python 3.10, CUDA 12.4 toolchain, CMake, GCC 12, torch 2.4.1+cu124
 conda activate scps
 export CUDA_HOME=$CONDA_PREFIX
-python -c "from gsplat.cuda._backend import _C"   # compiles gsplat's CUDA extension once (~3-5 min)
+python -c "from gsplat.cuda._backend import _C"   # builds gsplat's CUDA extension once (~3-5 min)
 
-# 2. renderer: upstream GPS + our patches -> build/gps/build/gps_headless
-git submodule update --init
+# renderer: upstream GPS (submodule) + patches/ -> build/gps/build/gps_headless
 scripts/apply_patches.sh
-CUDA_ARCHS=80 scripts/build_gps.sh          # --viewer also builds the interactive viewer (X11 + OpenGL)
-
-# 3. scenes: official pretrained 3DGS models bicycle (6.1 M Gaussians) and truck (2.5 M), ~1.9 GB,
-#    from this repository's release v1.0.0 (falls back to the Inria archive), checked against data/SHA256SUMS
-python scripts/fetch_scenes.py bicycle truck     # -> data/models/{bicycle,truck}
-# private repository: run `gh auth login` first, or download bicycle.zip / truck.zip from the
-# Releases page and unzip them into data/models/, then: python scripts/fetch_scenes.py --check-only
-
-# 4. checks without a GPU (unit tests, CUDA/Python parity, CUDA syntax check)
-scripts/check_cpu.sh
+CUDA_ARCHS=80 scripts/build_gps.sh           # 80 = A100, 86 = RTX 30xx, 89 = RTX 40xx; --viewer adds the GUI
 ```
 
-Without conda: CUDA ≥ 12.0 with `nvcc`, CMake ≥ 3.27, GCC ≤ 13, then
+`scripts/install.sh` runs all of the above plus the data download and the CPU checks in one command.
+
+| Component | Version | Where it is set |
+|---|---|---|
+| OS / GPU | Linux, NVIDIA GPU with compute capability ≥ 7.5, driver ≥ 535 | — |
+| Python | 3.10 | `environment.yml` |
+| CUDA toolkit (nvcc) | 12.4 from conda-forge (12.0–12.9 work) | `environment.yml` |
+| CMake / GCC | ≥ 3.27 / 12 (GCC ≤ 13 for nvcc 12.x) | `environment.yml` |
+| PyTorch / torchvision | 2.4.1 / 0.19.1, CUDA 12.4 wheels | `environment.yml`, `constraints.txt` |
+| gsplat | 1.5.3 (reference renderer, 3DGS pinhole) | `requirements.txt` |
+| NumPy | 1.x (`numpy<2`): the combination torch 2.4 / gsplat 1.5 / lpips was only tested with NumPy 1 | `requirements.txt` |
+| SciPy, scikit-image, Matplotlib, PyYAML, imageio, Pillow, lpips, flip-evaluator, remotezip | latest compatible | `requirements.txt` |
+
+`constraints.txt` keeps pip from replacing the CUDA 12.4 build of torch when it installs lpips.
+The experiments were run on an NVIDIA A100 (driver 535) with Python 3.10, torch 2.4.1+cu124,
+torchvision 0.19.1 and gsplat 1.5.3.
+Without conda: install CUDA ≥ 12.0, CMake ≥ 3.27 and GCC ≤ 13, then
 `pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu124`
 and `pip install -r requirements.txt -c constraints.txt`.
 
-## 3. Running
+## Data Preparation
+
+The experiments use the official pretrained 3DGS models (Kerbl et al. 2023):
+**bicycle** (Mip-NeRF 360, 6,131,954 Gaussians) and **truck** (Tanks and Temples, 2,541,226 Gaussians).
+
+```bash
+python scripts/fetch_scenes.py bicycle truck     # -> data/models/{bicycle,truck}, checked against data/SHA256SUMS
+```
+
+The script downloads `bicycle.zip` / `truck.zip` from release v1.0.0 (private repository: run
+`gh auth login` first) and falls back to the official Inria archive. The 25 M–98 M Gaussian scenes of
+the scaling study are built from bicycle by `eval/tools/replicate_scene.py` (done by `scripts/run_scaling.sh`).
+
+## Rendering
 
 **Interactive viewer** (needs a display):
 
@@ -114,70 +77,83 @@ build/gps/build/GaussianPointSplatting --model-path data/models/bicycle --dof 0.
 Tab *Camera Effects*: aperture, focus distance, camera / object motion blur, method (SCPS or v1
 moment matching), R, frame sampler, warp compaction. Right-click focuses on the clicked pixel.
 
-**Batch renders** (what all experiments use): `build/gps/build/gps_headless --model-path data/models/bicycle --jobs jobs.json --out-dir out`
-(job format: `docs/headless_jobs.md`).
+**Batch renderer** (used by every experiment):
 
-**Experiments**: `python eval/run_eval.py eval/configs/<config>.yaml` (configs: `eval/configs/README.md`).
+```bash
+build/gps/build/gps_headless --model-path data/models/bicycle --jobs jobs.json --out-dir out
+```
 
-| Result | Command | Output |
+Job format: `docs/headless_jobs.md`.
+
+## Evaluation
+
+The quality numbers of `results/e8/main_table.md` come from bicycle, cameras 0 / 50 / 100,
+1920 px, 2×2 supersampling, 64 accumulated frames, against an accumulation-buffer reference
+(256 lens samples for dof16, 128 shutter samples for mbcam48).
+
+```bash
+scripts/verify_main_table.sh     # re-renders with the same config and seeds, compares with results/e8/quality/metrics.csv
+scripts/run_e8.sh                # full table: quality + speed (speed needs the tiled scenes, see run_scaling.sh)
+```
+
+`verify_main_table.sh` prints PSNR / SSIM / LPIPS / FLIP per camera and as the camera mean, next to
+the committed values, and writes `results/verify/main_table_check.md`. `scripts/pack_results.sh`
+packs the logs, metrics and images of a re-run into one archive.
+
+## Experiments
+
+| Experiment | Command | Results |
 |---|---|---|
-| Bicycle comparison table (quality + speed) | `ALLOW_REF_RENDER=1 scripts/run_e8.sh` | `results/e8/main_table.md` |
-| Bicycle comparison, quality part only | `ALLOW_REF_RENDER=1 scripts/run_e8.sh --quality-only` | `results/e8/quality/` |
-| Quality vs. frames (64 / 256 / 1024) | `python eval/run_eval.py eval/configs/e8_quality_frames.yaml --reference-from runs/e8_baselines_quality` | `results/e8/quality_vs_frames.md` |
-| Foreground bias (crops) + scaling | `scripts/run_e3_e4.sh` | `results/e3/`, `results/e4/` |
-| R ablation, parity, low-frame crops | `scripts/run_e0_e1.sh` | `results/e0/`, `results/e1/`, `results/e2/` |
-| Demo renders (10 views) | `python eval/run_eval.py eval/configs/demo_samples.yaml` + `eval/tools/demo_sheet.py` | `results/demo/` |
-| Bias experiments on CPU | `python prototype/test_bias.py`, `python prototype/test_multilayer.py` | `results/bias/`, `results/multilayer/` |
+| Bicycle comparison table | `scripts/run_e8.sh` | `results/e8/main_table.md` |
+| Frame accumulation (64 / 256 / 1024 frames) | `scripts/run_ablation.sh frames` | `results/e8/quality_vs_frames.md` |
+| Ablation of R (1 / 2 / 4) and frame sampler | `scripts/run_ablation.sh r` | `results/e1/` |
+| Early screening + warp compaction | job field `interleave_compaction` | `results/perf0008/`, `results/perf0009/` |
+| Time to quality vs. accumulation buffer | `scripts/run_ablation.sh time` | `results/e9/` |
+| Scaling to 98.1 M Gaussians | `scripts/run_scaling.sh` | `results/e4/` |
+| Fig. 1: bias of independent blurring (CPU) | `python prototype/test_multilayer.py`, `python prototype/test_bias.py` | `results/multilayer/`, `results/bias/` |
+| CPU checks (no GPU) | `scripts/check_cpu.sh` | — |
 
-## 4. Reproducing the results
-
-### 4.1 Bicycle comparison (`results/e8/main_table.md`)
-
-This table compares all methods on the **bicycle** scene
-(`data/models/bicycle/point_cloud/iteration_30000/point_cloud.ply`, 6.1 M Gaussians), cameras 0 / 50 / 100,
-1920 px wide, 2×2 supersampling, 64 accumulated frames, against the accumulation-buffer reference
-(256 lens samples for dof16, 128 shutter samples for mbcam48). Its speed columns use bicycle tiled
-1× / 4× / 9× / 16× (`eval/tools/replicate_scene.py`) and truck.
-
-```bash
-scripts/verify_main_table.sh       # re-renders the quality part with the same seeds, compares with results/e8/quality/metrics.csv
-```
-
-It prints, per camera and as the camera mean, PSNR / SSIM / LPIPS / FLIP of the re-run next to the
-table values and writes `results/verify/main_table_check.md`. The table itself can be rebuilt from
-the committed per-camera metrics with
-
-```bash
-python eval/plots.py e8_table --quality results/e8/quality \
-  --speed x1=results/e8/speed/x1 x4=results/e8/speed/x4 x9=results/e8/speed/x9 x16=results/e8/speed/x16 truck=results/e8/speed/truck \
-  --out /tmp/e8_check && diff /tmp/e8_check/main_table.md results/e8/main_table.md
-```
-
-### 4.2 Multi-dataset comparison (presentation / report)
-
-The comparison over 100 pretrained models from seven datasets with the official DOF-GS and
-DoF-Gaussian implementations uses a separate evaluation setup; its scripts, configs and sample
-scenes will be added in `experiments/`.
-
-## 5. Repository layout
+## Code Structure
 
 ```
-third_party/gaussian-point-splatting/  upstream GPS (git submodule, pinned commit 54d1308)
-patches/                               our renderer changes (5 patches, one per module)
-prototype/                             NumPy GPS / SCPS prototypes and the CPU bias experiments
-reference/                             accumulation-buffer reference renderer and 3DGS pinhole (gsplat)
-eval/                                  job generation, driver, metrics, plots, baselines, configs, tools
-tests/                                 CPU tests, CUDA/Python parity, CUDA syntax check
-scripts/                               install, build, data, experiment and verification scripts
-results/                               committed results (tables, metrics CSVs, figures)
-docs/                                  math notes (docs/math.md) and the job-file format
+patches/            our renderer changes on top of GPS (5 patches, one per module)
+third_party/        upstream Gaussian Point Splatting (git submodule, commit 54d1308)
+prototype/          NumPy prototypes of GPS / SCPS and the CPU bias experiments
+reference/          accumulation-buffer reference renderer and 3DGS pinhole (gsplat)
+eval/               job generation, driver, metrics, plots, configs and tools
+tests/              CPU tests, CUDA / Python parity, CUDA syntax check
+scripts/            install, build, data, experiments, verification
+results/            committed results (tables, metrics, figures)
+docs/               code map, method notes, job format
 ```
 
-## Acknowledgements
+| Important file | Role |
+|---|---|
+| `src/dof/camera_effects.cuh` (patch 0001) | SCPS sampler, subpixel classes, class-consistent match, early screening, warp-compaction helpers |
+| `src/core/rendering/passes/gaussian_point_splatting.cu` (patch 0002) | SCPS preprocess and splat kernels, warp compaction, kernel selection |
+| `src/dof/headless_main.cu` (patch 0004) | batch renderer and frame accumulation |
+| `reference/render_reference.py` | accumulation-buffer reference |
+| `eval/run_eval.py`, `eval/make_jobs.py` | experiment driver and job generation |
+| `prototype/interleave.py`, `prototype/gps_proto.py` | Python twins of the CUDA code (checked bit for bit) |
 
-* **Gaussian Point Splatting** — J. Rijsdijk, C. Peters, M. Weinmann, R. Marroquim, ACM TOG 45(4), SIGGRAPH 2026,
-  BSD 3-Clause. Our renderer is a patch set on top of their code.
-* **gsplat** (nerfstudio, Apache-2.0) for the reference renderer and the DOF-GS-style baseline.
-* **3D Gaussian Splatting** (Kerbl et al. 2023) pretrained scenes (Mip-NeRF 360, Tanks & Temples).
+The full mapping from the overview figure to files and functions is in [docs/CODE_MAP.md](docs/CODE_MAP.md).
 
-License: BSD 3-Clause (see `LICENSE`); GPS keeps its own license.
+## Citation
+
+```bibtex
+@misc{scps2026,
+  title  = {{SCPS}: Subpixel-Consistent Point Splatting for Depth of Field and Motion Blur},
+  author = {Guan, Chenhao and Su, Ruihan and Lyu, Xiayan and Yin, Junzhe and Liu, Xun},
+  note   = {CG 2609 course project},
+  year   = {2026}
+}
+```
+
+## Acknowledgement
+
+Our renderer is a patch set on **Gaussian Point Splatting** (J. Rijsdijk, C. Peters, M. Weinmann,
+R. Marroquim, ACM TOG 45(4), 2026; BSD 3-Clause). The reference renderer uses **gsplat**
+(nerfstudio, Apache-2.0). Scenes are the pretrained **3D Gaussian Splatting** models (Kerbl et al. 2023)
+of Mip-NeRF 360 and Tanks and Temples. The repository layout follows ArtGS and GPS.
+
+License: BSD 3-Clause (`LICENSE`); GPS keeps its own license.

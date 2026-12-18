@@ -5,7 +5,7 @@ Matches rows of a metrics.csv (re-run) with results/e8/quality/metrics.csv by
 per camera and as the camera mean that the main table shows.
 
 Usage:
-    python eval/tools/verify_table.py --metrics runs_verify/e8_baselines_quality/metrics.csv
+    python eval/tools/verify_table.py --metrics runs_verify/e8_main_table_quality/metrics.csv
     python eval/tools/verify_table.py --run <run dir with manifest.json and images> --recompute
 """
 
@@ -19,8 +19,8 @@ sys.path.insert(0, os.path.join(ROOT, "eval"))
 sys.path.insert(0, os.path.join(ROOT, "reference"))
 
 LABELS = {"r2": "SCPS R=2 (ours)", "r4": "SCPS R=4", "moment": "GPS + v1 moment matching",
-          "gps_pinhole": "GPS pinhole", "gs_pinhole": "3DGS pinhole", "dofgs": "3DGS + DOF-GS-style CoC",
-          "postdof": "GPS + post-process DoF", "accum64": "Accumulation buffer N=64", "default": "GPS pinhole (no blur)"}
+          "gps_pinhole": "GPS pinhole", "gs_pinhole": "3DGS pinhole", "accum64": "Accumulation buffer N=64",
+          "default": "GPS pinhole (no blur)"}
 KEYS = ("psnr", "ssim", "lpips", "flip")
 
 
@@ -59,7 +59,7 @@ def main(argv=None):
         with open(os.path.join(a.run, "manifest.json")) as f:
             man = json.load(f)
         for e in man["pairs"]:
-            for k, sub in (("test", ("gps", "baseline_dofgs", "baseline_postdof", "baseline_gs_pinhole", "baseline_accum64", ".")), ("ref", ("ref", "."))):
+            for k, sub in (("test", ("gps", "ref", ".")), ("ref", ("ref", "."))):
                 if not os.path.exists(e[k]):
                     for d in sub:
                         cand = os.path.join(a.run, d, os.path.basename(e[k]))
@@ -96,7 +96,7 @@ def main(argv=None):
         lines.append(f"| c{k[0]:03d} | {k[1]} | {LABELS.get(k[2], k[2])} | {k[3]} | {p_exp:.2f} | {p_new:.2f} | "
                      f"{d:+.2f} | {num(e['ssim']):.4f} | {num(r['ssim']):.4f} |")
     if n == 0:
-        print("no matching rows (check --methods and that the run used eval/configs/e8_baselines.yaml --scene quality)")
+        print("no matching rows (check --methods and that the run used eval/configs/e8_main_table.yaml --scene quality)")
         return 1
 
     lines += ["", "Camera mean (the main-table cell):", "",

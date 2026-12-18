@@ -1,10 +1,10 @@
 """[Evaluation pipeline] Experiment driver.
 
 Runs one experiment config end to end:
-jobs -> reference -> GPS/SCPS renders -> baselines -> metrics -> summary and plots.
+jobs -> reference -> GPS/SCPS renders -> metrics -> summary and plots.
 
 Usage:
-    python eval/run_eval.py eval/configs/e8_baselines.yaml --scene quality
+    python eval/run_eval.py eval/configs/e8_main_table.yaml --scene quality
     python eval/run_eval.py CONFIG --steps gps,metrics
     python eval/run_eval.py CONFIG --reference-from runs/<earlier run>
 """
@@ -182,18 +182,6 @@ def run_config(a, cfg_raw, tag=None):
         if p.returncode != 0:
             sys.exit(f"{name} failed (exit {p.returncode}), see {run}/logs/{name}.log")
 
-    if "baseline" in steps:
-        for b in man.get("baselines") or []:
-            gpu = choose_gpu(a.ref_gpu, b["need_gb"])
-            cmd = [sys.executable, b["script"], "--jobs", b["jobs"], "--model-path", scene["model_path"],
-                   "--camera-path", scene["camera_path"], "--width", str(scene["width"]), "--out-dir", b["out_dir"]]
-            cmd += [str(x) for x in b.get("args") or []]
-            p, log = launch(cmd, gpu, os.path.join(run, "logs", f"baseline_{b['name']}.log"))
-            p.wait()
-            log.close()
-            if p.returncode != 0:
-                sys.exit(f"baseline {b['name']} failed, see {run}/logs/baseline_{b['name']}.log")
-
     if "gsplat_time" in steps and man.get("gsplat_time"):
         gt = man["gsplat_time"]
         gpu = choose_gpu(a.ref_gpu, gt["need_gb"])
@@ -234,7 +222,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("config")
     ap.add_argument("--out", default=None, help="run dir (with 'scenes:': parent dir of the per-scene runs)")
-    ap.add_argument("--steps", default="jobs,ref,gps,baseline,gsplat_time,metrics,plots")
+    ap.add_argument("--steps", default="jobs,ref,gps,gsplat_time,metrics,plots")
     ap.add_argument("--scene", default=None,
                     help="only these tags (comma separated) of a config with 'scenes:' (default: all)")
     ap.add_argument("--reference-from", default=None,

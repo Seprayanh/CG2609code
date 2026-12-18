@@ -1,7 +1,7 @@
 """[Evaluation pipeline] Expands an experiment YAML into render jobs.
 
-Writes the job files for gps_headless (GPS / SCPS / moment matching), the reference
-renderer and the baselines; resolves focus distance, CoC and motion per camera.
+Writes the job files for gps_headless (GPS / SCPS / moment matching) and the reference
+renderer; resolves focus distance, CoC and motion per camera.
 
 Usage:
     python eval/make_jobs.py eval/configs/<config>.yaml --out runs/<name>
@@ -33,8 +33,6 @@ INTERLEAVE_R = (1, 2, 4)
 FRAME_SAMPLERS = ("ld_fixed_jitter", "ld", "random")
 HEADLESS_DEFAULT_R = 2
 DEFAULT_METHOD = "default"
-BASELINE_SCRIPTS = {"dofgs_gsplat": os.path.join(ROOT, "eval", "baselines", "dofgs_gsplat.py"),
-                    "postprocess_dof": os.path.join(ROOT, "eval", "baselines", "postprocess_dof.py")}
 
 
 # ------------------------------------------------------------------------------
@@ -103,31 +101,27 @@ def crops_for(crops, ci, effect_name):
 
 
 def parse_baselines(cfg):
-    """``baselines:`` -> [{name, script, effects, need_gb, args, from_effect, from_reference, color_from_method}]."""
+    """``baselines:`` rows taken from the reference renderer: 3DGS pinhole (from_effect: pinhole) or the
+    accumulation buffer at N samples (from_reference: N)."""
     out = []
     for b in cfg.get("baselines") or []:
         name = str(b["name"])
         fe, fr = b.get("from_effect"), b.get("from_reference")
         if fe is not None and fr is not None:
             raise ValueError(f"baselines[{name}]: from_effect and from_reference are exclusive")
-        if (fe is not None or fr is not None) and (b.get("script") or b.get("args") or b.get("color_from_method")):
-            raise ValueError(f"baselines[{name}]: from_effect / from_reference take no script / args / color_from_method")
-        path = None
         if fe is None and fr is None:
-            script = b.get("script", b["name"])
-            path = BASELINE_SCRIPTS.get(script, script if os.path.isabs(script) else os.path.join(ROOT, script))
+            raise ValueError(f"baselines[{name}]: needs from_effect or from_reference")
+        if b.get("script") or b.get("args") or b.get("color_from_method"):
+            raise ValueError(f"baselines[{name}]: from_effect / from_reference take no script / args / color_from_method")
         ck = None
         if fr is not None:
             ck = int(fr["checkpoint"] if isinstance(fr, dict) else fr)
-        out.append({"name": name, "script": path,
-                    "effects": list(b["effects"]) if b.get("effects") else None,
-                    "need_gb": float(b.get("need_gb", 8)), "args": [str(x) for x in b.get("args") or []],
-                    "from_effect": None if fe is None else str(fe), "from_reference": ck,
-                    "color_from_method": b.get("color_from_method")})
+        out.append({"name": name, "effects": list(b["effects"]) if b.get("effects") else None,
+                    "from_effect": None if fe is None else str(fe), "from_reference": ck})
     return out
 
 
-GSPLAT_TIME_MODES = ("pinhole", "accum", "dofgs")
+GSPLAT_TIME_MODES = ("pinhole", "accum")
 
 
 def parse_gsplat_time(cfg, gps):
@@ -397,8 +391,6 @@ def main(argv=None):
     for b in baselines:
         if b["from_effect"] and b["from_effect"] not in [e["name"] for e in effects]:
             raise ValueError(f"baselines[{b['name']}]: from_effect {b['from_effect']!r} is not an effect of this config")
-        if b["color_from_method"] and b["color_from_method"] not in [m["name"] for m in (methods or [])]:
-            raise ValueError(f"baselines[{b['name']}]: color_from_method {b['color_from_method']!r} is not in methods")
     ref_from = a.reference_from.split(",") if a.reference_from else list(cfg.get("reference_from") or [])
 
     need_depth = any(("dof" in e) or ("motion" in e) for e in effects)
@@ -408,7 +400,6 @@ def main(argv=None):
         print(f"sampled {len(xyz)} of {n_total} Gaussians for depth statistics")
 
     jobs_gps, jobs_ref, pairs, resolved = [], [], [], {}
-    jobs_base = {b["name"]: [] for b in baselines}
     jobs_time, timings = [], []
     time_dir = os.path.join(run, "gsplat_time")
     n_gauss = scene_gaussian_count(mp) if (gtime or timing_rows) else None
@@ -489,18 +480,9 @@ def main(argv=None):
                 if b["from_effect"] is not None:
                     test = os.path.join(ref_dir, f"{name}_c{ci:03d}_{b['from_effect']}.pfm")
                     frames_b, kind = 1, "from_effect"
-                elif b["from_reference"] is not None:
+                else:
                     test = os.path.join(ref_dir, f"{ref_name}_n{b['from_reference']}.pfm")
                     frames_b, kind = b["from_reference"], "from_reference"
-                else:
-                    bj = copy.deepcopy(rj)
-                    if b["color_from_method"]:
-                        mm = b["color_from_method"]
-                        bj["color_from"] = os.path.join(
-                            gps_dir, f"{ref_name}_{variants[0]['name']}_{mm}_f{int(max(frames_list))}.pfm")
-                    jobs_base[b["name"]].append(bj)
-                    test = os.path.join(run, f"baseline_{b['name']}", ref_name + ".pfm")
-                    frames_b, kind = 1, "baseline"
                 meta = {"config": name, "camera": ci, "effect": eff["name"], "variant": "baseline",
                         "frames": frames_b, "spp": frames_b}
                 if methods is not None:
@@ -537,26 +519,12 @@ def main(argv=None):
         json.dump({"scene": scene_block, "jobs": jobs_gps}, f, indent=1)
     with open(os.path.join(run, "jobs_ref.json"), "w") as f:
         json.dump({"scene": scene_block, "jobs": jobs_ref}, f, indent=1)
-    man_baselines = []
-    for b in baselines:
-        if b["script"] is None or not jobs_base[b["name"]]:
-            continue
-        jp = os.path.join(run, f"jobs_baseline_{b['name']}.json")
-        with open(jp, "w") as f:
-            json.dump({"scene": scene_block, "jobs": jobs_base[b["name"]]}, f, indent=1)
-        mb = {"name": b["name"], "script": b["script"], "jobs": jp, "need_gb": b["need_gb"],
-              "out_dir": os.path.join(run, f"baseline_{b['name']}")}
-        if b["args"]:
-            mb["args"] = b["args"]
-        man_baselines.append(mb)
     man = {"config": os.path.abspath(a.config), "gps_dir": gps_dir, "ref_dir": ref_dir,
            "scene": scene_block, "pairs": pairs}
     if methods is not None:
         man["methods"] = [{"name": m["name"], **m["fields"]} for m in methods]
     if frame_sampler is not None:
         man["frame_sampler"] = frame_sampler
-    if man_baselines:
-        man["baselines"] = man_baselines
     if jobs_time:
         jp = os.path.join(run, "jobs_gsplat_time.json")
         with open(jp, "w") as f:
@@ -573,9 +541,8 @@ def main(argv=None):
         json.dump(man, f, indent=1)
     with open(os.path.join(run, "resolved.json"), "w") as f:
         json.dump(resolved, f, indent=1)
-    nb = sum(len(v) for v in jobs_base.values())
     print(f"{len(jobs_gps)} GPS jobs, {len(jobs_ref)} reference jobs"
-          + (f", {nb} baseline jobs" if nb else "") + (f", {len(jobs_time)} gsplat timing jobs" if jobs_time else "")
+          + (f", {len(jobs_time)} gsplat timing jobs" if jobs_time else "")
           + f" -> {run}")
     if ref_from:
         reuse_references(run, ref_from)

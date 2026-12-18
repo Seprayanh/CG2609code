@@ -4,11 +4,11 @@
 #   scripts/pack_results.sh                 -> scps_results_<host>_<date>.tar.gz
 #   scripts/pack_results.sh --no-images     logs and metrics only (small)
 # Contents: install.log, verify.log, results/verify/, environment info, and from
-# runs_verify/e8_baselines_quality: manifest.json, metrics*.csv, jobs, reports and the PFM images.
+# runs_verify/e8_main_table_quality: manifest.json, metrics*.csv, jobs, reports and the PFM images.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-RUN="${OUT:-$ROOT/runs_verify}/e8_baselines_quality"
+RUN="${OUT:-$ROOT/runs_verify}/e8_main_table_quality"
 NAME="scps_results_$(hostname -s)_$(date +%Y%m%d_%H%M)"
 TMP="$(mktemp -d)/$NAME"
 mkdir -p "$TMP"
