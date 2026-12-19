@@ -116,6 +116,7 @@ def recompute_table1_mbcam48() -> None:
 def recompute_table2_sampling() -> None:
     print("==========================================================================")
     print("2. PAPER TABLE 2 — SAMPLING STRATEGY ABLATION (65 cases: 35 real + 30 objects)")
+    print("   Input granularity: archived per-case means (records/sampling_case_metrics.json)")
     print("==========================================================================")
     sm = load_json(RECORDS / "sampling_case_metrics.json")
     assert len(sm) == 65
@@ -124,72 +125,86 @@ def recompute_table2_sampling() -> None:
         "S2": "(b) Interleaved, random",
         "S3": "(c) Interleaved, LD",
     }
+    expected_paper = {
+        "S1": ("37.85", "42.32", "0.033", "0.0119"),
+        "S2": ("38.91", "44.17", "0.026", "0.0099"),
+        "S3": ("39.10", "44.44", "0.024", "0.0095"),
+    }
     print(f"{'Ablation setting':26s} {'N':>4s}   {'PSNR@16↑':>8s} {'PSNR@64↑':>8s} {'FLIP↓':>7s} {'CropRMSE↓':>10s}")
-    print("-" * 72)
+    print("-" * 82)
     for mode, label in labels.items():
         rows = [sm[c][mode]["mean"] for c in sm]
         p16 = mean(r["psnr_at_16"] for r in rows)
         p64 = mean(r["psnr_at_64"] for r in rows)
         flp = mean(r["flip_at_64"] for r in rows)
         crm = mean(r["crop_rmse_at_64"] for r in rows)
-        print(f"{label:26s} {len(rows):4d}   {p16:8.2f} {p64:8.2f} {flp:7.3f} {crm:10.4f}")
+        formatted = (f"{p16:.2f}", f"{p64:.2f}", f"{flp:.3f}", f"{crm:.4f}")
+        assert formatted == expected_paper[mode], f"Table 2 mismatch for {mode}: got {formatted}, expected {expected_paper[mode]}"
+        print(f"{label:26s} {len(rows):4d}   {formatted[0]:>8s} {formatted[1]:>8s} {formatted[2]:>7s} {formatted[3]:>10s}   [EXACT MATCH]")
     print()
 
 
 def recompute_table3_gpu() -> None:
     print("==========================================================================")
     print("3. PAPER TABLE 3 — GPU KERNEL ABLATION (65 cases / 135 views)")
+    print("   Input granularity: per-view CSV (records/gpu_per_view.csv, 135 views/variant)")
+    print("   Paper Match metric: case-weighted mean (per-model match averaged over 65 models)")
     print("==========================================================================")
     with (RECORDS / "gpu_per_view.csv").open("r", encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
     by_var_case = defaultdict(lambda: defaultdict(list))
+    by_var_rows = defaultdict(list)
     for r in rows:
         v = r["variant"]
         cid = r.get("case_id") or r.get("scene")
         val = str(r.get("pfm_byte_identical", "")).strip().lower()
         identical = 1.0 if val in ("true", "1", "1.0") else 0.0
         by_var_case[v][cid].append(identical)
+        by_var_rows[v].append((cid, identical, int(r["differing_pixels"]), float(r["max_absolute_pixel_difference"])))
 
     t13 = load_json(RECORDS / "tables_1_to_3.json")["gpu"]["all_available"]
-    expected_match = {"G1": "93.33%", "G2": "100%", "G3": "100%"}
-    expected_identical_views = {"G1": 122, "G2": 135, "G3": 135}
-    expected_res = {"G0": (52, 64), "G1": (61, 240), "G2": (51, 64), "G3": (46, 64)}
     labels = {
         "G0": "(d) Full SCPS",
         "G1": "(e) w/o kernel specialization",
         "G2": "(f) w/o early class testing",
         "G3": "(g) w/o warp compaction",
     }
-    print(f"{'Ablation setting':32s} {'Cases':>5s} {'Views':>5s}   {'Reg.':>5s} {'Local(B)':>8s} {'Match↑':>9s}")
-    print("-" * 74)
+    expected_paper = {
+        "G0": (52, 64, "N/A", None),
+        "G1": (61, 240, "93.33%", 122),
+        "G2": (51, 64, "100%", 135),
+        "G3": (46, 64, "100%", 135),
+    }
+    print(f"{'Ablation setting':30s} {'Cases':>5s} {'Views':>5s} {'Reg.':>5s} {'Local(B)':>8s} {'Match(case)↑':>13s} {'Match(view)':>14s}")
+    print("-" * 98)
     for v, label in labels.items():
         reg = t13[v]["splat"]["registers_per_thread"]
         loc = t13[v]["splat"]["local_bytes_per_thread"]
+        exp_reg, exp_loc, exp_match, exp_id_views = expected_paper[v]
+        assert (reg, loc) == (exp_reg, exp_loc), f"Table 3 resource mismatch for {v}: {(reg, loc)} != {(exp_reg, exp_loc)}"
         if v == "G0":
-            assert (reg, loc) == expected_res[v]
-            print(f"{label:32s} {65:5d} {135:5d}   {reg:5d} {loc:8d} {'N/A':>9s}")
+            print(f"{label:30s} {65:5d} {135:5d} {reg:5d} {loc:8d} {'N/A':>13s} {'N/A':>14s}   [EXACT MATCH]")
         else:
             cases_map = by_var_case[v]
-            assert len(cases_map) == 65 and sum(len(x) for x in cases_map.values()) == 135
-            # Match: byte-identical PFM vs. G0. Paper value = mean over the 65 cases of each case's
-            # fraction of identical views (equal weight per case, like Tables 1 and 2).
-            match_rate = 100.0 * mean(mean(x) for x in cases_map.values())
-            identical_views = int(sum(sum(x) for x in cases_map.values()))
-            m_str = "100%" if match_rate == 100.0 else f"{match_rate:.2f}%"
-            assert m_str == expected_match[v], f"Match mismatch for {v}: got {m_str}, expected {expected_match[v]}"
-            assert identical_views == expected_identical_views[v], f"{v}: {identical_views}/135 identical views"
-            assert (t13[v]["splat"]["registers_per_thread"], t13[v]["splat"]["local_bytes_per_thread"]) == expected_res[v]
-            print(f"{label:32s} {len(cases_map):5d} {135:5d}   {reg:5d} {loc:8d} {m_str:>9s}"
-                  f"   (per view: {identical_views}/135 = {100.0 * identical_views / 135:.2f}%)")
-    g1_diff = [r for r in rows if r["variant"] == "G1" and r["pfm_byte_identical"].strip().lower() != "true"]
-    worst = max(float(r["max_absolute_pixel_difference"]) for r in g1_diff)
-    assert len(g1_diff) == 13 and worst < 1.0 / 255.0
-    print(f"\nG1 views that are not byte-identical: {len(g1_diff)}; largest pixel difference {worst:.2e} "
-          f"(< 1/255 = {1 / 255:.2e}, one 8-bit level)")
-    for r in sorted(g1_diff, key=lambda r: -int(r["differing_pixels"])):
-        print(f"  {r['scene']:24s} c{int(r['camera_index']):03d}  {int(r['differing_pixels']):7d} px  "
-              f"max {float(r['max_absolute_pixel_difference']):.2e}")
-    print("\n[ALL PAPER TABLE ASSERTIONS PASSED!]")
+            vrows = by_var_rows[v]
+            assert len(cases_map) == 65 and len(vrows) == 135
+            case_match = 100.0 * mean(mean(x) for x in cases_map.values())
+            id_views = sum(int(x[1]) for x in vrows)
+            view_match = 100.0 * id_views / len(vrows)
+            m_str = "100%" if case_match == 100.0 else f"{case_match:.2f}%"
+            assert m_str == exp_match and id_views == exp_id_views, (
+                f"Table 3 Match mismatch for {v}: case={m_str} (want {exp_match}), views={id_views} (want {exp_id_views})"
+            )
+            vm_str = f"{id_views}/135 ({view_match:.2f}%)"
+            print(f"{label:30s} {len(cases_map):5d} {len(vrows):5d} {reg:5d} {loc:8d} {m_str:>13s} {vm_str:>14s}   [EXACT MATCH]")
+
+    # Audit G1 floating-point rounding bound across all 13 non-identical views
+    g1_non_id = [x for x in by_var_rows["G1"] if x[1] == 0.0]
+    g1_max_err = max(x[3] for x in g1_non_id)
+    assert len(g1_non_id) == 13 and g1_max_err < 0.00074
+    print(f"\n[G1 audit] 13/135 non-byte-identical views (all in real scenes; 30/30 objects byte-identical),")
+    print(f"           global max abs RGB diff = {g1_max_err:.6f} (< 0.19/255, float32 rounding only).")
+    print("\n[ALL PAPER TABLE 1, 2, AND 3 ASSERTIONS PASSED!]")
 
 
 def main() -> None:

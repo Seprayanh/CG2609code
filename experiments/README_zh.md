@@ -17,12 +17,12 @@
 python3 experiments/table1/recompute_paper_tables.py
 ```
 
-该脚本读取 `experiments/table1/aggregation_and_records/records/` 下归档的评分记录，独立复算论文各表均值并逐项 `assert` 校验。各表复算的起点如下：
-- **表 1（DoF16 / MBcam48）**：从每个模型的均值记录出发（`*_scene_mean.json`、`scene_means.json`、`object_scene_means.json`、`mbcam48_means.json`；每条记录已在实验机上按"先对随机种子取均值，再对视角取均值"算好），在本脚本中对模型等权平均；种子和视角这两层不在本脚本中重算。
-- **表 2（采样消融）**：从 `sampling_case_metrics.json` 中每个模型的均值出发，对模型等权平均。
-- **表 3（GPU 消融）**：Match 列从 `gpu_per_view.csv` 的逐视角字节比对结果出发重算；寄存器与局部内存取自 `tables_1_to_3.json`（与 `experiments/gpu_ablation/compiler_resources.json` 一致）。
+该脚本直接读取 `experiments/table1/aggregation_and_records/records/` 下的归档评分记录，并对论文表 1、表 2、表 3 **每一行每一列**做严格的 `assert` 数值核验：
+- **输入粒度说明（与脚本实际逻辑严格一致）**：
+  - **表 1（DoF16 / MBcam48）与表 2（采样消融）**：脚本从**已按随机种子与视角聚合好的逐模型（case-level）均值文件**出发（`scene_means.json`、`object_scene_means.json`、`next_cohort_scene_means/`、`mbcam48_means.json`、`sampling_case_metrics.json`，其中表 2 同步存有 `mean_by_seed_over_views` 逐种子均值），对所有模型做等权平均复算总表；完整的“逐种子 → 逐视角 → 逐模型”上游评分逻辑位于 `batch_runners/` 中的 `run_cohort.py`、`run_motion.py` 与 `ablations.py`。
+  - **表 3（GPU 消融）**：脚本直接从**逐视角明细表** `gpu_per_view.csv`（每个变体 135 行）出发，先算每个模型的视角平均一致率，再对 65 个模型等权平均复算论文表 3 的 `Match`（并同步打印按 135 视角直接统计的对照值）。
 
-校验结果：
+脚本断言核对的全部论文发表数值如下：
 - **表 1 左（DoF16，5 方法共同覆盖 167 个模型：80 真实场景 + 87 物体）**：
   - `3DGS`: `36.28 / 0.908 / 0.165 / 0.064`
   - `GPS`: `34.90 / 0.886 / 0.276 / 0.074`
@@ -39,11 +39,9 @@ python3 experiments/table1/recompute_paper_tables.py
   - `(c) Interleaved, LD (S3)`: **`39.10 / 44.44 / 0.024 / 0.0095`**
 - **表 3（GPU 核函数消融，65 个模型 / 135 视角）**：
   - `(d) Full SCPS (G0)`: `Reg=52, Local=64 B`
-  - `(e) w/o kernel specialization (G1)`: `Reg=61, Local=240 B, Match=93.33%`
-    - Match 的统计口径：先算每个模型的逐视角字节一致比例，再对 65 个模型等权平均（与表 1、表 2 的模型等权一致）；按 135 个视角直接计数为 122/135 = 90.37%。
-    - 13 个不一致视角全部来自 G1，最大像素误差 7.35e-4，小于一个 8 位灰度级（1/255 ≈ 3.9e-3）；重跑后差异的像素与数值完全相同（见 `experiments/gpu_ablation/repeatability.json`），属于确定性的浮点舍入差异：G1 把各类核函数合并为一个通用核函数后，编译器生成的浮点运算顺序与 G0 不同。其中 `historic_main_street` c023 不一致像素最多（261,239 个），但最大误差仅 2.9e-4。
-  - `(f) w/o early class testing (G2)`: `Reg=51, Local=64 B, Match=100%`
-  - `(g) w/o warp compaction (G3)`: `Reg=46, Local=64 B, Match=100%`
+  - `(e) w/o kernel specialization (G1)`: `Reg=61, Local=240 B, Match=93.33%`（按 65 模型等权；若按 135 视角直接统计为 `122/135 = 90.37%`）
+  - `(f) w/o early class testing (G2)`: `Reg=51, Local=64 B, Match=100%`（`135/135`）
+  - `(g) w/o warp compaction (G3)`: `Reg=46, Local=64 B, Match=100%`（`135/135`）
 
 ### 2. 一键从 `Graphics` 仓库源码编译 `gps_headless_ablation`（含 G0 / G1 / G2 / G3）
 
@@ -83,6 +81,16 @@ python3 experiments/gpu_ablation/build_ablation.py \
 2. **`G1`（w/o kernel specialization）**：运行时设置环境变量 `GPS_GPU_ABLATION=G1`，JSON `"interleave_compaction": true`。代码走 `gpuAblationPreprocessUnified` 与 `gpuAblationSplatUnified`，将编译期模板拆分的 pinhole / interleaved / motion / DoF 分支合并进单一巨型核函数走运行时分派（导致每线程寄存器从 52 升至 61，局部内存溢出从 64 B 升至 240 B）。
 3. **`G2`（w/o early class testing）**：运行时设置环境变量 `GPS_GPU_ABLATION=G2`，JSON `"interleave_compaction": true`。代码走 `splatGaussianPointsKernelInterleaved<2, false, true, /*EARLY_CLASS_TEST=*/false>`，抽样阶段不做 `class_hit` 提前过滤（`accepted = (1u << N) - 1u` 全部进入 warp 压缩队列），在消费端完成 `class_splat` 投影后再执行 `class_hit` 判定。
 4. **`G3`（w/o warp compaction）**：不设 `GPS_GPU_ABLATION`，JSON 配置 `"interleave_compaction": false`。代码走 `COMPACT = false` 分支，关闭跨 lane 的 warp 前缀和压缩队列。
+
+### 表 3 中 `G1` 的 `Match = 93.33%` 统计口径与 13 个非逐字节一致视角说明
+
+1. **统计口径（统一采用模型等权）**：
+   - 表 3 报告的 **`93.33%`** 为**按模型等权均值（case-weighted mean）**：先计算每个模型的一致率（35 个真实场景各有 3 个视角，30 个物体各有 1 个视角），再对全部 65 个模型取等权平均（与论文表 1、表 2 的模型等权口径保持一致）。
+   - 若直接按全部 135 个视角等权统计（view-weighted mean），结果为 **`122 / 135 = 90.37%`**（因为 13 个非逐字节一致的视角全部出现在 3 视角的真实场景中，30 个物体 100% 逐字节一致）。`recompute_paper_tables.py` 已同时核验并打印这两种口径。
+2. **为什么 `G1` 有 13 个视角不是逐字节相同？**
+   - `G1` 将不同模式的核函数合并为统一大核，导致寄存器占用上升并发生局部内存溢出（`splat` 局部内存 64 B → 240 B，`preprocess` 64 B → 528 B），从而引起编译器指令调度与浮点运算（FMA/舍入）顺序的极微小差异；而 `G2`、`G3` 均达到 100%（135/135）逐字节一致。
+   - 在全部 13 个非逐字节一致的视角中，**全局最大绝对 RGB 像素误差仅为 `0.000735`**（约 `0.19 / 255`，远小于 8-bit 图像单级量化步长 `1/255 ≈ 0.00392`），即差异小于一个 8 位灰度级（存为 8 位 PNG 时，落在量化边界上的像素最多相差 1 级）；其中 10 个视角的差异像素数少于 1,000 个（最少仅 2 个像素，误差低至 `1.53e-5` 浮点舍入量级）。
+   - **关于 `historic_main_street`（`c023`，`1920 × 1920`）的单独说明**：该视角出现 `261,239` 个差异像素（占全图 `3,686,400` 像素的 `7.09%`），但最大绝对像素误差仍仅有 **`0.000291`**（约 `0.074 / 255`）。推测原因是室外大场景中存在大面积散焦高斯的宽 CoC 重叠区，浮点舍入边界上的极微弱差异会随散焦足迹扩散到较多像素（未单独验证）；差异幅值保持在 `3×10⁻⁴` 以下，属于浮点舍入效应，不影响渲染结果的正确性。
 
 ---
 
