@@ -1,0 +1,12 @@
+{
+  "scene": "spiral_stair_garden",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 29.086429307629874,
+    "ssim": 0.9245967099562576,
+    "lpips": 0.23300710320472717,
+    "flip": 0.07923097039262454
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "industrial_pipework",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 42.082880624499154,
+    "ssim": 0.9952603713454898,
+    "lpips": 0.04047482398649057,
+    "flip": 0.028996375078956287
+  }
+}

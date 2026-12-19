@@ -1,0 +1,12 @@
+{
+  "scene": "timber_footbridge",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 34.89407509580345,
+    "ssim": 0.9918846652633424,
+    "lpips": 0.06371006742119789,
+    "flip": 0.057690455267826714
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "church",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 16.870723602104682,
+    "ssim": 0.7812459467979047,
+    "lpips": 0.2917863577604294,
+    "flip": 0.4095349411169688
+  }
+}

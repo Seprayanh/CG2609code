@@ -1,0 +1,12 @@
+{
+  "scene": "japanese_gardens_reef",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 23.86805449518829,
+    "ssim": 0.7051637155743347,
+    "lpips": 0.40596963961919147,
+    "flip": 0.13930574556191763
+  }
+}

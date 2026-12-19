@@ -1,0 +1,17 @@
+{
+  "scene": "colorful_exhibition_hall",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 41.26134407173032,
+    "ssim": 0.9507230456124357,
+    "lpips": 0.5181465413835313,
+    "flip": 0.03155501869817575
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

@@ -1,0 +1,1269 @@
+[
+  {
+    "kind": "real_scenes",
+    "name": "barn",
+    "display_name": "barn",
+    "method_count": 5,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/barn/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 10,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 24,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 38,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "caterpillar_construction_site",
+    "display_name": "caterpillar construction site",
+    "method_count": 5,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/caterpillar_construction_site/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 14,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 20,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 36,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "cornet",
+    "display_name": "Cornet",
+    "group": 1,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 2,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.25,
+      0.28,
+      0.73,
+      0.71
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "spindle_back_armchair",
+    "display_name": "Spindle-back armchair",
+    "group": 1,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 2,
+        "anchor_uv": [
+          0.6178,
+          0.5642
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.5178,
+      0.3739,
+      0.7178,
+      0.7544
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "clock_watch",
+    "display_name": "Clock watch",
+    "group": 1,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 7,
+        "anchor_uv": [
+          0.5015,
+          0.3441
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.382,
+      0.1868,
+      0.621,
+      0.5014
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "horse_head_armor",
+    "display_name": "Horse-head armor",
+    "group": 1,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 9,
+        "anchor_uv": [
+          0.5332,
+          0.3749
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3993,
+      0.2234,
+      0.6672,
+      0.5265
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "faience_hippopotamus",
+    "display_name": "Faience hippopotamus",
+    "group": 1,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 9,
+        "anchor_uv": [
+          0.3414,
+          0.4473
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.1952,
+      0.3334,
+      0.4876,
+      0.5612
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "lidded_teapot",
+    "display_name": "Lidded teapot",
+    "group": 1,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.6515,
+          0.5314
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.5174,
+      0.4,
+      0.7856,
+      0.6627
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "crossbow_brooch",
+    "display_name": "Crossbow brooch",
+    "group": 1,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 3,
+        "anchor_uv": [
+          0.5792,
+          0.5022
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.422,
+      0.3606,
+      0.7365,
+      0.6437
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "church",
+    "display_name": "church",
+    "method_count": 5,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/church/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 16,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 24,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 48,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "family_statue_garden",
+    "display_name": "family statue garden",
+    "method_count": 5,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/family_statue_garden/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 8,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 14,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "meetingroom",
+    "display_name": "meetingroom",
+    "method_count": 5,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/meetingroom/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 10,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 24,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 34,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "playground",
+    "display_name": "playground",
+    "method_count": 5,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/playground/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 8,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 18,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 26,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "glass_skybridge",
+    "display_name": "glass skybridge",
+    "method_count": 5,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/glass_skybridge/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 10,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 32,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 48,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "yellow_panel_concourse",
+    "display_name": "yellow panel concourse",
+    "method_count": 5,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/yellow_panel_concourse/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 16,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 32,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 48,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "forest_pavilion_plaza",
+    "display_name": "forest pavilion plaza",
+    "method_count": 5,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/forest_pavilion_plaza/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 20,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 34,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 48,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "white_highrise_kitchen",
+    "display_name": "white highrise kitchen",
+    "method_count": 5,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/white_highrise_kitchen/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 18,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 34,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 54,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "grand_piano",
+    "display_name": "Grand piano",
+    "group": 2,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 2,
+        "anchor_uv": [
+          0.3104,
+          0.5207
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.156,
+      0.4103,
+      0.4649,
+      0.6311
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "secretary_desk",
+    "display_name": "Secretary desk",
+    "group": 2,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 9,
+        "anchor_uv": [
+          0.5169,
+          0.4111
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3952,
+      0.2485,
+      0.6385,
+      0.5738
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "processional_cross",
+    "display_name": "Processional cross",
+    "group": 2,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 14,
+        "anchor_uv": [
+          0.4678,
+          0.4416
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3326,
+      0.2804,
+      0.603,
+      0.6029
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "stone_ax_head",
+    "display_name": "Stone axe head",
+    "group": 2,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 10,
+        "anchor_uv": [
+          0.6288,
+          0.3206
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.5205,
+      0.1472,
+      0.7371,
+      0.494
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "funerary_mask",
+    "display_name": "Funerary mask",
+    "group": 2,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.4582,
+          0.5159
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.2963,
+      0.376,
+      0.6201,
+      0.6559
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "leaf_dish",
+    "display_name": "Leaf dish",
+    "group": 2,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 10,
+        "anchor_uv": [
+          0.6942,
+          0.6429
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.5213,
+      0.5168,
+      0.867,
+      0.769
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "double_kohl_flask",
+    "display_name": "Double kohl flask",
+    "group": 2,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 2,
+        "anchor_uv": [
+          0.47,
+          0.49
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.25,
+      0.18,
+      0.75,
+      0.72
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "m60_outdoor_display",
+    "display_name": "m60 outdoor display",
+    "method_count": 3,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/m60_outdoor_display/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 10,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 20,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 30,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "palace",
+    "display_name": "palace",
+    "method_count": 3,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/palace/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 22,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 32,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 46,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "shuttered_shop_stairway",
+    "display_name": "shuttered shop stairway",
+    "method_count": 3,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/shuttered_shop_stairway/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 16,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 32,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 48,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "fenced_sports_court",
+    "display_name": "fenced sports court",
+    "method_count": 3,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/fenced_sports_court/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 20,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 32,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 48,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "blue_library_reading_room",
+    "display_name": "blue library reading room",
+    "method_count": 3,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/blue_library_reading_room/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 12,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 34,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 44,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "mountain_lodge_lawn",
+    "display_name": "mountain lodge lawn",
+    "method_count": 3,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/mountain_lodge_lawn/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 16,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 34,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 52,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "recreation_room_foosball",
+    "display_name": "recreation room foosball",
+    "method_count": 3,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/recreation_room_foosball/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 22,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 30,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 44,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "brick_restaurant_storefront",
+    "display_name": "brick restaurant storefront",
+    "method_count": 3,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/brick_restaurant_storefront/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 10,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 36,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 48,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "woodland_curve",
+    "display_name": "woodland curve",
+    "method_count": 3,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/woodland_curve/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 14,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 38,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 48,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "highrise_indoor_garden",
+    "display_name": "highrise indoor garden",
+    "method_count": 3,
+    "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/highrise_indoor_garden/cameras.json",
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "camera_index": 16,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 32,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 46,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "saung_gauk_harp",
+    "display_name": "Saung gauk harp",
+    "group": 3,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 13,
+        "anchor_uv": [
+          0.5441,
+          0.5971
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.4349,
+      0.4451,
+      0.6533,
+      0.7492
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "samurai_armor",
+    "display_name": "Samurai armor",
+    "group": 3,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 8,
+        "anchor_uv": [
+          0.5452,
+          0.5158
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.4452,
+      0.3212,
+      0.6452,
+      0.7105
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "carved_game_piece",
+    "display_name": "Carved game piece",
+    "group": 3,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 10,
+        "anchor_uv": [
+          0.6619,
+          0.5362
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.5221,
+      0.4039,
+      0.8018,
+      0.6686
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "candlestick",
+    "display_name": "Candlestick",
+    "group": 3,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 8,
+        "anchor_uv": [
+          0.6125,
+          0.6369
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.5125,
+      0.4587,
+      0.7125,
+      0.8151
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "caracalla_bust",
+    "display_name": "Caracalla bust",
+    "group": 3,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 0,
+        "anchor_uv": [
+          0.6147,
+          0.3211
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.5147,
+      0.1442,
+      0.7147,
+      0.4981
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "reliquary_casket",
+    "display_name": "Reliquary casket",
+    "group": 3,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 1,
+        "anchor_uv": [
+          0.5905,
+          0.3931
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.4353,
+      0.2513,
+      0.7457,
+      0.5349
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "mortar",
+    "display_name": "Mortar",
+    "group": 3,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 8,
+        "anchor_uv": [
+          0.3464,
+          0.4047
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.2165,
+      0.2547,
+      0.4764,
+      0.5546
+    ]
+  }
+]

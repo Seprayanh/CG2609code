@@ -1,0 +1,12 @@
+{
+  "scene": "carved_game_piece",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 32.863059013186856,
+    "ssim": 0.9926879906244525,
+    "lpips": 0.016240332275629044,
+    "flip": 0.011532314121723175
+  }
+}

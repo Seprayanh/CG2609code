@@ -1,0 +1,17 @@
+{
+  "scene": "panther_outdoor_display",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 21.11351786134938,
+    "ssim": 0.6956111677576928,
+    "lpips": 0.4561660885810852,
+    "flip": 0.2254892753230201
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

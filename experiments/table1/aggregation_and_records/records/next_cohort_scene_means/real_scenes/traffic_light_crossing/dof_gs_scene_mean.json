@@ -1,0 +1,12 @@
+{
+  "scene": "traffic_light_crossing",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 19.682490420035798,
+    "ssim": 0.8394728581354748,
+    "lpips": 0.32024170458316803,
+    "flip": 0.285266841451327
+  }
+}

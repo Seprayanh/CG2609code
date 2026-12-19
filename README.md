@@ -21,36 +21,38 @@ candidate filtering**, and keeps the cost low with **shared-Σ early screening**
 ```bash
 git clone --recursive https://github.com/Seprayanh/CG2609code.git
 cd CG2609code
-
-conda env create -f environment.yml          # Python 3.10, CUDA 12.4 toolchain, CMake, GCC 12, torch 2.4.1+cu124
-conda activate scps
-export CUDA_HOME=$CONDA_PREFIX
-python -c "from gsplat.cuda._backend import _C"   # builds gsplat's CUDA extension once (~3-5 min)
-
-# renderer: upstream GPS (submodule) + patches/ -> build/gps/build/gps_headless
-scripts/apply_patches.sh
-CUDA_ARCHS=80 scripts/build_gps.sh           # 80 = A100, 86 = RTX 30xx, 89 = RTX 40xx; --viewer adds the GUI
+bash deploy/deploy_env.sh        # two conda environments, gsplat CUDA extension, gps_headless, self-check
 ```
 
-`scripts/install.sh` runs all of the above plus the data download and the CPU checks in one command.
+[`deploy/deploy_env.sh`](deploy/) creates
+
+- `gps` (`deploy/environment_gps_build.yml`): CUDA 12.6 toolchain, GCC 13, CMake, Ninja — builds the
+  renderer (upstream GPS + `patches/` → `build/gps/build/gps_headless`);
+- `gpsref` (`deploy/environment_scps.yml`): Python 3.10, CUDA 12.4 nvcc, torch 2.4.1+cu124,
+  gsplat 1.5.3 and [`requirements.txt`](requirements.txt) — reference renderer, metrics, scripts;
+
+then runs `deploy/verify_env.py`. It also works on a machine without an NVIDIA GPU (it then
+compiles for compute capabilities 7.5 / 8.6 / 8.9) to test an installation; rendering needs a GPU.
+Exact package lists of the experiment machine are in `deploy/lockfiles/`; a Chinese guide with the
+manual steps is [`deploy/README_zh.md`](deploy/README_zh.md), and
+[`docs/gpu_verification.md`](docs/gpu_verification.md) lists the checks of a fresh installation.
 
 | Component | Version | Where it is set |
 |---|---|---|
-| OS / GPU | Linux, NVIDIA GPU with compute capability ≥ 7.5, driver ≥ 535 | — |
-| Python | 3.10 | `environment.yml` |
-| CUDA toolkit (nvcc) | 12.4 from conda-forge (12.0–12.9 work) | `environment.yml` |
-| CMake / GCC | ≥ 3.27 / 12 (GCC ≤ 13 for nvcc 12.x) | `environment.yml` |
-| PyTorch / torchvision | 2.4.1 / 0.19.1, CUDA 12.4 wheels | `environment.yml`, `constraints.txt` |
+| OS / GPU | Linux or WSL2, NVIDIA GPU with compute capability ≥ 7.5, driver ≥ 535 | — |
+| Python | 3.10 | `deploy/environment_scps.yml` |
+| CUDA toolkit (nvcc) | 12.6 for the renderer, 12.4 for gsplat (conda-forge) | `deploy/environment_*.yml` |
+| CMake / GCC | ≥ 3.27, < 4 / 13 (renderer), 12 (gsplat) | `deploy/environment_*.yml` |
+| PyTorch / torchvision | 2.4.1 / 0.19.1, CUDA 12.4 wheels | `deploy/deploy_env.sh`, `constraints.txt` |
 | gsplat | 1.5.3 (reference renderer, 3DGS pinhole) | `requirements.txt` |
-| NumPy | 1.x (`numpy<2`): the combination torch 2.4 / gsplat 1.5 / lpips was only tested with NumPy 1 | `requirements.txt` |
-| SciPy, scikit-image, Matplotlib, PyYAML, imageio, Pillow, lpips, flip-evaluator, remotezip | latest compatible | `requirements.txt` |
+| NumPy, SciPy, scikit-image, Matplotlib, imageio, Pillow, PyYAML, lpips, flip-evaluator | pinned (NumPy 1.26.4: torch 2.4 / gsplat 1.5 / lpips were only tested with NumPy 1) | `requirements.txt` |
 
-`constraints.txt` keeps pip from replacing the CUDA 12.4 build of torch when it installs lpips.
-The experiments were run on an NVIDIA A100 (driver 535) with Python 3.10, torch 2.4.1+cu124,
-torchvision 0.19.1 and gsplat 1.5.3.
-Without conda: install CUDA ≥ 12.0, CMake ≥ 3.27 and GCC ≤ 13, then
-`pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu124`
-and `pip install -r requirements.txt -c constraints.txt`.
+Tested: from a clean Miniforge on a laptop without NVIDIA GPU (WSL2); environments, GPU detection,
+rendering and the Table 3 ablation build on an RTX 3060 (WSL2); the experiments ran on an NVIDIA
+A100 (driver 535) and an RTX 3060.
+
+Alternative with a single environment: `scripts/install.sh` (uses `environment.yml`, environment
+`scps`, CUDA 12.4 for both parts) also downloads the scenes and runs the CPU checks.
 
 ## Data Preparation
 
@@ -87,6 +89,11 @@ Job format: `docs/headless_jobs.md`.
 
 ## Evaluation
 
+The result tables of the report (Tables 1–3: 167 / 30 / 65 models from 7 datasets, with the
+DOF-GS and DoF-Gaussian baselines) are documented in [experiments/README.md](experiments/README.md),
+where `experiments/table1/recompute_paper_tables.py` recomputes every number from the records.
+The bicycle table below is the single-scene comparison run with this repository's pipeline.
+
 The quality numbers of `results/e8/main_table.md` come from bicycle, cameras 0 / 50 / 100,
 1920 px, 2×2 supersampling, 64 accumulated frames, against an accumulation-buffer reference
 (256 lens samples for dof16, 128 shutter samples for mbcam48).
@@ -110,6 +117,8 @@ packs the logs, metrics and images of a re-run into one archive.
 | Early screening + warp compaction | job field `interleave_compaction` | `results/perf0008/`, `results/perf0009/` |
 | Time to quality vs. accumulation buffer | `scripts/run_ablation.sh time` | `results/e9/` |
 | Scaling to 98.1 M Gaussians | `scripts/run_scaling.sh` | `results/e4/` |
+| Tables 1–3: recompute every number from the records (any computer) | `python experiments/table1/recompute_paper_tables.py` ([experiments/README.md](experiments/README.md)) | `experiments/table1/aggregation_and_records/records/` |
+| Table 3: GPU ablation G1 / G2 build | `python experiments/gpu_ablation/build_ablation.py --graphics-dir . --out-dir build/ablation` | `experiments/gpu_ablation/` |
 | Sample cases of Figs. 1–4 (release `samples-v1`) | `python scripts/run_samples.py data/samples --out runs/samples` ([docs/samples.md](docs/samples.md)) | `runs/samples/summary.json` |
 | Fig. 1: bias of independent blurring (CPU) | `python prototype/test_multilayer.py`, `python prototype/test_bias.py` | `results/multilayer/`, `results/bias/` |
 | CPU checks (no GPU) | `scripts/check_cpu.sh` | — |
@@ -125,7 +134,9 @@ eval/               job generation, driver, metrics, plots, configs and tools
 tests/              CPU tests, CUDA / Python parity, CUDA syntax check
 scripts/            install, build, data, experiments, verification
 results/            committed results (tables, metrics, figures)
-docs/               code map, method notes, job format, sample cases
+docs/               code map, method notes, job format, sample cases, installation checks
+deploy/             one-command installation (two conda environments), self-check, lock files
+experiments/        Tables 1-3: model list, batch scripts, baseline adapters, records, GPU ablation
 ```
 
 | Important file | Role |

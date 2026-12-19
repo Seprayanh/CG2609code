@@ -1,0 +1,1259 @@
+{
+  "scenes": [
+    "drjohnson",
+    "playroom",
+    "auditorium",
+    "courthouse",
+    "lighthouse"
+  ],
+  "seed": 17,
+  "frames": 64,
+  "warmup_frames": 4,
+  "width": 1920,
+  "supersampling_factor": 2,
+  "interleave": 2,
+  "frame_sampler": "ld_fixed_jitter",
+  "optics": "dof16",
+  "gpu": "NVIDIA GeForce RTX 3060, 610.88",
+  "binary_sha256": "cea5af6746541220e9bc6ec0b274fcaf2dcde20b6f1ae7869d3521ab0fb7f040",
+  "stock_binary_sha256": "6c9aef254b8f4230243bc2876a48cc92342238525ff24ccbd716c3c13e042bd2",
+  "patch_sha256": "88467d5ac690c32d67a4ecc0ace8755dfe92ea0d90df69bca11f462d7e7d143f",
+  "ptxas_sha256": "80cfc5bd5d30e503109e246c0e3448ac9f35bf55ac3ec68e0029f8a3573ef188",
+  "resources": {
+    "G0": {
+      "preprocess": {
+        "registers_per_thread": 40,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 0
+      },
+      "splat": {
+        "registers_per_thread": 52,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 13312
+      }
+    },
+    "G1": {
+      "preprocess": {
+        "registers_per_thread": 40,
+        "local_bytes_per_thread": 528,
+        "static_shared_bytes_per_block": 0
+      },
+      "splat": {
+        "registers_per_thread": 61,
+        "local_bytes_per_thread": 240,
+        "static_shared_bytes_per_block": 15360
+      }
+    },
+    "G2": {
+      "preprocess": {
+        "registers_per_thread": 40,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 0
+      },
+      "splat": {
+        "registers_per_thread": 51,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 13312
+      }
+    },
+    "G3": {
+      "preprocess": {
+        "registers_per_thread": 40,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 0
+      },
+      "splat": {
+        "registers_per_thread": 46,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 0
+      }
+    }
+  },
+  "stock_g0_check": {
+    "scene": "drjohnson",
+    "camera_index": 41,
+    "camera_id": 41,
+    "width": 1920,
+    "height": 1263,
+    "variant": "G0",
+    "differing_pixels": 0,
+    "max_absolute_pixel_difference": 0.0,
+    "pfm_byte_identical": true,
+    "g0_pfm_sha256": "10b13073cd82d6aafdf763625c5ff1299cb1a6e884477d74a0993893b40085a1",
+    "variant_pfm_sha256": "10b13073cd82d6aafdf763625c5ff1299cb1a6e884477d74a0993893b40085a1",
+    "sample_stream_sha256": "68d75f097d8c99e15dd637f297c44fc7be028d8ce04c0d1ddbfc95c56b519352"
+  },
+  "scene_inputs": {
+    "drjohnson": {
+      "scene": "drjohnson",
+      "point_sha256": "93b443fdebae902c7eee96a3f34f44539c1fbac94f87f48bde8c0e8bca8ac1e6",
+      "camera_sha256": "5419993e3ebde5f59e50976a2b7f08708a161794ce83b36871602945a62fb503",
+      "views_source": "/mnt/d/CG-Experiments/runs/04_thin_lens_references_20_scenes_2026-12-10/drjohnson/jobs_dof16.json",
+      "download": null
+    },
+    "playroom": {
+      "scene": "playroom",
+      "point_sha256": "3627c41163a903782ff710b955ba6f1e0cab236b1ffacf5c5f912775df6624da",
+      "camera_sha256": "948d67f7ff0ebaa1ac2942daf58fa798a956b42dce10bb37cfc6c128991c5957",
+      "views_source": "/mnt/d/CG-Experiments/runs/04_thin_lens_references_20_scenes_2026-12-10/playroom/jobs_dof16.json",
+      "download": null
+    },
+    "auditorium": {
+      "scene": "auditorium",
+      "point_sha256": "2948a11408c5391501ad4f73e63938ee666f717b7070c41005e181de2d2f0c6a",
+      "camera_sha256": "5a01ecedc24709e1d3b2df15cb8a2c2150972874bd1ad8ac3561ec7efcfde4f3",
+      "views_source": "new archived test cameras",
+      "download": {
+        "scene": "auditorium",
+        "source": "https://huggingface.co/nerfbaselines/nerfbaselines/resolve/b152c6b3a7c9ea1a7b5291f6a0048f9d0a64eb38/gaussian-splatting/tanksandtemples/auditorium.zip",
+        "archive_sha256": "6a18b10f0f59a2de2c9271f74f862ac8940527de771dfdc581d4016c1ab6b6dc",
+        "archive_bytes": 800509418,
+        "point_sha256": "2948a11408c5391501ad4f73e63938ee666f717b7070c41005e181de2d2f0c6a",
+        "point_zip_crc32": "4ed75782",
+        "point_bytes": 186568211,
+        "vertices": 752285,
+        "camera_count": 38,
+        "camera_sha256": "5a01ecedc24709e1d3b2df15cb8a2c2150972874bd1ad8ac3561ec7efcfde4f3",
+        "principal_point_offsets_px": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "archive_args": "--source_path '<empty>' --eval --resolution 1",
+        "background": "black"
+      }
+    },
+    "courthouse": {
+      "scene": "courthouse",
+      "point_sha256": "6d63e7f44d17c44251da09c8ebe56d3934daaa817ddbdccfb6986bc4383195a9",
+      "camera_sha256": "99f83777d38eb6ea8f0e84f0bcded0c9606f88ebf9fb7756dea0e3096f099cd3",
+      "views_source": "new archived test cameras",
+      "download": {
+        "scene": "courthouse",
+        "source": "https://huggingface.co/nerfbaselines/nerfbaselines/resolve/b152c6b3a7c9ea1a7b5291f6a0048f9d0a64eb38/gaussian-splatting/tanksandtemples/courthouse.zip",
+        "archive_sha256": "2c41ef256a1cb7fe9e6518ca2a4ddc54b4fe3d62d2feac09953dc8b99b4ddd68",
+        "archive_bytes": 809415075,
+        "point_sha256": "6d63e7f44d17c44251da09c8ebe56d3934daaa817ddbdccfb6986bc4383195a9",
+        "point_zip_crc32": "85f5ba10",
+        "point_bytes": 155360883,
+        "vertices": 626449,
+        "camera_count": 139,
+        "camera_sha256": "99f83777d38eb6ea8f0e84f0bcded0c9606f88ebf9fb7756dea0e3096f099cd3",
+        "principal_point_offsets_px": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "archive_args": "--source_path '<empty>' --resolution 1 --eval",
+        "background": "black"
+      }
+    },
+    "lighthouse": {
+      "scene": "lighthouse",
+      "point_sha256": "6c9a4eda6b54807a8e198d851376a5f2f9de8d3ca8698416784ba34445fa4063",
+      "camera_sha256": "392ed6c0d4e3b54ac4b6b67c1237ec91dd4d9152b885e5571b63e6ecabb8e225",
+      "views_source": "new archived test cameras",
+      "download": {
+        "scene": "lighthouse",
+        "source": "https://huggingface.co/nerfbaselines/nerfbaselines/resolve/b152c6b3a7c9ea1a7b5291f6a0048f9d0a64eb38/gaussian-splatting/tanksandtemples/lighthouse.zip",
+        "archive_sha256": "8317f21d5b61152f07e44f2fa6743d214e56210c9cd4e23400fc90afc4fe6c04",
+        "archive_bytes": 900935382,
+        "point_sha256": "6c9a4eda6b54807a8e198d851376a5f2f9de8d3ca8698416784ba34445fa4063",
+        "point_zip_crc32": "f315888f",
+        "point_bytes": 208329963,
+        "vertices": 840034,
+        "camera_count": 39,
+        "camera_sha256": "392ed6c0d4e3b54ac4b6b67c1237ec91dd4d9152b885e5571b63e6ecabb8e225",
+        "principal_point_offsets_px": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "archive_args": "--source_path '<empty>' --resolution 1 --eval",
+        "background": "black"
+      }
+    }
+  },
+  "raw_run": "/mnt/d/CG-Experiments/runs/11_gpu_ablation_five_scenes_2026-12-10",
+  "by_scene": {
+    "drjohnson": {
+      "G0": {
+        "views": 3,
+        "total_pixels": 7274880,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      },
+      "G1": {
+        "views": 3,
+        "total_pixels": 7274880,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      },
+      "G2": {
+        "views": 3,
+        "total_pixels": 7274880,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      },
+      "G3": {
+        "views": 3,
+        "total_pixels": 7274880,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      }
+    },
+    "playroom": {
+      "G0": {
+        "views": 3,
+        "total_pixels": 7280640,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      },
+      "G1": {
+        "views": 3,
+        "total_pixels": 7280640,
+        "differing_pixels": 4,
+        "max_absolute_pixel_difference": 1.531839370727539e-05,
+        "pfm_byte_identical_views": 2
+      },
+      "G2": {
+        "views": 3,
+        "total_pixels": 7280640,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      },
+      "G3": {
+        "views": 3,
+        "total_pixels": 7280640,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      }
+    },
+    "auditorium": {
+      "G0": {
+        "views": 3,
+        "total_pixels": 6117120,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      },
+      "G1": {
+        "views": 3,
+        "total_pixels": 6117120,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      },
+      "G2": {
+        "views": 3,
+        "total_pixels": 6117120,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      },
+      "G3": {
+        "views": 3,
+        "total_pixels": 6117120,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      }
+    },
+    "courthouse": {
+      "G0": {
+        "views": 3,
+        "total_pixels": 6134400,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      },
+      "G1": {
+        "views": 3,
+        "total_pixels": 6134400,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      },
+      "G2": {
+        "views": 3,
+        "total_pixels": 6134400,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      },
+      "G3": {
+        "views": 3,
+        "total_pixels": 6134400,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      }
+    },
+    "lighthouse": {
+      "G0": {
+        "views": 3,
+        "total_pixels": 5610240,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      },
+      "G1": {
+        "views": 3,
+        "total_pixels": 5610240,
+        "differing_pixels": 21,
+        "max_absolute_pixel_difference": 1.537799835205078e-05,
+        "pfm_byte_identical_views": 2
+      },
+      "G2": {
+        "views": 3,
+        "total_pixels": 5610240,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      },
+      "G3": {
+        "views": 3,
+        "total_pixels": 5610240,
+        "differing_pixels": 0,
+        "max_absolute_pixel_difference": 0.0,
+        "pfm_byte_identical_views": 3
+      }
+    }
+  },
+  "overall": {
+    "G0": {
+      "label": "Full implementation",
+      "preprocess": {
+        "registers_per_thread": 40,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 0
+      },
+      "splat": {
+        "registers_per_thread": 52,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 13312
+      },
+      "views": 15,
+      "total_pixels": 32417280,
+      "differing_pixels": 0,
+      "max_absolute_pixel_difference": 0.0,
+      "pfm_byte_identical_views": 15
+    },
+    "G1": {
+      "label": "Without per-mode kernel splitting",
+      "preprocess": {
+        "registers_per_thread": 40,
+        "local_bytes_per_thread": 528,
+        "static_shared_bytes_per_block": 0
+      },
+      "splat": {
+        "registers_per_thread": 61,
+        "local_bytes_per_thread": 240,
+        "static_shared_bytes_per_block": 15360
+      },
+      "views": 15,
+      "total_pixels": 32417280,
+      "differing_pixels": 25,
+      "max_absolute_pixel_difference": 1.537799835205078e-05,
+      "pfm_byte_identical_views": 13
+    },
+    "G2": {
+      "label": "Without class-test-first",
+      "preprocess": {
+        "registers_per_thread": 40,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 0
+      },
+      "splat": {
+        "registers_per_thread": 51,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 13312
+      },
+      "views": 15,
+      "total_pixels": 32417280,
+      "differing_pixels": 0,
+      "max_absolute_pixel_difference": 0.0,
+      "pfm_byte_identical_views": 15
+    },
+    "G3": {
+      "label": "Without warp compaction",
+      "preprocess": {
+        "registers_per_thread": 40,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 0
+      },
+      "splat": {
+        "registers_per_thread": 46,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 0
+      },
+      "views": 15,
+      "total_pixels": 32417280,
+      "differing_pixels": 0,
+      "max_absolute_pixel_difference": 0.0,
+      "pfm_byte_identical_views": 15
+    }
+  }
+}

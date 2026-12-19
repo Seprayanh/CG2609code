@@ -1,0 +1,66 @@
+{
+  "G0": {
+    "preprocess": {
+      "symbol": "preprocessGaussiansKernelILb1",
+      "registers_per_thread": 40,
+      "local_bytes_per_thread": 64,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0
+    },
+    "splat": {
+      "symbol": "splatGaussianPointsKernelInterleavedILi2ELb0ELb1ELb1",
+      "registers_per_thread": 52,
+      "local_bytes_per_thread": 64,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0
+    }
+  },
+  "G1": {
+    "preprocess": {
+      "symbol": "gpuAblationPreprocessUnified",
+      "registers_per_thread": 40,
+      "local_bytes_per_thread": 528,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0
+    },
+    "splat": {
+      "symbol": "gpuAblationSplatUnified",
+      "registers_per_thread": 61,
+      "local_bytes_per_thread": 240,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0
+    }
+  },
+  "G2": {
+    "preprocess": {
+      "symbol": "preprocessGaussiansKernelILb1",
+      "registers_per_thread": 40,
+      "local_bytes_per_thread": 64,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0
+    },
+    "splat": {
+      "symbol": "splatGaussianPointsKernelInterleavedILi2ELb0ELb1ELb0",
+      "registers_per_thread": 51,
+      "local_bytes_per_thread": 64,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0
+    }
+  },
+  "G3": {
+    "preprocess": {
+      "symbol": "preprocessGaussiansKernelILb1",
+      "registers_per_thread": 40,
+      "local_bytes_per_thread": 64,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0
+    },
+    "splat": {
+      "symbol": "splatGaussianPointsKernelInterleavedILi2ELb0ELb0ELb1",
+      "registers_per_thread": 46,
+      "local_bytes_per_thread": 64,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0
+    }
+  }
+}

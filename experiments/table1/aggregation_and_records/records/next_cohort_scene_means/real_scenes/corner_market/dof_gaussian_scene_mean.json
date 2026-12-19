@@ -1,0 +1,12 @@
+{
+  "scene": "corner_market",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 37.8462033432417,
+    "ssim": 0.9933674625897,
+    "lpips": 0.04332087188959122,
+    "flip": 0.04020473795632521
+  }
+}

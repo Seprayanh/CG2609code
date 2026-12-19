@@ -1,0 +1,12 @@
+{
+  "scene": "stone_ax_head",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 46.77797204727787,
+    "ssim": 0.9987569119413117,
+    "lpips": 0.008196286857128143,
+    "flip": 0.007130460813641548
+  }
+}

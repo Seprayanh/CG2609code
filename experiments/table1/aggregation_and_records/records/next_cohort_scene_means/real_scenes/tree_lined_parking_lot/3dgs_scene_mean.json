@@ -1,0 +1,12 @@
+{
+  "scene": "tree_lined_parking_lot",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 26.152256952510175,
+    "ssim": 0.7765133670325476,
+    "lpips": 0.3890162507692973,
+    "flip": 0.12796383599440256
+  }
+}

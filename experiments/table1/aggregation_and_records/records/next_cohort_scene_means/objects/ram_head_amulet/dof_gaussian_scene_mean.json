@@ -1,0 +1,12 @@
+{
+  "scene": "ram_head_amulet",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 29.1346500038723,
+    "ssim": 0.9873914768106663,
+    "lpips": 0.019971048459410667,
+    "flip": 0.019526083022356033
+  }
+}

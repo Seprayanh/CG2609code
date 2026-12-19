@@ -1,0 +1,12 @@
+{
+  "scene": "carpeted_gallery",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 31.95267781708414,
+    "ssim": 0.9551275107163667,
+    "lpips": 0.22841212650140127,
+    "flip": 0.0634310816725095
+  }
+}

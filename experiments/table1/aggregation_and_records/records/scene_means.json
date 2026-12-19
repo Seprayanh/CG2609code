@@ -1,0 +1,626 @@
+{
+  "effect": "dof16",
+  "reference_samples": 256,
+  "records": [
+    {
+      "scene": "bicycle",
+      "method": "3DGS",
+      "mean": {
+        "psnr": 21.572929417140745,
+        "ssim": 0.5196631088027739,
+        "lpips": 0.5359334945678711,
+        "flip": 0.20544944206873575
+      },
+      "views": 3,
+      "source_summary": "12_five_method_dof16_2026-12-10/bicycle/3dgs_scene_mean.json"
+    },
+    {
+      "scene": "bicycle",
+      "method": "GPS",
+      "mean": {
+        "psnr": 21.695742733833512,
+        "ssim": 0.5052890097894118,
+        "lpips": 0.5672552022669051,
+        "flip": 0.20808776219685873
+      },
+      "views": 3,
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "source_summary": "12_five_method_dof16_2026-12-10/bicycle/gps_scene_mean.json"
+    },
+    {
+      "scene": "bicycle",
+      "method": "Official DOF-GS",
+      "mean": {
+        "psnr": 16.84159745232216,
+        "ssim": 0.7156796598000669,
+        "lpips": 0.4543161491552989,
+        "flip": 0.35270553827285767
+      },
+      "source_summary": "01_dofgs_bicycle_dof16_2026-12-09/summary.json"
+    },
+    {
+      "scene": "bicycle",
+      "method": "Official DoF-Gaussian",
+      "mean": {
+        "psnr": 23.401565405773166,
+        "ssim": 0.8778189568641587,
+        "lpips": 0.2899322311083476,
+        "flip": 0.18645832439263663
+      },
+      "source_summary": "02_dof_gaussian_bicycle_dof16_2026-12-10/summary.json"
+    },
+    {
+      "scene": "bicycle",
+      "method": "Ours",
+      "mean": {
+        "psnr": 36.25050984363252,
+        "ssim": 0.8923212861469598,
+        "lpips": 0.4249068631066216,
+        "flip": 0.050944106032450996
+      },
+      "source_summary": "03_ours_bicycle_dof16_2026-12-10/summary.json"
+    },
+    {
+      "scene": "truck",
+      "method": "3DGS",
+      "mean": {
+        "psnr": 22.420394945157575,
+        "ssim": 0.7531415258414316,
+        "lpips": 0.3309415777524312,
+        "flip": 0.14922507852315903
+      },
+      "views": 3,
+      "source_summary": "12_five_method_dof16_2026-12-10/truck/3dgs_scene_mean.json"
+    },
+    {
+      "scene": "truck",
+      "method": "GPS",
+      "mean": {
+        "psnr": 22.301948833839578,
+        "ssim": 0.7209591273028303,
+        "lpips": 0.47777214977476334,
+        "flip": 0.16364513503180608
+      },
+      "views": 3,
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "source_summary": "12_five_method_dof16_2026-12-10/truck/gps_scene_mean.json"
+    },
+    {
+      "scene": "truck",
+      "method": "Official DOF-GS",
+      "mean": {
+        "psnr": 18.885573420635154,
+        "ssim": 0.8472014925976025,
+        "lpips": 0.28445715208848316,
+        "flip": 0.2567411611477534
+      },
+      "source_summary": "05_truck_train_dof16_2026-12-10/truck/dofgs/summary.json"
+    },
+    {
+      "scene": "truck",
+      "method": "Official DoF-Gaussian",
+      "mean": {
+        "psnr": 29.068582660013835,
+        "ssim": 0.9662195538025058,
+        "lpips": 0.14056060214837393,
+        "flip": 0.09722145398457845
+      },
+      "source_summary": "05_truck_train_dof16_2026-12-10/truck/dof-gaussian/summary.json"
+    },
+    {
+      "scene": "truck",
+      "method": "Ours",
+      "mean": {
+        "psnr": 37.35011716631874,
+        "ssim": 0.9113238899851769,
+        "lpips": 0.4024147954252031,
+        "flip": 0.04776825259129206
+      },
+      "source_summary": "05_truck_train_dof16_2026-12-10/truck/ours/summary.json"
+    },
+    {
+      "scene": "train",
+      "method": "3DGS",
+      "mean": {
+        "psnr": 22.07788906115909,
+        "ssim": 0.7190732815783394,
+        "lpips": 0.3591262499491374,
+        "flip": 0.1741566856702169
+      },
+      "views": 3,
+      "source_summary": "12_five_method_dof16_2026-12-10/train/3dgs_scene_mean.json"
+    },
+    {
+      "scene": "train",
+      "method": "GPS",
+      "mean": {
+        "psnr": 21.944044720051036,
+        "ssim": 0.6603151152112522,
+        "lpips": 0.4997771713468764,
+        "flip": 0.18444434305032095
+      },
+      "views": 3,
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "source_summary": "12_five_method_dof16_2026-12-10/train/gps_scene_mean.json"
+    },
+    {
+      "scene": "train",
+      "method": "Official DOF-GS",
+      "mean": {
+        "psnr": 19.118637297194155,
+        "ssim": 0.8063053755018157,
+        "lpips": 0.2802773118019104,
+        "flip": 0.2564270695050557
+      },
+      "source_summary": "05_truck_train_dof16_2026-12-10/train/dofgs/summary.json"
+    },
+    {
+      "scene": "train",
+      "method": "Official DoF-Gaussian",
+      "mean": {
+        "psnr": 29.11627698088528,
+        "ssim": 0.9394859116661457,
+        "lpips": 0.15424203872680664,
+        "flip": 0.10684394836425781
+      },
+      "source_summary": "05_truck_train_dof16_2026-12-10/train/dof-gaussian/summary.json"
+    },
+    {
+      "scene": "train",
+      "method": "Ours",
+      "mean": {
+        "psnr": 35.26665244614711,
+        "ssim": 0.8760145512000526,
+        "lpips": 0.45185132490264046,
+        "flip": 0.049810287439160876
+      },
+      "source_summary": "05_truck_train_dof16_2026-12-10/train/ours/summary.json"
+    },
+    {
+      "scene": "flowers",
+      "method": "3DGS",
+      "mean": {
+        "psnr": 21.367970528845053,
+        "ssim": 0.5510026843212096,
+        "lpips": 0.4918011923631032,
+        "flip": 0.23526784777641296
+      },
+      "views": 3,
+      "source_summary": "12_five_method_dof16_2026-12-10/flowers/3dgs_scene_mean.json"
+    },
+    {
+      "scene": "flowers",
+      "method": "GPS",
+      "mean": {
+        "psnr": 21.42683166049912,
+        "ssim": 0.537307665410782,
+        "lpips": 0.5326554311646355,
+        "flip": 0.23824887308809492
+      },
+      "views": 3,
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "source_summary": "12_five_method_dof16_2026-12-10/flowers/gps_scene_mean.json"
+    },
+    {
+      "scene": "flowers",
+      "method": "Official DOF-GS",
+      "mean": {
+        "psnr": 16.351470165213193,
+        "ssim": 0.7062092589349197,
+        "lpips": 0.4024732708930969,
+        "flip": 0.3973490794499715
+      },
+      "source_summary": "06_flowers_garden_dof16_2026-12-10/flowers/dofgs/summary.json"
+    },
+    {
+      "scene": "flowers",
+      "method": "Official DoF-Gaussian",
+      "mean": {
+        "psnr": 28.097690089657306,
+        "ssim": 0.9417724790159961,
+        "lpips": 0.19830738008022308,
+        "flip": 0.13872787853082022
+      },
+      "source_summary": "06_flowers_garden_dof16_2026-12-10/flowers/dof-gaussian/summary.json"
+    },
+    {
+      "scene": "flowers",
+      "method": "Ours",
+      "mean": {
+        "psnr": 37.38926609988849,
+        "ssim": 0.909257090345895,
+        "lpips": 0.38946688837475246,
+        "flip": 0.04299908917811182
+      },
+      "source_summary": "06_flowers_garden_dof16_2026-12-10/flowers/ours/summary.json"
+    },
+    {
+      "scene": "garden",
+      "method": "3DGS",
+      "mean": {
+        "psnr": 21.689678431117308,
+        "ssim": 0.48414729377910243,
+        "lpips": 0.4963282346725464,
+        "flip": 0.20766304433345795
+      },
+      "views": 3,
+      "source_summary": "12_five_method_dof16_2026-12-10/garden/3dgs_scene_mean.json"
+    },
+    {
+      "scene": "garden",
+      "method": "GPS",
+      "mean": {
+        "psnr": 21.881607240252638,
+        "ssim": 0.4883393185536179,
+        "lpips": 0.5047536856598325,
+        "flip": 0.2114138106505076
+      },
+      "views": 3,
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "source_summary": "12_five_method_dof16_2026-12-10/garden/gps_scene_mean.json"
+    },
+    {
+      "scene": "garden",
+      "method": "Official DOF-GS",
+      "mean": {
+        "psnr": 16.89715836082639,
+        "ssim": 0.7085569756511401,
+        "lpips": 0.40610429644584656,
+        "flip": 0.36306555072466534
+      },
+      "source_summary": "06_flowers_garden_dof16_2026-12-10/garden/dofgs/summary.json"
+    },
+    {
+      "scene": "garden",
+      "method": "Official DoF-Gaussian",
+      "mean": {
+        "psnr": 24.40223109824656,
+        "ssim": 0.909555197443691,
+        "lpips": 0.24968968828519186,
+        "flip": 0.2102820873260498
+      },
+      "source_summary": "06_flowers_garden_dof16_2026-12-10/garden/dof-gaussian/summary.json"
+    },
+    {
+      "scene": "garden",
+      "method": "Ours",
+      "mean": {
+        "psnr": 38.67022080825081,
+        "ssim": 0.9288005871498793,
+        "lpips": 0.3069613013002608,
+        "flip": 0.04599440097808838
+      },
+      "source_summary": "06_flowers_garden_dof16_2026-12-10/garden/ours/summary.json"
+    },
+    {
+      "scene": "stump",
+      "method": "3DGS",
+      "mean": {
+        "psnr": 25.271076777338074,
+        "ssim": 0.6474403300705962,
+        "lpips": 0.4532993833223979,
+        "flip": 0.1695001150170962
+      },
+      "views": 3,
+      "source_summary": "12_five_method_dof16_2026-12-10/stump/3dgs_scene_mean.json"
+    },
+    {
+      "scene": "stump",
+      "method": "GPS",
+      "mean": {
+        "psnr": 25.235385717805137,
+        "ssim": 0.6319284703078664,
+        "lpips": 0.50242351492246,
+        "flip": 0.17272917015684974
+      },
+      "views": 3,
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "source_summary": "12_five_method_dof16_2026-12-10/stump/gps_scene_mean.json"
+    },
+    {
+      "scene": "stump",
+      "method": "Official DOF-GS",
+      "mean": {
+        "psnr": 21.13685037540279,
+        "ssim": 0.8111078297076854,
+        "lpips": 0.34378798802693683,
+        "flip": 0.272322083512942
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/stump/dofgs/summary.json"
+    },
+    {
+      "scene": "stump",
+      "method": "Official DoF-Gaussian",
+      "mean": {
+        "psnr": 30.579586779847286,
+        "ssim": 0.9400746788703959,
+        "lpips": 0.19821260372797647,
+        "flip": 0.10178280870119731
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/stump/dof-gaussian/summary.json"
+    },
+    {
+      "scene": "stump",
+      "method": "Ours",
+      "mean": {
+        "psnr": 39.197189547919244,
+        "ssim": 0.9296213355378096,
+        "lpips": 0.40498852729797363,
+        "flip": 0.04257977339956495
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/stump/ours/summary.json"
+    },
+    {
+      "scene": "counter",
+      "method": "3DGS",
+      "mean": {
+        "psnr": 28.14919268825974,
+        "ssim": 0.8513779812590746,
+        "lpips": 0.24043125410874686,
+        "flip": 0.09373383472363155
+      },
+      "views": 3,
+      "source_summary": "12_five_method_dof16_2026-12-10/counter/3dgs_scene_mean.json"
+    },
+    {
+      "scene": "counter",
+      "method": "GPS",
+      "mean": {
+        "psnr": 28.014786634463743,
+        "ssim": 0.8324275381678228,
+        "lpips": 0.36962927712334526,
+        "flip": 0.10100269648763868
+      },
+      "views": 3,
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "source_summary": "12_five_method_dof16_2026-12-10/counter/gps_scene_mean.json"
+    },
+    {
+      "scene": "counter",
+      "method": "Official DOF-GS",
+      "mean": {
+        "psnr": 23.685251085863765,
+        "ssim": 0.8829343620465273,
+        "lpips": 0.19212674101193747,
+        "flip": 0.16378023227055868
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/counter/dofgs/summary.json"
+    },
+    {
+      "scene": "counter",
+      "method": "Official DoF-Gaussian",
+      "mean": {
+        "psnr": 34.649212966746546,
+        "ssim": 0.9830462100878448,
+        "lpips": 0.056483425199985504,
+        "flip": 0.050422334422667824
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/counter/dof-gaussian/summary.json"
+    },
+    {
+      "scene": "counter",
+      "method": "Ours",
+      "mean": {
+        "psnr": 41.947470832298144,
+        "ssim": 0.965686874016232,
+        "lpips": 0.34155752261479694,
+        "flip": 0.028913092696004446
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/counter/ours/summary.json"
+    },
+    {
+      "scene": "bonsai",
+      "method": "3DGS",
+      "mean": {
+        "psnr": 26.07456772746787,
+        "ssim": 0.7800461179122559,
+        "lpips": 0.3442717691262563,
+        "flip": 0.12876184036334357
+      },
+      "views": 3,
+      "source_summary": "12_five_method_dof16_2026-12-10/bonsai/3dgs_scene_mean.json"
+    },
+    {
+      "scene": "bonsai",
+      "method": "GPS",
+      "mean": {
+        "psnr": 25.946654440064343,
+        "ssim": 0.7537559516325711,
+        "lpips": 0.48902641071213615,
+        "flip": 0.13260340276691648
+      },
+      "views": 3,
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "source_summary": "12_five_method_dof16_2026-12-10/bonsai/gps_scene_mean.json"
+    },
+    {
+      "scene": "bonsai",
+      "method": "Official DOF-GS",
+      "mean": {
+        "psnr": 20.7089059969328,
+        "ssim": 0.846390144350628,
+        "lpips": 0.2614370435476303,
+        "flip": 0.2186369001865387
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/bonsai/dofgs/summary.json"
+    },
+    {
+      "scene": "bonsai",
+      "method": "Official DoF-Gaussian",
+      "mean": {
+        "psnr": 32.00714236907709,
+        "ssim": 0.9702088791245063,
+        "lpips": 0.07715177660187085,
+        "flip": 0.07541040579477946
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/bonsai/dof-gaussian/summary.json"
+    },
+    {
+      "scene": "bonsai",
+      "method": "Ours",
+      "mean": {
+        "psnr": 40.98983910329284,
+        "ssim": 0.9540043771241689,
+        "lpips": 0.42893326613638133,
+        "flip": 0.03188644556535615
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/bonsai/ours/summary.json"
+    },
+    {
+      "scene": "treehill",
+      "method": "3DGS",
+      "mean": {
+        "psnr": 20.253708791611867,
+        "ssim": 0.5994595248416201,
+        "lpips": 0.4982114831606547,
+        "flip": 0.21065533657868704
+      },
+      "views": 3,
+      "source_summary": "12_five_method_dof16_2026-12-10/treehill/3dgs_scene_mean.json"
+    },
+    {
+      "scene": "treehill",
+      "method": "GPS",
+      "mean": {
+        "psnr": 20.238863151163105,
+        "ssim": 0.5777900044809543,
+        "lpips": 0.5545283854007721,
+        "flip": 0.21683931681844923
+      },
+      "views": 3,
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "source_summary": "12_five_method_dof16_2026-12-10/treehill/gps_scene_mean.json"
+    },
+    {
+      "scene": "treehill",
+      "method": "Official DOF-GS",
+      "mean": {
+        "psnr": 17.288418252328576,
+        "ssim": 0.7540739757298999,
+        "lpips": 0.40177109837532043,
+        "flip": 0.2835790465275447
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/treehill/dofgs/summary.json"
+    },
+    {
+      "scene": "treehill",
+      "method": "Official DoF-Gaussian",
+      "mean": {
+        "psnr": 25.30279519170237,
+        "ssim": 0.9407049451810896,
+        "lpips": 0.22183429698149362,
+        "flip": 0.14407621324062347
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/treehill/dof-gaussian/summary.json"
+    },
+    {
+      "scene": "treehill",
+      "method": "Ours",
+      "mean": {
+        "psnr": 35.727434560159075,
+        "ssim": 0.8724584306830437,
+        "lpips": 0.41397978530989754,
+        "flip": 0.04531043850713306
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/treehill/ours/summary.json"
+    },
+    {
+      "scene": "room",
+      "method": "3DGS",
+      "mean": {
+        "psnr": 26.02769962527913,
+        "ssim": 0.8270738920351152,
+        "lpips": 0.3400365213553111,
+        "flip": 0.1247241422533989
+      },
+      "views": 3,
+      "source_summary": "12_five_method_dof16_2026-12-10/room/3dgs_scene_mean.json"
+    },
+    {
+      "scene": "room",
+      "method": "GPS",
+      "mean": {
+        "psnr": 25.95815413400763,
+        "ssim": 0.8099268334674552,
+        "lpips": 0.45750227239396835,
+        "flip": 0.1320701183544265
+      },
+      "views": 3,
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "source_summary": "12_five_method_dof16_2026-12-10/room/gps_scene_mean.json"
+    },
+    {
+      "scene": "room",
+      "method": "Official DOF-GS",
+      "mean": {
+        "psnr": 19.499839005282915,
+        "ssim": 0.8313653557397309,
+        "lpips": 0.30322818954785663,
+        "flip": 0.24883714318275452
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/room/dofgs/summary.json"
+    },
+    {
+      "scene": "room",
+      "method": "Official DoF-Gaussian",
+      "mean": {
+        "psnr": 33.53481881634576,
+        "ssim": 0.9780348388567741,
+        "lpips": 0.09862410525480907,
+        "flip": 0.06592714662353198
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/room/dof-gaussian/summary.json"
+    },
+    {
+      "scene": "room",
+      "method": "Ours",
+      "mean": {
+        "psnr": 42.83939355084907,
+        "ssim": 0.9702055018324657,
+        "lpips": 0.3745590647061666,
+        "flip": 0.03306788247492578
+      },
+      "source_summary": "07_five_real_scenes_dof16_2026-12-10/room/ours/summary.json"
+    }
+  ]
+}

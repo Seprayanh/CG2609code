@@ -1,0 +1,17 @@
+{
+  "scene": "downtown_roadworks",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 36.20697573125575,
+    "ssim": 0.9013933504464676,
+    "lpips": 0.560869018236796,
+    "flip": 0.05753517150878906
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

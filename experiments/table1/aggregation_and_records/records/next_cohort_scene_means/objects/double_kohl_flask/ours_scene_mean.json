@@ -1,0 +1,15 @@
+{
+  "scene": "double_kohl_flask",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 52.52249126742407,
+    "ssim": 0.9975149961569353,
+    "lpips": 0.029588986188173294,
+    "flip": 0.005683720577508211
+  },
+  "seeds": [
+    17
+  ]
+}

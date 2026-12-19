@@ -1,0 +1,12 @@
+{
+  "scene": "playground",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 30.24759191520767,
+    "ssim": 0.9645639577335283,
+    "lpips": 0.1829648812611898,
+    "flip": 0.10030553489923477
+  }
+}

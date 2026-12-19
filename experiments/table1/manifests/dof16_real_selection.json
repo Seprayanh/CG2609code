@@ -1,0 +1,1291 @@
+{
+  "notes": [
+    "The methods use the same shared GPS camera representation, calibration, depth-of-field settings and reference.",
+    "Views use opacity-weighted coarse point coverage, central support, depth variation, and separated pose-index windows.",
+    "Previously rendered previews were available for three Wanderland scenes. The other checks are CPU geometry checks.",
+    "Wanderland cameras use the locally prepared upright capture poses and the documented centered 90-degree evaluation projection.",
+    "The focus-distance proxy comes from samples near the image center. A reference render may provide the final anchor depth."
+  ],
+  "scenes": [
+    {
+      "name": "barn",
+      "kind": "real",
+      "category": "industrial exterior",
+      "method_count": 5,
+      "source_type": "nb",
+      "dataset": "tanksandtemples",
+      "gaussians": 1034878,
+      "camera_indices": [
+        10,
+        24,
+        38
+      ],
+      "views": [
+        {
+          "camera_index": 10,
+          "coverage_proxy": 0.77734375,
+          "central_sample_count": 3320,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 4.497402719318955,
+          "visible_depth_p10": 1.8904948575823823,
+          "visible_depth_p90": 8.314388728191615,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 24,
+          "coverage_proxy": 0.9375,
+          "central_sample_count": 2805,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 4.645346489953295,
+          "visible_depth_p10": 1.4047549404415494,
+          "visible_depth_p90": 6.663178545275994,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 38,
+          "coverage_proxy": 0.9296875,
+          "central_sample_count": 1494,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 3.828246757899057,
+          "visible_depth_p10": 1.3013433347876,
+          "visible_depth_p90": 7.983952551375345,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/barn",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/barn/cameras.json",
+      "model_sha256": "bbbc9622c797e0e486740113b9208be5fd0d35a802e85c12e9b2546110fd0e78",
+      "camera_sha256": "00d32ed2f553bb2b89e58446e1e19d7e57af70148e221d1b3855c64c7af6e6a9"
+    },
+    {
+      "name": "caterpillar_construction_site",
+      "kind": "real",
+      "category": "construction machinery",
+      "method_count": 5,
+      "source_type": "nb",
+      "dataset": "tanksandtemples",
+      "gaussians": 1281415,
+      "camera_indices": [
+        14,
+        20,
+        36
+      ],
+      "views": [
+        {
+          "camera_index": 14,
+          "coverage_proxy": 0.93359375,
+          "central_sample_count": 2841,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 6.257015242961375,
+          "visible_depth_p10": 3.0538951090502064,
+          "visible_depth_p90": 28.922398538702616,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 20,
+          "coverage_proxy": 0.984375,
+          "central_sample_count": 971,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 3.9955823600482665,
+          "visible_depth_p10": 2.0465120723809447,
+          "visible_depth_p90": 29.221838287545552,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 36,
+          "coverage_proxy": 0.953125,
+          "central_sample_count": 1048,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 3.910258065928489,
+          "visible_depth_p10": 2.0122025980175735,
+          "visible_depth_p90": 32.47576246303732,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/caterpillar_construction_site",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/caterpillar_construction_site/cameras.json",
+      "model_sha256": "7d2ee03e1a2c916cc2dd6fb6949c6e06683154cdbf96cd4f0185cda8353e4c9c",
+      "camera_sha256": "bea6eb8a185e0c3ed98f191f61fe92e92ccf9099a383e8ff6e70664b42c6a7f3"
+    },
+    {
+      "name": "church",
+      "kind": "real",
+      "category": "historic religious architecture",
+      "method_count": 5,
+      "source_type": "nb",
+      "dataset": "tanksandtemples",
+      "gaussians": 2347537,
+      "camera_indices": [
+        16,
+        24,
+        48
+      ],
+      "views": [
+        {
+          "camera_index": 16,
+          "coverage_proxy": 0.89453125,
+          "central_sample_count": 397,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 3.390383897139799,
+          "visible_depth_p10": 2.3048618808034576,
+          "visible_depth_p90": 4.0899297380792685,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 24,
+          "coverage_proxy": 0.9296875,
+          "central_sample_count": 692,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 7.1440041694923,
+          "visible_depth_p10": 2.8910946090820406,
+          "visible_depth_p90": 10.596316527823513,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 48,
+          "coverage_proxy": 0.78125,
+          "central_sample_count": 326,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 3.6709639264307157,
+          "visible_depth_p10": 2.0539798694615774,
+          "visible_depth_p90": 4.10595504702041,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/church",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/church/cameras.json",
+      "model_sha256": "3aef79e7225fa0788283a2bdcdc5c4acc69aaf8b0db4cf33842451081233d83c",
+      "camera_sha256": "771dc92b1785c50ff3a354a7044d5aa0fb010a60602a3e3c0589db2c3e5df42e"
+    },
+    {
+      "name": "family_statue_garden",
+      "kind": "real",
+      "category": "garden sculpture and layered foliage",
+      "method_count": 5,
+      "source_type": "nb",
+      "dataset": "tanksandtemples",
+      "gaussians": 2230916,
+      "camera_indices": [
+        6,
+        8,
+        14
+      ],
+      "views": [
+        {
+          "camera_index": 6,
+          "coverage_proxy": 0.97265625,
+          "central_sample_count": 939,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 4.397608796170254,
+          "visible_depth_p10": 3.416839326265495,
+          "visible_depth_p90": 54.2947407969677,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 8,
+          "coverage_proxy": 0.8984375,
+          "central_sample_count": 752,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 4.4309227855584545,
+          "visible_depth_p10": 3.1330572316536838,
+          "visible_depth_p90": 46.715797005120066,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 14,
+          "coverage_proxy": 0.8984375,
+          "central_sample_count": 822,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 3.23575944892109,
+          "visible_depth_p10": 2.3500152768934517,
+          "visible_depth_p90": 57.03707966218401,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/family_statue_garden",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/family_statue_garden/cameras.json",
+      "model_sha256": "066d8a222da535ee2a902a837568fe7f8dd3415c9e3869893a91743885c198df",
+      "camera_sha256": "bd5d5c7059e33bb9ec15897be66ef57e9744e075e7834ba6ac26cccbd6dc56b0"
+    },
+    {
+      "name": "meetingroom",
+      "kind": "real",
+      "category": "meeting room interior",
+      "method_count": 5,
+      "source_type": "nb",
+      "dataset": "tanksandtemples",
+      "gaussians": 1306921,
+      "camera_indices": [
+        10,
+        24,
+        34
+      ],
+      "views": [
+        {
+          "camera_index": 10,
+          "coverage_proxy": 0.91796875,
+          "central_sample_count": 1687,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 7.4609630076227695,
+          "visible_depth_p10": 3.449461671807949,
+          "visible_depth_p90": 9.093712323552746,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 24,
+          "coverage_proxy": 0.87890625,
+          "central_sample_count": 428,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 5.995540702272623,
+          "visible_depth_p10": 2.00965351214248,
+          "visible_depth_p90": 6.141845728571847,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 34,
+          "coverage_proxy": 0.8984375,
+          "central_sample_count": 488,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 4.056746371794198,
+          "visible_depth_p10": 2.7225684973993367,
+          "visible_depth_p90": 8.231680711695105,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/meetingroom",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/meetingroom/cameras.json",
+      "model_sha256": "1a16c100541a8f8069a1e3df11fb6c7bf5e121f72e873c2489934413a0a0e905",
+      "camera_sha256": "5caa009462489e07f68d39dd39b8af6fb2d3bcf2678fa62097a2120cda0fa0bf"
+    },
+    {
+      "name": "playground",
+      "kind": "real",
+      "category": "outdoor recreation equipment",
+      "method_count": 5,
+      "source_type": "nb",
+      "dataset": "tanksandtemples",
+      "gaussians": 2218186,
+      "camera_indices": [
+        8,
+        18,
+        26
+      ],
+      "views": [
+        {
+          "camera_index": 8,
+          "coverage_proxy": 0.93359375,
+          "central_sample_count": 1004,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 4.97819688636086,
+          "visible_depth_p10": 3.201104363045818,
+          "visible_depth_p90": 27.171001966250493,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 18,
+          "coverage_proxy": 0.9375,
+          "central_sample_count": 810,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 5.416702429919124,
+          "visible_depth_p10": 2.541971751120739,
+          "visible_depth_p90": 15.211326550289517,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 26,
+          "coverage_proxy": 0.94140625,
+          "central_sample_count": 447,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 4.197007302426421,
+          "visible_depth_p10": 2.177724416578411,
+          "visible_depth_p90": 26.008544285961477,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/playground",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/playground/cameras.json",
+      "model_sha256": "dfe93428666f71ce2c4fa7b8b1ca3fc3ad8214481b9a61f0abbdd809d40dd856",
+      "camera_sha256": "1da9f924508df3d8b99f80a02196d8e54789758dcd33bf95bba6634035b6e343"
+    },
+    {
+      "name": "glass_skybridge",
+      "kind": "real",
+      "category": "enclosed elevated pedestrian link",
+      "method_count": 5,
+      "source_type": "wander",
+      "dataset": "wanderland",
+      "gaussians": 439726,
+      "camera_indices": [
+        10,
+        32,
+        48
+      ],
+      "views": [
+        {
+          "camera_index": 10,
+          "coverage_proxy": 0.90625,
+          "central_sample_count": 176,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 4.626397672602834,
+          "visible_depth_p10": 1.445094858087856,
+          "visible_depth_p90": 24.166638262858726,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 32,
+          "coverage_proxy": 0.7578125,
+          "central_sample_count": 217,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 2.747530851135219,
+          "visible_depth_p10": 2.3355409752458964,
+          "visible_depth_p90": 13.981953218323586,
+          "preview_validated": true
+        },
+        {
+          "camera_index": 48,
+          "coverage_proxy": 0.56640625,
+          "central_sample_count": 48,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 1.9766090781006693,
+          "visible_depth_p10": 0.8708653095052243,
+          "visible_depth_p90": 130.85431821850207,
+          "preview_validated": true
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/glass_skybridge",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/glass_skybridge/cameras.json",
+      "model_sha256": "233fb8145ae66e47ae63732b35451a4d62378418de492a392383ff28e0d947e9",
+      "camera_sha256": "0884cb6f2e9568f6b6609b074cb0e124e27fe9954a8ccedf19777cb8f8937f70"
+    },
+    {
+      "name": "yellow_panel_concourse",
+      "kind": "real",
+      "category": "public concourse and indoor signage",
+      "method_count": 5,
+      "source_type": "wander",
+      "dataset": "wanderland",
+      "gaussians": 277986,
+      "camera_indices": [
+        16,
+        32,
+        48
+      ],
+      "views": [
+        {
+          "camera_index": 16,
+          "coverage_proxy": 0.80078125,
+          "central_sample_count": 304,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 1.9321549439752985,
+          "visible_depth_p10": 1.2379306431419956,
+          "visible_depth_p90": 15.462890668986788,
+          "preview_validated": true
+        },
+        {
+          "camera_index": 32,
+          "coverage_proxy": 0.80078125,
+          "central_sample_count": 2398,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 10.865973273444686,
+          "visible_depth_p10": 6.666668349074378,
+          "visible_depth_p90": 24.118752742452802,
+          "preview_validated": true
+        },
+        {
+          "camera_index": 48,
+          "coverage_proxy": 0.71484375,
+          "central_sample_count": 66,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 49.79469722877501,
+          "visible_depth_p10": 1.7916301726883563,
+          "visible_depth_p90": 42.596072149093644,
+          "preview_validated": true
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/yellow_panel_concourse",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/yellow_panel_concourse/cameras.json",
+      "model_sha256": "861b1e785f4afe5e1b0141d0289cee6e5e06729b1c2f4f7c2bd0c7c5bcf710ee",
+      "camera_sha256": "2b0560e9a5d6d160d475c2d8ed9503c4d4101aed23c448a76eabac8b709c42d3"
+    },
+    {
+      "name": "forest_pavilion_plaza",
+      "kind": "real",
+      "category": "outdoor pavilion and forest",
+      "method_count": 5,
+      "source_type": "wander",
+      "dataset": "wanderland",
+      "gaussians": 1221543,
+      "camera_indices": [
+        20,
+        34,
+        48
+      ],
+      "views": [
+        {
+          "camera_index": 20,
+          "coverage_proxy": 0.70703125,
+          "central_sample_count": 401,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 28.361720808745442,
+          "visible_depth_p10": 4.086214935018572,
+          "visible_depth_p90": 40.73325993701454,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 34,
+          "coverage_proxy": 0.77734375,
+          "central_sample_count": 259,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 4.314023157347592,
+          "visible_depth_p10": 2.1594563118500196,
+          "visible_depth_p90": 25.22507642036367,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 48,
+          "coverage_proxy": 0.8046875,
+          "central_sample_count": 3015,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 23.416521441175483,
+          "visible_depth_p10": 8.029589042843105,
+          "visible_depth_p90": 34.22949217691123,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/forest_pavilion_plaza",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/forest_pavilion_plaza/cameras.json",
+      "model_sha256": "d3e386a3227862ffe765801d2f54b32ff48db1ffeb815e4c58713a4afca5fa81",
+      "camera_sha256": "728a87722180489319a5888c12886f2931780af1ba7818e7196c25ca2227d085"
+    },
+    {
+      "name": "white_highrise_kitchen",
+      "kind": "real",
+      "category": "residential kitchen interior",
+      "method_count": 5,
+      "source_type": "wander",
+      "dataset": "wanderland",
+      "gaussians": 436065,
+      "camera_indices": [
+        18,
+        34,
+        54
+      ],
+      "views": [
+        {
+          "camera_index": 18,
+          "coverage_proxy": 0.66796875,
+          "central_sample_count": 109,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 4.98328627059157,
+          "visible_depth_p10": 1.745821646120364,
+          "visible_depth_p90": 85.37171981084894,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 34,
+          "coverage_proxy": 0.86328125,
+          "central_sample_count": 177,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 2.446323760544582,
+          "visible_depth_p10": 1.6164371775597424,
+          "visible_depth_p90": 86.46735454074546,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 54,
+          "coverage_proxy": 0.69140625,
+          "central_sample_count": 185,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 9.658197303419808,
+          "visible_depth_p10": 1.6683597011040625,
+          "visible_depth_p90": 92.58387902258754,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/white_highrise_kitchen",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/white_highrise_kitchen/cameras.json",
+      "model_sha256": "74abe36590b0515f6e5367457f06b1a8106180ddbf1863dd772fe783054dfbf1",
+      "camera_sha256": "06eed6309ffffdc598a2ae5a9b02e3d071412a3ce39e3854e574cd76e6d0fe55"
+    },
+    {
+      "name": "m60_outdoor_display",
+      "kind": "real",
+      "category": "armored vehicle exhibition",
+      "method_count": 3,
+      "source_type": "nb",
+      "dataset": "tanksandtemples",
+      "gaussians": 1655959,
+      "camera_indices": [
+        10,
+        20,
+        30
+      ],
+      "views": [
+        {
+          "camera_index": 10,
+          "coverage_proxy": 0.94140625,
+          "central_sample_count": 2493,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 5.160166157428815,
+          "visible_depth_p10": 2.4372680247522327,
+          "visible_depth_p90": 13.424250747137503,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 20,
+          "coverage_proxy": 0.8984375,
+          "central_sample_count": 721,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 3.374489358831332,
+          "visible_depth_p10": 1.909147227843417,
+          "visible_depth_p90": 6.163635421821292,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 30,
+          "coverage_proxy": 0.9453125,
+          "central_sample_count": 2813,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 5.6880286067575865,
+          "visible_depth_p10": 2.80463090755069,
+          "visible_depth_p90": 13.79538981967346,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/m60_outdoor_display",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/m60_outdoor_display/cameras.json",
+      "model_sha256": "4d48c136975e042d09948bf1983b4f32e66a197acdae7beb1971624182a869de",
+      "camera_sha256": "269d1d2bcf9b9b8239aa7d43ac19392115eb4c7f6ec7e188a0e4d6d1e930a020"
+    },
+    {
+      "name": "palace",
+      "kind": "real",
+      "category": "large historic architecture",
+      "method_count": 3,
+      "source_type": "nb",
+      "dataset": "tanksandtemples",
+      "gaussians": 711700,
+      "camera_indices": [
+        22,
+        32,
+        46
+      ],
+      "views": [
+        {
+          "camera_index": 22,
+          "coverage_proxy": 0.83203125,
+          "central_sample_count": 865,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 3.112358358348522,
+          "visible_depth_p10": 1.8195882809080643,
+          "visible_depth_p90": 7.217705307603646,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 32,
+          "coverage_proxy": 0.890625,
+          "central_sample_count": 350,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 4.263931592110509,
+          "visible_depth_p10": 1.5761762732733557,
+          "visible_depth_p90": 7.60404359474823,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 46,
+          "coverage_proxy": 0.875,
+          "central_sample_count": 186,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 2.1814390476111534,
+          "visible_depth_p10": 1.7767271306834473,
+          "visible_depth_p90": 2.663352055557283,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/palace",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/palace/cameras.json",
+      "model_sha256": "adb42e867525f0a8902ccebd5ebb90ff46b3511b6b6c49039bfe03ab52880b75",
+      "camera_sha256": "4a67329cf0455ecd456992849e48bcab9440dcf577052db36366ddc7ca4d1dad"
+    },
+    {
+      "name": "shuttered_shop_stairway",
+      "kind": "real",
+      "category": "retail stairway",
+      "method_count": 3,
+      "source_type": "wander",
+      "dataset": "wanderland",
+      "gaussians": 740347,
+      "camera_indices": [
+        16,
+        32,
+        48
+      ],
+      "views": [
+        {
+          "camera_index": 16,
+          "coverage_proxy": 0.734375,
+          "central_sample_count": 2382,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 25.00837403362465,
+          "visible_depth_p10": 5.903906318876243,
+          "visible_depth_p90": 41.232978911212115,
+          "preview_validated": true
+        },
+        {
+          "camera_index": 32,
+          "coverage_proxy": 0.7578125,
+          "central_sample_count": 580,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 17.878347847860944,
+          "visible_depth_p10": 3.9129473563943376,
+          "visible_depth_p90": 24.124924596103984,
+          "preview_validated": true
+        },
+        {
+          "camera_index": 48,
+          "coverage_proxy": 0.69921875,
+          "central_sample_count": 413,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 24.478975790517037,
+          "visible_depth_p10": 5.046033517366692,
+          "visible_depth_p90": 35.05572657098876,
+          "preview_validated": true
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/shuttered_shop_stairway",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/shuttered_shop_stairway/cameras.json",
+      "model_sha256": "60fac2fee57902cee8f50bfd8b9095824231a1c236a9fe77c512b45068839da5",
+      "camera_sha256": "314c55daf96ad778af244143143be022d631ee7cc7d6eeefe2a61e49913ca770"
+    },
+    {
+      "name": "fenced_sports_court",
+      "kind": "real",
+      "category": "open-air sports court",
+      "method_count": 3,
+      "source_type": "wander",
+      "dataset": "wanderland",
+      "gaussians": 1956711,
+      "camera_indices": [
+        20,
+        32,
+        48
+      ],
+      "views": [
+        {
+          "camera_index": 20,
+          "coverage_proxy": 0.921875,
+          "central_sample_count": 320,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 10.036540987069463,
+          "visible_depth_p10": 2.1665270670772636,
+          "visible_depth_p90": 11.06957472035562,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 32,
+          "coverage_proxy": 0.91796875,
+          "central_sample_count": 1691,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 8.328368461491413,
+          "visible_depth_p10": 3.520165987093668,
+          "visible_depth_p90": 21.10600353862948,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 48,
+          "coverage_proxy": 0.90625,
+          "central_sample_count": 648,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 6.881729600044562,
+          "visible_depth_p10": 2.9216618071809015,
+          "visible_depth_p90": 18.21898614385114,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/fenced_sports_court",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/fenced_sports_court/cameras.json",
+      "model_sha256": "1358b6046c23c97fa201b700305252b1bbe21ef3d8fab6e766ebeb5718174bc3",
+      "camera_sha256": "d7d5a224b2807656cf4f05e99324a7784af8a46b7f7136cdbd5d3b92fad7094f"
+    },
+    {
+      "name": "blue_library_reading_room",
+      "kind": "real",
+      "category": "library furniture and shelves",
+      "method_count": 3,
+      "source_type": "wander",
+      "dataset": "wanderland",
+      "gaussians": 801747,
+      "camera_indices": [
+        12,
+        34,
+        44
+      ],
+      "views": [
+        {
+          "camera_index": 12,
+          "coverage_proxy": 0.87890625,
+          "central_sample_count": 2642,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 5.254757877694027,
+          "visible_depth_p10": 1.63384804988634,
+          "visible_depth_p90": 7.186725241387366,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 34,
+          "coverage_proxy": 0.8046875,
+          "central_sample_count": 153,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 7.215967804984995,
+          "visible_depth_p10": 0.8628999792809672,
+          "visible_depth_p90": 10.058244154981784,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 44,
+          "coverage_proxy": 0.86328125,
+          "central_sample_count": 3764,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 5.674756651091043,
+          "visible_depth_p10": 2.740582761917182,
+          "visible_depth_p90": 7.898854372901961,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/blue_library_reading_room",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/blue_library_reading_room/cameras.json",
+      "model_sha256": "6cbe3803e1a5267b44b2ec02abe227f433580644af5a8b172d92bfe75f9e9013",
+      "camera_sha256": "62b05f5fe9de1fc756d5ae6e8a1558dc485b37244497f534f7539a1da113bca5"
+    },
+    {
+      "name": "mountain_lodge_lawn",
+      "kind": "real",
+      "category": "mountain lodge and lawn",
+      "method_count": 3,
+      "source_type": "wander",
+      "dataset": "wanderland",
+      "gaussians": 710218,
+      "camera_indices": [
+        16,
+        34,
+        52
+      ],
+      "views": [
+        {
+          "camera_index": 16,
+          "coverage_proxy": 0.76171875,
+          "central_sample_count": 720,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 9.050443473602108,
+          "visible_depth_p10": 2.7114202574651114,
+          "visible_depth_p90": 68.12439687330608,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 34,
+          "coverage_proxy": 0.77734375,
+          "central_sample_count": 555,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 23.234167450199962,
+          "visible_depth_p10": 2.923267358118734,
+          "visible_depth_p90": 119.50655635451878,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 52,
+          "coverage_proxy": 0.80078125,
+          "central_sample_count": 735,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 8.016883781611956,
+          "visible_depth_p10": 2.2871842516404586,
+          "visible_depth_p90": 25.591122095689503,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/mountain_lodge_lawn",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/mountain_lodge_lawn/cameras.json",
+      "model_sha256": "297d5e2e7c02e530c1a14089a08933b29b334ffadadd0d5c1f23003059ec0ad0",
+      "camera_sha256": "4df9fdb3e31edc4760563a938ccadec5d73b9b073b974994f2227e9136cfd40f"
+    },
+    {
+      "name": "recreation_room_foosball",
+      "kind": "real",
+      "category": "indoor games and furniture",
+      "method_count": 3,
+      "source_type": "wander",
+      "dataset": "wanderland",
+      "gaussians": 781484,
+      "camera_indices": [
+        22,
+        30,
+        44
+      ],
+      "views": [
+        {
+          "camera_index": 22,
+          "coverage_proxy": 0.95703125,
+          "central_sample_count": 1214,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 6.387756308978198,
+          "visible_depth_p10": 1.6386290841095295,
+          "visible_depth_p90": 7.510567501238025,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 30,
+          "coverage_proxy": 0.86328125,
+          "central_sample_count": 1202,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 6.716365367784643,
+          "visible_depth_p10": 2.7393994924402425,
+          "visible_depth_p90": 8.796048011523277,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 44,
+          "coverage_proxy": 0.9375,
+          "central_sample_count": 739,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 5.274827605889818,
+          "visible_depth_p10": 1.6777813757245383,
+          "visible_depth_p90": 6.224597454694455,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/recreation_room_foosball",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/recreation_room_foosball/cameras.json",
+      "model_sha256": "f139a60b8079b71a696974e17c139c21b652dd53abfe9561364383c98bae47ef",
+      "camera_sha256": "9fb8f11ae7fe27af05082ddd06d5a884af73ccf87b59fad924ccdecb30d8936e"
+    },
+    {
+      "name": "brick_restaurant_storefront",
+      "kind": "real",
+      "category": "urban storefront",
+      "method_count": 3,
+      "source_type": "wander",
+      "dataset": "wanderland",
+      "gaussians": 1144590,
+      "camera_indices": [
+        10,
+        36,
+        48
+      ],
+      "views": [
+        {
+          "camera_index": 10,
+          "coverage_proxy": 0.67578125,
+          "central_sample_count": 92,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 2.174437959817232,
+          "visible_depth_p10": 1.8961549359456642,
+          "visible_depth_p90": 58.99686289629766,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 36,
+          "coverage_proxy": 0.8203125,
+          "central_sample_count": 566,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 5.334555079561624,
+          "visible_depth_p10": 1.6496475941802655,
+          "visible_depth_p90": 58.41665972362714,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 48,
+          "coverage_proxy": 0.68359375,
+          "central_sample_count": 223,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 11.714976563097187,
+          "visible_depth_p10": 3.4356601565067875,
+          "visible_depth_p90": 50.40262215668029,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/brick_restaurant_storefront",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/brick_restaurant_storefront/cameras.json",
+      "model_sha256": "0e046a46f8617d870b5756ea9853d984d7fac966e80cced5dd0544e812ba3838",
+      "camera_sha256": "1aaa00c7193f56a23cc84f204d0187de996898e2e45890cc20dd3810c6c405ac"
+    },
+    {
+      "name": "woodland_curve",
+      "kind": "real",
+      "category": "woodland path",
+      "method_count": 3,
+      "source_type": "wander",
+      "dataset": "wanderland",
+      "gaussians": 873066,
+      "camera_indices": [
+        14,
+        38,
+        48
+      ],
+      "views": [
+        {
+          "camera_index": 14,
+          "coverage_proxy": 0.81640625,
+          "central_sample_count": 787,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 26.150140211968708,
+          "visible_depth_p10": 7.144626022175431,
+          "visible_depth_p90": 33.571516553262114,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 38,
+          "coverage_proxy": 0.546875,
+          "central_sample_count": 96,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 27.51305916886031,
+          "visible_depth_p10": 5.723761148471223,
+          "visible_depth_p90": 408.0335917491769,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 48,
+          "coverage_proxy": 0.75,
+          "central_sample_count": 980,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 22.112915909537588,
+          "visible_depth_p10": 8.065087183805488,
+          "visible_depth_p90": 35.77500963320336,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/woodland_curve",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/woodland_curve/cameras.json",
+      "model_sha256": "6a910e12031734e0a6ac8c34c33bb9fd5f274c941109fc8965f31d31b511e4ba",
+      "camera_sha256": "998db9d2fbb04bf76f261a4bdbb80879982d6a3eba060d77f18188bf83cc03c2"
+    },
+    {
+      "name": "highrise_indoor_garden",
+      "kind": "real",
+      "category": "indoor planting and high-rise windows",
+      "method_count": 3,
+      "source_type": "wander",
+      "dataset": "wanderland",
+      "gaussians": 994072,
+      "camera_indices": [
+        16,
+        32,
+        46
+      ],
+      "views": [
+        {
+          "camera_index": 16,
+          "coverage_proxy": 0.87890625,
+          "central_sample_count": 607,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 4.1379613546172145,
+          "visible_depth_p10": 1.5405359282018993,
+          "visible_depth_p90": 4.575121688902741,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 32,
+          "coverage_proxy": 0.88671875,
+          "central_sample_count": 1637,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 5.025414047132542,
+          "visible_depth_p10": 2.0951347508890312,
+          "visible_depth_p90": 6.814917731828067,
+          "preview_validated": false
+        },
+        {
+          "camera_index": 46,
+          "coverage_proxy": 0.9140625,
+          "central_sample_count": 457,
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "focus_distance_proxy": 4.763181777313614,
+          "visible_depth_p10": 1.4442078033428067,
+          "visible_depth_p90": 6.913522214792254,
+          "preview_validated": false
+        }
+      ],
+      "background": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/highrise_indoor_garden",
+      "camera_path": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/highrise_indoor_garden/cameras.json",
+      "model_sha256": "aebf3a1bb3f28a6d981f3fdff03aec8a5ca4f719f1c57a0b35ad0d401a8b0675",
+      "camera_sha256": "ed870fb0c8fa5d44070d153e5f8588f0f9e886c0769ad568274c6ddad42b8b47"
+    }
+  ]
+}

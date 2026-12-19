@@ -1,0 +1,17 @@
+{
+  "scene": "barrier_lined_avenue",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 26.650404684135392,
+    "ssim": 0.7828362908912424,
+    "lpips": 0.5782252483897738,
+    "flip": 0.14142861465613046
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

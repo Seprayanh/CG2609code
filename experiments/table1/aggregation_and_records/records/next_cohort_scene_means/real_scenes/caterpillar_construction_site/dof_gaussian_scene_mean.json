@@ -1,0 +1,12 @@
+{
+  "scene": "caterpillar_construction_site",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 31.54084956923189,
+    "ssim": 0.9522527997604873,
+    "lpips": 0.1880444437265396,
+    "flip": 0.09722204754749934
+  }
+}

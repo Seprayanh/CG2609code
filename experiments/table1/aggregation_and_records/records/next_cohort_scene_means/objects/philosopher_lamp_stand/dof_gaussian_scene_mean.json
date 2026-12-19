@@ -1,0 +1,12 @@
+{
+  "scene": "philosopher_lamp_stand",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 29.16128457250222,
+    "ssim": 0.9864209302103842,
+    "lpips": 0.014126088470220566,
+    "flip": 0.01774473860859871
+  }
+}

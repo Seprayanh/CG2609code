@@ -1,0 +1,12 @@
+{
+  "scene": "reclining_figure",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 50.306698995888574,
+    "ssim": 0.9989987480675712,
+    "lpips": 0.00376241491176188,
+    "flip": 0.004459077958017588
+  }
+}

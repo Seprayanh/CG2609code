@@ -1,0 +1,12 @@
+{
+  "scene": "candlestick",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 43.02015194717857,
+    "ssim": 0.9972216318534871,
+    "lpips": 0.007299249991774559,
+    "flip": 0.006562464404851198
+  }
+}

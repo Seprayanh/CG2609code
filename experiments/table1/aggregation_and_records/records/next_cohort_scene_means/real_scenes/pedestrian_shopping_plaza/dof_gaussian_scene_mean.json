@@ -1,0 +1,12 @@
+{
+  "scene": "pedestrian_shopping_plaza",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 35.467538853314196,
+    "ssim": 0.9848015636021827,
+    "lpips": 0.09105349083741505,
+    "flip": 0.045362470050652824
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "loading_dock",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 35.717853112500954,
+    "ssim": 0.9926316219192012,
+    "lpips": 0.04934432854255041,
+    "flip": 0.04566217586398125
+  }
+}

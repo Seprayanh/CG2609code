@@ -1,0 +1,12 @@
+{
+  "scene": "dress_ornament",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 47.06137998372184,
+    "ssim": 0.9978190509685078,
+    "lpips": 0.00940984021872282,
+    "flip": 0.013432830572128296
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "crozier_head",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 49.6864029837009,
+    "ssim": 0.9991246695084309,
+    "lpips": 0.0040399255231022835,
+    "flip": 0.0064451489597558975
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "wine_jug",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 30.422431953809607,
+    "ssim": 0.9880925884146204,
+    "lpips": 0.015891436487436295,
+    "flip": 0.022303109988570213
+  }
+}

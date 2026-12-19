@@ -1,0 +1,15 @@
+{
+  "scene": "faience_hippopotamus",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 42.556956842869624,
+    "ssim": 0.991298311684969,
+    "lpips": 0.03679642081260681,
+    "flip": 0.008621820248663425
+  },
+  "seeds": [
+    17
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "lion_figure",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 38.62186030488894,
+    "ssim": 0.9972519685431495,
+    "lpips": 0.004853160586208105,
+    "flip": 0.009310153312981129
+  }
+}

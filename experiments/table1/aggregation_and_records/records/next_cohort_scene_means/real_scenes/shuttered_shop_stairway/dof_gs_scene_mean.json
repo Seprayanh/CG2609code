@@ -1,0 +1,12 @@
+{
+  "scene": "shuttered_shop_stairway",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 21.290583861242123,
+    "ssim": 0.8990962887364526,
+    "lpips": 0.21233763794104257,
+    "flip": 0.20773027340571085
+  }
+}

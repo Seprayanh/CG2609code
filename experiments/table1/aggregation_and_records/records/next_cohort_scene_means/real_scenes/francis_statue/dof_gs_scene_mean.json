@@ -1,0 +1,12 @@
+{
+  "scene": "francis_statue",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 22.531551074996987,
+    "ssim": 0.879667793303485,
+    "lpips": 0.2625370572010676,
+    "flip": 0.18874640266100565
+  }
+}

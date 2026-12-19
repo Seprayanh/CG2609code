@@ -1,0 +1,12 @@
+{
+  "scene": "eye_idol",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 31.641643436806742,
+    "ssim": 0.9920580938113592,
+    "lpips": 0.009161153808236122,
+    "flip": 0.018425535410642624
+  }
+}

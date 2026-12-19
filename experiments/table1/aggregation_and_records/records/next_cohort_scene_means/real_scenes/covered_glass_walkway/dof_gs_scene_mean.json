@@ -1,0 +1,12 @@
+{
+  "scene": "covered_glass_walkway",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 21.1170971575056,
+    "ssim": 0.8572269641183583,
+    "lpips": 0.29200243949890137,
+    "flip": 0.215473140279452
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "scene": "traffic_light_crossing",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 28.8487104057606,
+    "ssim": 0.861063727769528,
+    "lpips": 0.5116750796635946,
+    "flip": 0.10363984107971191
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

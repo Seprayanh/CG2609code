@@ -1,0 +1,12 @@
+{
+  "scene": "white_stoop_rowhouses",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 35.458371169628826,
+    "ssim": 0.9890389332119216,
+    "lpips": 0.06142342959841093,
+    "flip": 0.050287203242381416
+  }
+}

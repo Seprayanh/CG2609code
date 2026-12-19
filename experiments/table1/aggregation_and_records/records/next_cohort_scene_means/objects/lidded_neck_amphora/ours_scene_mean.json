@@ -1,0 +1,15 @@
+{
+  "scene": "lidded_neck_amphora",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 48.96764010402461,
+    "ssim": 0.9967615599026449,
+    "lpips": 0.02733438089489937,
+    "flip": 0.0060900235548615456
+  },
+  "seeds": [
+    17
+  ]
+}

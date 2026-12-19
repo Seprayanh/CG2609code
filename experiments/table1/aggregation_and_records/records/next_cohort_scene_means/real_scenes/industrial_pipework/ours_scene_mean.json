@@ -1,0 +1,17 @@
+{
+  "scene": "industrial_pipework",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 40.483393887510616,
+    "ssim": 0.937767178541885,
+    "lpips": 0.5784978999031914,
+    "flip": 0.030340427118870947
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

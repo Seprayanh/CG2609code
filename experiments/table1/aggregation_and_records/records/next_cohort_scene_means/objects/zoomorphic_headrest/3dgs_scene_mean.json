@@ -1,0 +1,12 @@
+{
+  "scene": "zoomorphic_headrest",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 41.452228426374646,
+    "ssim": 0.9907842643436933,
+    "lpips": 0.02566089853644371,
+    "flip": 0.00932188332080841
+  }
+}

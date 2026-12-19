@@ -1,0 +1,12 @@
+{
+  "scene": "guitar",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 47.232027963468816,
+    "ssim": 0.9988858990059163,
+    "lpips": 0.0023023022804409266,
+    "flip": 0.005844317376613617
+  }
+}

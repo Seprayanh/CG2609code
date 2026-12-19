@@ -1,0 +1,17 @@
+{
+  "scene": "mountain_lodge_lawn",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 37.22080940388911,
+    "ssim": 0.9222689557272076,
+    "lpips": 0.4959489007790883,
+    "flip": 0.06443571713235643
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

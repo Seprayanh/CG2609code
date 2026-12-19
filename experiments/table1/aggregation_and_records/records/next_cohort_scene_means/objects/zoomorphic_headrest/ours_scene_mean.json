@@ -1,0 +1,15 @@
+{
+  "scene": "zoomorphic_headrest",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 49.12832234269976,
+    "ssim": 0.9960696819179254,
+    "lpips": 0.04772910475730896,
+    "flip": 0.0057712034322321415
+  },
+  "seeds": [
+    17
+  ]
+}

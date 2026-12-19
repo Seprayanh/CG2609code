@@ -1,0 +1,15 @@
+{
+  "scene": "carved_cupboard_door",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 50.990439260945486,
+    "ssim": 0.9969074862443618,
+    "lpips": 0.04188322275876999,
+    "flip": 0.007117488421499729
+  },
+  "seeds": [
+    17
+  ]
+}

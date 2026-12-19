@@ -1,0 +1,12 @@
+{
+  "scene": "carved_pomegranate",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 36.22060516626044,
+    "ssim": 0.9948391073803301,
+    "lpips": 0.00602381769567728,
+    "flip": 0.01103916298598051
+  }
+}

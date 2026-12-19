@@ -1,0 +1,12 @@
+{
+  "scene": "sauceboat",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 32.76302995778299,
+    "ssim": 0.9919554067180019,
+    "lpips": 0.010634507983922958,
+    "flip": 0.015420809388160706
+  }
+}

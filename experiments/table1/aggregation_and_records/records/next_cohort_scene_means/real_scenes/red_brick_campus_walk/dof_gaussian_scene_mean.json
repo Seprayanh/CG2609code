@@ -1,0 +1,12 @@
+{
+  "scene": "red_brick_campus_walk",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 33.4390603184637,
+    "ssim": 0.9860508144220161,
+    "lpips": 0.10925598690907161,
+    "flip": 0.07819884270429611
+  }
+}

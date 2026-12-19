@@ -1,0 +1,17 @@
+{
+  "scene": "outdoor_campus_terrace",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 37.01482012627119,
+    "ssim": 0.9474631673172311,
+    "lpips": 0.4821974005964067,
+    "flip": 0.06410172167751524
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

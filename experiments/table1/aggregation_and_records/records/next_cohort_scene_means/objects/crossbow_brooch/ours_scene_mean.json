@@ -1,0 +1,15 @@
+{
+  "scene": "crossbow_brooch",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 43.04043730243377,
+    "ssim": 0.98857620695508,
+    "lpips": 0.059586308896541595,
+    "flip": 0.007899024523794651
+  },
+  "seeds": [
+    17
+  ]
+}

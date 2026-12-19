@@ -1,0 +1,17 @@
+{
+  "scene": "fenced_construction_walkway",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 23.1513357697344,
+    "ssim": 0.5893327917395192,
+    "lpips": 0.6182683044009738,
+    "flip": 0.22875062955750358
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

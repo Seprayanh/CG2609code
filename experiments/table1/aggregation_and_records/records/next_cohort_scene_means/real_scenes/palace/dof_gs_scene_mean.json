@@ -1,0 +1,12 @@
+{
+  "scene": "palace",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 25.64375266831159,
+    "ssim": 0.9254123518707635,
+    "lpips": 0.1469180335601171,
+    "flip": 0.1644413893421491
+  }
+}

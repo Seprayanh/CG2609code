@@ -1,0 +1,12 @@
+{
+  "scene": "white_stoop_rowhouses",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 21.895573426340757,
+    "ssim": 0.8793502383633038,
+    "lpips": 0.2522541582584381,
+    "flip": 0.19811156888802847
+  }
+}

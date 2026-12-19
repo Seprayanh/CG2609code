@@ -1,0 +1,12 @@
+{
+  "scene": "lectern",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 32.32729046062371,
+    "ssim": 0.9921101478711979,
+    "lpips": 0.008594395592808723,
+    "flip": 0.015855439007282257
+  }
+}

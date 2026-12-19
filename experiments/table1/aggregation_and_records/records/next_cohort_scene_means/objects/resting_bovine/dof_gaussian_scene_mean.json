@@ -1,0 +1,12 @@
+{
+  "scene": "resting_bovine",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 34.99971177795523,
+    "ssim": 0.9954825527271005,
+    "lpips": 0.006326599977910519,
+    "flip": 0.012736579403281212
+  }
+}

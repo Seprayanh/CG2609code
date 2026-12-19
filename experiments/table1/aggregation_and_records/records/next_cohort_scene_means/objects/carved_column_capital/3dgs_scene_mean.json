@@ -1,0 +1,12 @@
+{
+  "scene": "carved_column_capital",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 39.07344838473208,
+    "ssim": 0.9892753861933622,
+    "lpips": 0.028258904814720154,
+    "flip": 0.009689862839877605
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "wooded_campus_courtyard",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 23.793804607422217,
+    "ssim": 0.6585387453165169,
+    "lpips": 0.4771682222684224,
+    "flip": 0.1731524020433426
+  }
+}

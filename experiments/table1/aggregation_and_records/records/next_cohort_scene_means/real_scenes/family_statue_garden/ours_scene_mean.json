@@ -1,0 +1,17 @@
+{
+  "scene": "family_statue_garden",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 35.33224418945364,
+    "ssim": 0.8467630519775148,
+    "lpips": 0.4803914858235253,
+    "flip": 0.05750064551830292
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

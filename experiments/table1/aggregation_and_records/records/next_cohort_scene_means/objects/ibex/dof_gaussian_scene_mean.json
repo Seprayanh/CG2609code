@@ -1,0 +1,12 @@
+{
+  "scene": "ibex",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 29.405782614123325,
+    "ssim": 0.9859491851717364,
+    "lpips": 0.01870092935860157,
+    "flip": 0.022922247648239136
+  }
+}

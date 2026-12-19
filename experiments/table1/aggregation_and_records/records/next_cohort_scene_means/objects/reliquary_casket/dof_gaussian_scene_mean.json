@@ -1,0 +1,12 @@
+{
+  "scene": "reliquary_casket",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 36.32514824104233,
+    "ssim": 0.9969283040364948,
+    "lpips": 0.0091045331209898,
+    "flip": 0.010781786404550076
+  }
+}

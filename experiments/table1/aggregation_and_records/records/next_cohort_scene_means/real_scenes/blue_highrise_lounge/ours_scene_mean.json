@@ -1,0 +1,17 @@
+{
+  "scene": "blue_highrise_lounge",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 41.374172021376474,
+    "ssim": 0.9641911658020293,
+    "lpips": 0.44568388991885716,
+    "flip": 0.046406544744968414
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

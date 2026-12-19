@@ -1,0 +1,12 @@
+{
+  "scene": "sutra_chest",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 28.844464860855474,
+    "ssim": 0.9825450369297518,
+    "lpips": 0.025750277563929558,
+    "flip": 0.025246987119317055
+  }
+}

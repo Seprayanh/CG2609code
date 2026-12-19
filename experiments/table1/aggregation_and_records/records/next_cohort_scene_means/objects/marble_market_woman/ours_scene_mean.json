@@ -1,0 +1,15 @@
+{
+  "scene": "marble_market_woman",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 52.64755126465661,
+    "ssim": 0.9982225310284895,
+    "lpips": 0.02114551141858101,
+    "flip": 0.004776178393512964
+  },
+  "seeds": [
+    17
+  ]
+}

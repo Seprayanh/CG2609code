@@ -1,0 +1,17 @@
+{
+  "scene": "highrise_window_lobby",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 37.29805526955731,
+    "ssim": 0.9320838271594337,
+    "lpips": 0.5186920166015625,
+    "flip": 0.05968704529934459
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "palace",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 33.352943206400795,
+    "ssim": 0.964446437827244,
+    "lpips": 0.10864027589559555,
+    "flip": 0.07725191861391068
+  }
+}

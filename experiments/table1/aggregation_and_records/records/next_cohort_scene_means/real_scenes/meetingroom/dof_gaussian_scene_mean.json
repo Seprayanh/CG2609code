@@ -1,0 +1,12 @@
+{
+  "scene": "meetingroom",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 30.556230726557235,
+    "ssim": 0.947794600639656,
+    "lpips": 0.1730577896038691,
+    "flip": 0.09226362407207489
+  }
+}

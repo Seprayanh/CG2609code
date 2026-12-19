@@ -1,0 +1,12 @@
+{
+  "scene": "zoomorphic_headrest",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 30.642232858155932,
+    "ssim": 0.9892540599248433,
+    "lpips": 0.013461556285619736,
+    "flip": 0.018065717071294785
+  }
+}

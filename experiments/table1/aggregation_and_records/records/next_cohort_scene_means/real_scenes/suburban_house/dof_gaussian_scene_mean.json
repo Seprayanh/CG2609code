@@ -1,0 +1,12 @@
+{
+  "scene": "suburban_house",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 36.691243003672064,
+    "ssim": 0.9897006785148735,
+    "lpips": 0.06298911447326343,
+    "flip": 0.0481015183031559
+  }
+}

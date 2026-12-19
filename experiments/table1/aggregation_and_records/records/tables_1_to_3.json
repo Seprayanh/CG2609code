@@ -1,0 +1,1593 @@
+{
+  "methods": {
+    "effect": "dof16",
+    "aggregation": "Equal weight per case after seed and view averaging",
+    "all_available": {
+      "3DGS": {
+        "n": 167,
+        "mean": {
+          "psnr": 36.27996239366956,
+          "ssim": 0.908059249924389,
+          "lpips": 0.16505533434137978,
+          "flip": 0.06353602607043445
+        }
+      },
+      "GPS": {
+        "n": 167,
+        "mean": {
+          "psnr": 34.89889335609651,
+          "ssim": 0.8858708633352724,
+          "lpips": 0.2761565067886523,
+          "flip": 0.07375999120825001
+        }
+      },
+      "DOF-GS": {
+        "n": 177,
+        "mean": {
+          "psnr": 29.617041080663014,
+          "ssim": 0.9338153593722285,
+          "lpips": 0.14497694544136355,
+          "flip": 0.11806839868021171
+        }
+      },
+      "DoF-Gaussian": {
+        "n": 177,
+        "mean": {
+          "psnr": 32.94921872084618,
+          "ssim": 0.9813535914806494,
+          "lpips": 0.059780651092241656,
+          "flip": 0.04406410544758168
+        }
+      },
+      "Ours": {
+        "n": 177,
+        "mean": {
+          "psnr": 43.45066304455283,
+          "ssim": 0.9582567856836821,
+          "lpips": 0.2686786031404864,
+          "flip": 0.029113674061185795
+        }
+      }
+    },
+    "matched": {
+      "3DGS": {
+        "n": 167,
+        "mean": {
+          "psnr": 36.27996239366956,
+          "ssim": 0.908059249924389,
+          "lpips": 0.16505533434137978,
+          "flip": 0.06353602607043445
+        }
+      },
+      "GPS": {
+        "n": 167,
+        "mean": {
+          "psnr": 34.89889335609651,
+          "ssim": 0.8858708633352724,
+          "lpips": 0.2761565067886523,
+          "flip": 0.07375999120825001
+        }
+      },
+      "DOF-GS": {
+        "n": 167,
+        "mean": {
+          "psnr": 30.055651548156998,
+          "ssim": 0.9357395056740155,
+          "lpips": 0.13915078984220286,
+          "flip": 0.11254653357714786
+        }
+      },
+      "DoF-Gaussian": {
+        "n": 167,
+        "mean": {
+          "psnr": 32.87840087317856,
+          "ssim": 0.9815239988190788,
+          "lpips": 0.05702512548723353,
+          "flip": 0.04263944719349241
+        }
+      },
+      "Ours": {
+        "n": 167,
+        "mean": {
+          "psnr": 43.758619507623315,
+          "ssim": 0.9602265614545457,
+          "lpips": 0.25444949329294714,
+          "flip": 0.027843796619736478
+        }
+      }
+    },
+    "extension": {
+      "3DGS": {
+        "n": 60,
+        "mean": {
+          "psnr": 39.14288249296222,
+          "ssim": 0.9493927037525005,
+          "lpips": 0.13308875527250671,
+          "flip": 0.04851259248906798
+        }
+      },
+      "GPS": {
+        "n": 60,
+        "mean": {
+          "psnr": 37.16729931859571,
+          "ssim": 0.9259485292331905,
+          "lpips": 0.2772981255970619,
+          "flip": 0.05744817393176534
+        }
+      },
+      "DOF-GS": {
+        "n": 60,
+        "mean": {
+          "psnr": 31.77405777360181,
+          "ssim": 0.9473994809849282,
+          "lpips": 0.13323401189409195,
+          "flip": 0.10042827062360529
+        }
+      },
+      "DoF-Gaussian": {
+        "n": 60,
+        "mean": {
+          "psnr": 34.915010239821676,
+          "ssim": 0.9907274355337825,
+          "lpips": 0.028042508338371085,
+          "flip": 0.028126854825920113
+        }
+      },
+      "Ours": {
+        "n": 60,
+        "mean": {
+          "psnr": 44.79475850126698,
+          "ssim": 0.9664259195679886,
+          "lpips": 0.26667313107237633,
+          "flip": 0.02350496422947833
+        }
+      }
+    },
+    "real_scenes": {
+      "3DGS": {
+        "n": 80,
+        "mean": {
+          "psnr": 27.656580773808848,
+          "ssim": 0.8173471209302375,
+          "lpips": 0.3245005101431161,
+          "flip": 0.12380674442780824
+        }
+      },
+      "GPS": {
+        "n": 80,
+        "mean": {
+          "psnr": 26.926143119029657,
+          "ssim": 0.7753010831631416,
+          "lpips": 0.5299206898030308,
+          "flip": 0.1419186176551092
+        }
+      },
+      "DOF-GS": {
+        "n": 90,
+        "mean": {
+          "psnr": 22.247022605873997,
+          "ssim": 0.8792677999314334,
+          "lpips": 0.2712102607720428,
+          "flip": 0.2147144342462222
+        }
+      },
+      "DoF-Gaussian": {
+        "n": 90,
+        "mean": {
+          "psnr": 35.05430941000891,
+          "ssim": 0.9761391909257606,
+          "lpips": 0.10186796062453478,
+          "flip": 0.06582524257246405
+        }
+      },
+      "Ours": {
+        "n": 90,
+        "mean": {
+          "psnr": 38.228812969036476,
+          "ssim": 0.9233099921151138,
+          "lpips": 0.48827159029466133,
+          "flip": 0.0510471080372363
+        }
+      }
+    },
+    "objects": {
+      "3DGS": {
+        "n": 87,
+        "mean": {
+          "psnr": 44.20950871078285,
+          "ssim": 0.9914727018730339,
+          "lpips": 0.018439080730587747,
+          "flip": 0.008114675856757396
+        }
+      },
+      "GPS": {
+        "n": 87,
+        "mean": {
+          "psnr": 42.2301579419051,
+          "ssim": 0.987544224413094,
+          "lpips": 0.042810131603016936,
+          "flip": 0.011085392176655346
+        }
+      },
+      "DOF-GS": {
+        "n": 87,
+        "mean": {
+          "psnr": 37.2411981235482,
+          "ssim": 0.9902438691385682,
+          "lpips": 0.014390757168247097,
+          "flip": 0.01808974119813192
+        }
+      },
+      "DoF-Gaussian": {
+        "n": 87,
+        "mean": {
+          "psnr": 30.771538697574403,
+          "ssim": 0.9867477989512238,
+          "lpips": 0.016242055024352223,
+          "flip": 0.021552584283910263
+        }
+      },
+      "Ours": {
+        "n": 87,
+        "mean": {
+          "psnr": 48.85257691577665,
+          "ssim": 0.9944086410994425,
+          "lpips": 0.04151344401547792,
+          "flip": 0.0064239147756163075
+        }
+      }
+    },
+    "cases": [
+      [
+        "objects",
+        "amber_fibula"
+      ],
+      [
+        "objects",
+        "antique_table"
+      ],
+      [
+        "objects",
+        "antonius_violin"
+      ],
+      [
+        "objects",
+        "bass_viol"
+      ],
+      [
+        "objects",
+        "bell_krater"
+      ],
+      [
+        "objects",
+        "bird_rim_beaker"
+      ],
+      [
+        "objects",
+        "burghley_ewer"
+      ],
+      [
+        "objects",
+        "caldron"
+      ],
+      [
+        "objects",
+        "camellia_incense_box"
+      ],
+      [
+        "objects",
+        "candlestick"
+      ],
+      [
+        "objects",
+        "caracalla_bust"
+      ],
+      [
+        "objects",
+        "carved_column_capital"
+      ],
+      [
+        "objects",
+        "carved_cupboard_door"
+      ],
+      [
+        "objects",
+        "carved_game_piece"
+      ],
+      [
+        "objects",
+        "carved_pomegranate"
+      ],
+      [
+        "objects",
+        "ceramic_horn"
+      ],
+      [
+        "objects",
+        "ceramic_llama"
+      ],
+      [
+        "objects",
+        "ceremonial_drum"
+      ],
+      [
+        "objects",
+        "chair"
+      ],
+      [
+        "objects",
+        "cittern"
+      ],
+      [
+        "objects",
+        "clock_watch"
+      ],
+      [
+        "objects",
+        "column_base"
+      ],
+      [
+        "objects",
+        "cornet"
+      ],
+      [
+        "objects",
+        "covered_sugar_bowl"
+      ],
+      [
+        "objects",
+        "crossbow_brooch"
+      ],
+      [
+        "objects",
+        "crozier_head"
+      ],
+      [
+        "objects",
+        "double_kohl_flask"
+      ],
+      [
+        "objects",
+        "double_vase"
+      ],
+      [
+        "objects",
+        "dress_ornament"
+      ],
+      [
+        "objects",
+        "drums"
+      ],
+      [
+        "objects",
+        "eye_idol"
+      ],
+      [
+        "objects",
+        "faience_hippopotamus"
+      ],
+      [
+        "objects",
+        "falcon_inlay"
+      ],
+      [
+        "objects",
+        "ficus"
+      ],
+      [
+        "objects",
+        "figural_bracelet"
+      ],
+      [
+        "objects",
+        "funerary_mask"
+      ],
+      [
+        "objects",
+        "glass_perfume_bottle"
+      ],
+      [
+        "objects",
+        "gold_neck_ring"
+      ],
+      [
+        "objects",
+        "grand_piano"
+      ],
+      [
+        "objects",
+        "guitar"
+      ],
+      [
+        "objects",
+        "horse_head_armor"
+      ],
+      [
+        "objects",
+        "ibex"
+      ],
+      [
+        "objects",
+        "leaf_dish"
+      ],
+      [
+        "objects",
+        "lectern"
+      ],
+      [
+        "objects",
+        "lego"
+      ],
+      [
+        "objects",
+        "lidded_neck_amphora"
+      ],
+      [
+        "objects",
+        "lidded_teapot"
+      ],
+      [
+        "objects",
+        "lion_figure"
+      ],
+      [
+        "objects",
+        "lion_head_helmet"
+      ],
+      [
+        "objects",
+        "long_snouted_animal"
+      ],
+      [
+        "objects",
+        "marble_market_woman"
+      ],
+      [
+        "objects",
+        "materials"
+      ],
+      [
+        "objects",
+        "mic"
+      ],
+      [
+        "objects",
+        "mortar"
+      ],
+      [
+        "objects",
+        "octave_virginal"
+      ],
+      [
+        "objects",
+        "parade_shield"
+      ],
+      [
+        "objects",
+        "philosopher_lamp_stand"
+      ],
+      [
+        "objects",
+        "prayer_desk"
+      ],
+      [
+        "objects",
+        "priest_crown"
+      ],
+      [
+        "objects",
+        "processional_cross"
+      ],
+      [
+        "objects",
+        "queen_canopic_jar"
+      ],
+      [
+        "objects",
+        "ram_head_amulet"
+      ],
+      [
+        "objects",
+        "reclining_figure"
+      ],
+      [
+        "objects",
+        "reliquary_casket"
+      ],
+      [
+        "objects",
+        "resting_bovine"
+      ],
+      [
+        "objects",
+        "rooster"
+      ],
+      [
+        "objects",
+        "royal_stool"
+      ],
+      [
+        "objects",
+        "saint_george_and_dragon"
+      ],
+      [
+        "objects",
+        "samurai_armor"
+      ],
+      [
+        "objects",
+        "sauceboat"
+      ],
+      [
+        "objects",
+        "saung_gauk_harp"
+      ],
+      [
+        "objects",
+        "secretary_desk"
+      ],
+      [
+        "objects",
+        "ship"
+      ],
+      [
+        "objects",
+        "snuffbox"
+      ],
+      [
+        "objects",
+        "spindle_back_armchair"
+      ],
+      [
+        "objects",
+        "spinet_organ_clock"
+      ],
+      [
+        "objects",
+        "standard_finial"
+      ],
+      [
+        "objects",
+        "stone_ax_head"
+      ],
+      [
+        "objects",
+        "sutra_chest"
+      ],
+      [
+        "objects",
+        "swan_neck_bottle"
+      ],
+      [
+        "objects",
+        "terracotta_oil_lamp"
+      ],
+      [
+        "objects",
+        "victory_sculpture"
+      ],
+      [
+        "objects",
+        "wall_bracket"
+      ],
+      [
+        "objects",
+        "wine_jug"
+      ],
+      [
+        "objects",
+        "wooden_bench_chest"
+      ],
+      [
+        "objects",
+        "xantil_deity_censer"
+      ],
+      [
+        "objects",
+        "zoomorphic_headrest"
+      ],
+      [
+        "real_scenes",
+        "barn"
+      ],
+      [
+        "real_scenes",
+        "barrier_lined_avenue"
+      ],
+      [
+        "real_scenes",
+        "bicycle"
+      ],
+      [
+        "real_scenes",
+        "blue_highrise_lounge"
+      ],
+      [
+        "real_scenes",
+        "blue_library_reading_room"
+      ],
+      [
+        "real_scenes",
+        "bonsai"
+      ],
+      [
+        "real_scenes",
+        "brick_courtyard_steps"
+      ],
+      [
+        "real_scenes",
+        "brick_restaurant_storefront"
+      ],
+      [
+        "real_scenes",
+        "cafe_poster_alcove"
+      ],
+      [
+        "real_scenes",
+        "carpeted_gallery"
+      ],
+      [
+        "real_scenes",
+        "caterpillar_construction_site"
+      ],
+      [
+        "real_scenes",
+        "church"
+      ],
+      [
+        "real_scenes",
+        "circular_sofa_lobby"
+      ],
+      [
+        "real_scenes",
+        "colorful_exhibition_hall"
+      ],
+      [
+        "real_scenes",
+        "corner_market"
+      ],
+      [
+        "real_scenes",
+        "counter"
+      ],
+      [
+        "real_scenes",
+        "covered_glass_walkway"
+      ],
+      [
+        "real_scenes",
+        "curacao_reef"
+      ],
+      [
+        "real_scenes",
+        "dark_cinema_corridor"
+      ],
+      [
+        "real_scenes",
+        "downtown_roadworks"
+      ],
+      [
+        "real_scenes",
+        "elevated_road_crossing"
+      ],
+      [
+        "real_scenes",
+        "family_statue_garden"
+      ],
+      [
+        "real_scenes",
+        "fenced_construction_walkway"
+      ],
+      [
+        "real_scenes",
+        "fenced_service_alley"
+      ],
+      [
+        "real_scenes",
+        "fenced_sports_court"
+      ],
+      [
+        "real_scenes",
+        "flowers"
+      ],
+      [
+        "real_scenes",
+        "forest_pavilion_plaza"
+      ],
+      [
+        "real_scenes",
+        "francis_statue"
+      ],
+      [
+        "real_scenes",
+        "garden"
+      ],
+      [
+        "real_scenes",
+        "geometric_mural"
+      ],
+      [
+        "real_scenes",
+        "glass_dining_atrium"
+      ],
+      [
+        "real_scenes",
+        "glass_skybridge"
+      ],
+      [
+        "real_scenes",
+        "green_panel_elevator_lobby"
+      ],
+      [
+        "real_scenes",
+        "highrise_bookcase_study"
+      ],
+      [
+        "real_scenes",
+        "highrise_indoor_garden"
+      ],
+      [
+        "real_scenes",
+        "highrise_window_lobby"
+      ],
+      [
+        "real_scenes",
+        "hillside_park_road"
+      ],
+      [
+        "real_scenes",
+        "hillside_tree_and_stone_wall"
+      ],
+      [
+        "real_scenes",
+        "historic_main_street"
+      ],
+      [
+        "real_scenes",
+        "horse_statue"
+      ],
+      [
+        "real_scenes",
+        "industrial_pipework"
+      ],
+      [
+        "real_scenes",
+        "japanese_gardens_reef"
+      ],
+      [
+        "real_scenes",
+        "kiosk_counter"
+      ],
+      [
+        "real_scenes",
+        "lecture_theater"
+      ],
+      [
+        "real_scenes",
+        "lime_elevator_bank"
+      ],
+      [
+        "real_scenes",
+        "loading_dock"
+      ],
+      [
+        "real_scenes",
+        "m60_outdoor_display"
+      ],
+      [
+        "real_scenes",
+        "meetingroom"
+      ],
+      [
+        "real_scenes",
+        "metal_arch_installation"
+      ],
+      [
+        "real_scenes",
+        "mountain_lodge_lawn"
+      ],
+      [
+        "real_scenes",
+        "open_meadow"
+      ],
+      [
+        "real_scenes",
+        "open_park_drive"
+      ],
+      [
+        "real_scenes",
+        "orange_door_lounge"
+      ],
+      [
+        "real_scenes",
+        "outdoor_campus_terrace"
+      ],
+      [
+        "real_scenes",
+        "palace"
+      ],
+      [
+        "real_scenes",
+        "panama_reef"
+      ],
+      [
+        "real_scenes",
+        "panther_outdoor_display"
+      ],
+      [
+        "real_scenes",
+        "pedestrian_shopping_plaza"
+      ],
+      [
+        "real_scenes",
+        "plant_lined_office_hall"
+      ],
+      [
+        "real_scenes",
+        "playground"
+      ],
+      [
+        "real_scenes",
+        "recreation_room_foosball"
+      ],
+      [
+        "real_scenes",
+        "red_brick_campus_walk"
+      ],
+      [
+        "real_scenes",
+        "red_flower_border"
+      ],
+      [
+        "real_scenes",
+        "red_pump_room"
+      ],
+      [
+        "real_scenes",
+        "residential_street_garden"
+      ],
+      [
+        "real_scenes",
+        "riverside_boardwalk"
+      ],
+      [
+        "real_scenes",
+        "room"
+      ],
+      [
+        "real_scenes",
+        "school_bus_lane"
+      ],
+      [
+        "real_scenes",
+        "shaded_park_bench"
+      ],
+      [
+        "real_scenes",
+        "shuttered_shop_stairway"
+      ],
+      [
+        "real_scenes",
+        "spiral_stair_garden"
+      ],
+      [
+        "real_scenes",
+        "stump"
+      ],
+      [
+        "real_scenes",
+        "suburban_house"
+      ],
+      [
+        "real_scenes",
+        "suburban_intersection"
+      ],
+      [
+        "real_scenes",
+        "temple"
+      ],
+      [
+        "real_scenes",
+        "timber_footbridge"
+      ],
+      [
+        "real_scenes",
+        "tower_window_plant_corner"
+      ],
+      [
+        "real_scenes",
+        "traffic_light_crossing"
+      ],
+      [
+        "real_scenes",
+        "train"
+      ],
+      [
+        "real_scenes",
+        "tree_lined_parking_lot"
+      ],
+      [
+        "real_scenes",
+        "treehill"
+      ],
+      [
+        "real_scenes",
+        "truck"
+      ],
+      [
+        "real_scenes",
+        "urban_park_steps"
+      ],
+      [
+        "real_scenes",
+        "white_highrise_kitchen"
+      ],
+      [
+        "real_scenes",
+        "white_stoop_rowhouses"
+      ],
+      [
+        "real_scenes",
+        "wood_cabinet_room"
+      ],
+      [
+        "real_scenes",
+        "wooded_campus_courtyard"
+      ],
+      [
+        "real_scenes",
+        "woodland_curve"
+      ],
+      [
+        "real_scenes",
+        "wrought_iron_garden_gate"
+      ],
+      [
+        "real_scenes",
+        "yellow_panel_concourse"
+      ]
+    ],
+    "missing": {
+      "blue_library_reading_room": [
+        "3DGS",
+        "GPS"
+      ],
+      "brick_restaurant_storefront": [
+        "3DGS",
+        "GPS"
+      ],
+      "fenced_sports_court": [
+        "3DGS",
+        "GPS"
+      ],
+      "highrise_indoor_garden": [
+        "3DGS",
+        "GPS"
+      ],
+      "m60_outdoor_display": [
+        "3DGS",
+        "GPS"
+      ],
+      "mountain_lodge_lawn": [
+        "3DGS",
+        "GPS"
+      ],
+      "palace": [
+        "3DGS",
+        "GPS"
+      ],
+      "recreation_room_foosball": [
+        "3DGS",
+        "GPS"
+      ],
+      "shuttered_shop_stairway": [
+        "3DGS",
+        "GPS"
+      ],
+      "woodland_curve": [
+        "3DGS",
+        "GPS"
+      ]
+    }
+  },
+  "sampling": {
+    "n": 65,
+    "old_cases": [
+      "stump",
+      "counter",
+      "bonsai",
+      "treehill",
+      "room"
+    ],
+    "extension_cases": [
+      "industrial_pipework",
+      "brick_courtyard_steps",
+      "riverside_boardwalk",
+      "traffic_light_crossing",
+      "fenced_service_alley",
+      "orange_door_lounge",
+      "lime_elevator_bank",
+      "barrier_lined_avenue",
+      "carpeted_gallery",
+      "wood_cabinet_room",
+      "corner_market",
+      "dark_cinema_corridor",
+      "kiosk_counter",
+      "timber_footbridge",
+      "lecture_theater",
+      "circular_sofa_lobby",
+      "suburban_house",
+      "white_stoop_rowhouses",
+      "loading_dock",
+      "open_meadow",
+      "elevated_road_crossing",
+      "covered_glass_walkway",
+      "historic_main_street",
+      "school_bus_lane",
+      "geometric_mural",
+      "metal_arch_installation",
+      "red_flower_border",
+      "spiral_stair_garden",
+      "red_pump_room",
+      "colorful_exhibition_hall",
+      "amber_fibula",
+      "octave_virginal",
+      "antonius_violin",
+      "guitar",
+      "spinet_organ_clock",
+      "ceramic_horn",
+      "lidded_neck_amphora",
+      "glass_perfume_bottle",
+      "covered_sugar_bowl",
+      "bird_rim_beaker",
+      "wine_jug",
+      "xantil_deity_censer",
+      "eye_idol",
+      "standard_finial",
+      "philosopher_lamp_stand",
+      "dress_ornament",
+      "carved_pomegranate",
+      "queen_canopic_jar",
+      "marble_market_woman",
+      "reclining_figure",
+      "rooster",
+      "ceramic_llama",
+      "resting_bovine",
+      "long_snouted_animal",
+      "ibex",
+      "lion_figure",
+      "column_base",
+      "prayer_desk",
+      "sutra_chest",
+      "saint_george_and_dragon"
+    ],
+    "all_available": {
+      "S1": {
+        "psnr_at_16": 37.84528773206865,
+        "psnr_at_64": 42.318152788661145,
+        "ssim_at_64": 0.961122143764995,
+        "lpips_at_64": 0.27677940080006025,
+        "flip_at_64": 0.03279355219565332,
+        "crop_rmse_at_64": 0.01190014380654939
+      },
+      "S2": {
+        "psnr_at_16": 38.914489705799696,
+        "psnr_at_64": 44.171197727930725,
+        "ssim_at_64": 0.9635625794994441,
+        "lpips_at_64": 0.27704297395852895,
+        "flip_at_64": 0.02644822335658738,
+        "crop_rmse_at_64": 0.009894081432799748
+      },
+      "S3": {
+        "psnr_at_16": 39.103655797244414,
+        "psnr_at_64": 44.43672057954673,
+        "ssim_at_64": 0.9642697183580468,
+        "lpips_at_64": 0.2763754773908892,
+        "flip_at_64": 0.024493161329410526,
+        "crop_rmse_at_64": 0.009544814471415143
+      },
+      "S4": {
+        "psnr_at_16": 39.089819559164305,
+        "psnr_at_64": 44.462973698173045,
+        "ssim_at_64": 0.9605796147230118,
+        "lpips_at_64": 0.30871939626641764,
+        "flip_at_64": 0.026605848665150186,
+        "crop_rmse_at_64": 0.009520859832049405
+      }
+    },
+    "extension": {
+      "S1": {
+        "psnr_at_16": 38.379418739128695,
+        "psnr_at_64": 42.76870617630582,
+        "ssim_at_64": 0.9642335879263032,
+        "lpips_at_64": 0.2662863969880467,
+        "flip_at_64": 0.030748146809896248,
+        "crop_rmse_at_64": 0.011776040848061877
+      },
+      "S2": {
+        "psnr_at_16": 39.313968271071936,
+        "psnr_at_64": 44.567640333892776,
+        "ssim_at_64": 0.96592120116911,
+        "lpips_at_64": 0.2671739392810398,
+        "flip_at_64": 0.025141378187281252,
+        "crop_rmse_at_64": 0.009826970053489512
+      },
+      "S3": {
+        "psnr_at_16": 39.48731422028206,
+        "psnr_at_64": 44.79475850126698,
+        "ssim_at_64": 0.9664259195679886,
+        "lpips_at_64": 0.26667313107237633,
+        "flip_at_64": 0.02350496422947833,
+        "crop_rmse_at_64": 0.009510364615744707
+      },
+      "S4": {
+        "psnr_at_16": 39.50093645216312,
+        "psnr_at_64": 44.86269022907978,
+        "ssim_at_64": 0.9632883228154603,
+        "lpips_at_64": 0.2952904010053586,
+        "flip_at_64": 0.025459797359157904,
+        "crop_rmse_at_64": 0.009454520780554521
+      }
+    },
+    "real_scenes": {
+      "S1": {
+        "psnr_at_16": 32.3138820202871,
+        "psnr_at_64": 37.347751080049505,
+        "ssim_at_64": 0.9306817448922343,
+        "lpips_at_64": 0.48941541560112484,
+        "flip_at_64": 0.05501996119107519,
+        "crop_rmse_at_64": 0.016306350135475715
+      },
+      "S2": {
+        "psnr_at_16": 34.12856676752871,
+        "psnr_at_64": 39.06923301569866,
+        "ssim_at_64": 0.9350871568782556,
+        "lpips_at_64": 0.48808578167642863,
+        "flip_at_64": 0.044194205477833745,
+        "crop_rmse_at_64": 0.013380709799982845
+      },
+      "S3": {
+        "psnr_at_16": 34.34459225664416,
+        "psnr_at_64": 39.50113951242053,
+        "ssim_at_64": 0.9363775401836142,
+        "lpips_at_64": 0.4870294803664798,
+        "flip_at_64": 0.04059026376713836,
+        "crop_rmse_at_64": 0.01274592448059492
+      },
+      "S4": {
+        "psnr_at_16": 34.18819090120884,
+        "psnr_at_64": 39.14888196771614,
+        "ssim_at_64": 0.9306247572502334,
+        "lpips_at_64": 0.51797118414016,
+        "flip_at_64": 0.044554012697485705,
+        "crop_rmse_at_64": 0.013010255546500623
+      }
+    },
+    "objects": {
+      "S1": {
+        "psnr_at_16": 44.29859439581378,
+        "psnr_at_64": 48.1169547820414,
+        "ssim_at_64": 0.9966359424498827,
+        "lpips_at_64": 0.028704050198818245,
+        "flip_at_64": 0.006862741700994472,
+        "crop_rmse_at_64": 0.006759569756135344
+      },
+      "S2": {
+        "psnr_at_16": 44.49806646711585,
+        "psnr_at_64": 50.123489892201476,
+        "ssim_at_64": 0.9967839058908308,
+        "lpips_at_64": 0.03082636495431264,
+        "flip_at_64": 0.005744577548466623,
+        "crop_rmse_at_64": 0.005826348337752801
+      },
+      "S3": {
+        "psnr_at_16": 44.65589659461137,
+        "psnr_at_64": 50.19489849119396,
+        "ssim_at_64": 0.9968105928948847,
+        "lpips_at_64": 0.030612473919366796,
+        "flip_at_64": 0.005713208485394717,
+        "crop_rmse_at_64": 0.005810186127372071
+      },
+      "S4": {
+        "psnr_at_16": 44.808386326779015,
+        "psnr_at_64": 50.6627473837061,
+        "ssim_at_64": 0.9955269484412533,
+        "lpips_at_64": 0.06459231041371823,
+        "flip_at_64": 0.005666323960758746,
+        "crop_rmse_at_64": 0.00544989816518965
+      }
+    }
+  },
+  "gpu": {
+    "binary_sha256": "cea5af6746541220e9bc6ec0b274fcaf2dcde20b6f1ae7869d3521ab0fb7f040",
+    "old_cases": [
+      "drjohnson",
+      "playroom",
+      "auditorium",
+      "courthouse",
+      "lighthouse"
+    ],
+    "extension_cases": [
+      "amber_fibula",
+      "antonius_violin",
+      "barrier_lined_avenue",
+      "bird_rim_beaker",
+      "brick_courtyard_steps",
+      "carpeted_gallery",
+      "carved_pomegranate",
+      "ceramic_horn",
+      "ceramic_llama",
+      "circular_sofa_lobby",
+      "colorful_exhibition_hall",
+      "column_base",
+      "corner_market",
+      "covered_glass_walkway",
+      "covered_sugar_bowl",
+      "dark_cinema_corridor",
+      "dress_ornament",
+      "elevated_road_crossing",
+      "eye_idol",
+      "fenced_service_alley",
+      "geometric_mural",
+      "glass_perfume_bottle",
+      "guitar",
+      "historic_main_street",
+      "ibex",
+      "industrial_pipework",
+      "kiosk_counter",
+      "lecture_theater",
+      "lidded_neck_amphora",
+      "lime_elevator_bank",
+      "lion_figure",
+      "loading_dock",
+      "long_snouted_animal",
+      "marble_market_woman",
+      "metal_arch_installation",
+      "octave_virginal",
+      "open_meadow",
+      "orange_door_lounge",
+      "philosopher_lamp_stand",
+      "prayer_desk",
+      "queen_canopic_jar",
+      "reclining_figure",
+      "red_flower_border",
+      "red_pump_room",
+      "resting_bovine",
+      "riverside_boardwalk",
+      "rooster",
+      "saint_george_and_dragon",
+      "school_bus_lane",
+      "spinet_organ_clock",
+      "spiral_stair_garden",
+      "standard_finial",
+      "suburban_house",
+      "sutra_chest",
+      "timber_footbridge",
+      "traffic_light_crossing",
+      "white_stoop_rowhouses",
+      "wine_jug",
+      "wood_cabinet_room",
+      "xantil_deity_censer"
+    ],
+    "all_available": {
+      "G0": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 52,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 13312
+        },
+        "cases": 65,
+        "views": 135,
+        "mean_differing_pixels": 0,
+        "mean_view_max": 0,
+        "byte_match_rate": 1,
+        "differing_pixels_total": 0,
+        "global_max_absolute_pixel_difference": 0
+      },
+      "G1": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 528,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 61,
+          "local_bytes_per_thread": 240,
+          "static_shared_bytes_per_block": 15360
+        },
+        "cases": 65,
+        "views": 135,
+        "mean_differing_pixels": 1377.1897435897436,
+        "mean_view_max": 0.000010448847061548478,
+        "byte_match_rate": 0.9333333333333333,
+        "differing_pixels_total": 268552,
+        "global_max_absolute_pixel_difference": 0.0007352828979492188
+      },
+      "G2": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 51,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 13312
+        },
+        "cases": 65,
+        "views": 135,
+        "mean_differing_pixels": 0,
+        "mean_view_max": 0,
+        "byte_match_rate": 1,
+        "differing_pixels_total": 0,
+        "global_max_absolute_pixel_difference": 0
+      },
+      "G3": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 46,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "cases": 65,
+        "views": 135,
+        "mean_differing_pixels": 0,
+        "mean_view_max": 0,
+        "byte_match_rate": 1,
+        "differing_pixels_total": 0,
+        "global_max_absolute_pixel_difference": 0
+      }
+    },
+    "extension": {
+      "G0": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 52,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 13312
+        },
+        "cases": 60,
+        "views": 120,
+        "mean_differing_pixels": 0,
+        "mean_view_max": 0,
+        "byte_match_rate": 1,
+        "differing_pixels_total": 0,
+        "global_max_absolute_pixel_difference": 0,
+        "mean_of_view_median_gpu_ms": 45.94569428629345
+      },
+      "G1": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 528,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 61,
+          "local_bytes_per_thread": 240,
+          "static_shared_bytes_per_block": 15360
+        },
+        "cases": 60,
+        "views": 120,
+        "mean_differing_pixels": 1491.8166666666668,
+        "mean_view_max": 0.000011149048805236817,
+        "byte_match_rate": 0.9388888888888889,
+        "differing_pixels_total": 268527,
+        "global_max_absolute_pixel_difference": 0.0007352828979492188,
+        "mean_of_view_median_gpu_ms": 84.1626128408644
+      },
+      "G2": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 51,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 13312
+        },
+        "cases": 60,
+        "views": 120,
+        "mean_differing_pixels": 0,
+        "mean_view_max": 0,
+        "byte_match_rate": 1,
+        "differing_pixels_total": 0,
+        "global_max_absolute_pixel_difference": 0,
+        "mean_of_view_median_gpu_ms": 65.2118579003546
+      },
+      "G3": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 46,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "cases": 60,
+        "views": 120,
+        "mean_differing_pixels": 0,
+        "mean_view_max": 0,
+        "byte_match_rate": 1,
+        "differing_pixels_total": 0,
+        "global_max_absolute_pixel_difference": 0,
+        "mean_of_view_median_gpu_ms": 54.56184676885605
+      }
+    },
+    "real_scenes": {
+      "G0": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 52,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 13312
+        },
+        "cases": 35,
+        "views": 105,
+        "mean_differing_pixels": 0,
+        "mean_view_max": 0,
+        "byte_match_rate": 1,
+        "differing_pixels_total": 0,
+        "global_max_absolute_pixel_difference": 0
+      },
+      "G1": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 528,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 61,
+          "local_bytes_per_thread": 240,
+          "static_shared_bytes_per_block": 15360
+        },
+        "cases": 35,
+        "views": 105,
+        "mean_differing_pixels": 2557.6380952380955,
+        "mean_view_max": 0.000019405001685732887,
+        "byte_match_rate": 0.8761904761904762,
+        "differing_pixels_total": 268552,
+        "global_max_absolute_pixel_difference": 0.0007352828979492188
+      },
+      "G2": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 51,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 13312
+        },
+        "cases": 35,
+        "views": 105,
+        "mean_differing_pixels": 0,
+        "mean_view_max": 0,
+        "byte_match_rate": 1,
+        "differing_pixels_total": 0,
+        "global_max_absolute_pixel_difference": 0
+      },
+      "G3": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 46,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "cases": 35,
+        "views": 105,
+        "mean_differing_pixels": 0,
+        "mean_view_max": 0,
+        "byte_match_rate": 1,
+        "differing_pixels_total": 0,
+        "global_max_absolute_pixel_difference": 0
+      }
+    },
+    "objects": {
+      "G0": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 52,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 13312
+        },
+        "cases": 30,
+        "views": 30,
+        "mean_differing_pixels": 0,
+        "mean_view_max": 0,
+        "byte_match_rate": 1,
+        "differing_pixels_total": 0,
+        "global_max_absolute_pixel_difference": 0,
+        "mean_of_view_median_gpu_ms": 5.196232517560323
+      },
+      "G1": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 528,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 61,
+          "local_bytes_per_thread": 240,
+          "static_shared_bytes_per_block": 15360
+        },
+        "cases": 30,
+        "views": 30,
+        "mean_differing_pixels": 0,
+        "mean_view_max": 0,
+        "byte_match_rate": 1,
+        "differing_pixels_total": 0,
+        "global_max_absolute_pixel_difference": 0,
+        "mean_of_view_median_gpu_ms": 8.487964820861816
+      },
+      "G2": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 51,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 13312
+        },
+        "cases": 30,
+        "views": 30,
+        "mean_differing_pixels": 0,
+        "mean_view_max": 0,
+        "byte_match_rate": 1,
+        "differing_pixels_total": 0,
+        "global_max_absolute_pixel_difference": 0,
+        "mean_of_view_median_gpu_ms": 7.254450138409933
+      },
+      "G3": {
+        "preprocess": {
+          "registers_per_thread": 40,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "splat": {
+          "registers_per_thread": 46,
+          "local_bytes_per_thread": 64,
+          "static_shared_bytes_per_block": 0
+        },
+        "cases": 30,
+        "views": 30,
+        "mean_differing_pixels": 0,
+        "mean_view_max": 0,
+        "byte_match_rate": 1,
+        "differing_pixels_total": 0,
+        "global_max_absolute_pixel_difference": 0,
+        "mean_of_view_median_gpu_ms": 6.199301346143087
+      }
+    }
+  }
+}

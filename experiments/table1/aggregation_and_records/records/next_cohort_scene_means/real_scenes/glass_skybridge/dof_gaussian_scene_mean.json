@@ -1,0 +1,12 @@
+{
+  "scene": "glass_skybridge",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 36.52380909189309,
+    "ssim": 0.9851314367636613,
+    "lpips": 0.08632412801186244,
+    "flip": 0.06341126312812169
+  }
+}

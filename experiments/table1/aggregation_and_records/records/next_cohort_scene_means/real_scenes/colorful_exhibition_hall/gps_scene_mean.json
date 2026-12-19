@@ -1,0 +1,17 @@
+{
+  "scene": "colorful_exhibition_hall",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 30.559700504514325,
+    "ssim": 0.8764211953553733,
+    "lpips": 0.5443388687239753,
+    "flip": 0.1009636479947302
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

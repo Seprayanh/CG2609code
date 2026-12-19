@@ -1,0 +1,785 @@
+[
+  {
+    "kind": "objects",
+    "name": "antique_table",
+    "display_name": "Table",
+    "group": 4,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 15,
+        "anchor_uv": [
+          0.526,
+          0.474
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.337,
+      0.2849,
+      0.7151,
+      0.663
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "bass_viol",
+    "display_name": "Bass Viol",
+    "group": 4,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 4,
+        "anchor_uv": [
+          0.4948,
+          0.4844
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.261,
+      0.2506,
+      0.7285,
+      0.7181
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "bell_krater",
+    "display_name": "Bell krater",
+    "group": 4,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 11,
+        "anchor_uv": [
+          0.5052,
+          0.4844
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3196,
+      0.2988,
+      0.6908,
+      0.67
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "burghley_ewer",
+    "display_name": "Ewer from Burghley House, Lincolnshire",
+    "group": 4,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 2,
+        "anchor_uv": [
+          0.5052,
+          0.526
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.2852,
+      0.306,
+      0.7252,
+      0.746
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "caldron",
+    "display_name": "Caldron",
+    "group": 4,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 8,
+        "anchor_uv": [
+          0.4948,
+          0.4844
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3298,
+      0.3194,
+      0.6598,
+      0.6494
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "camellia_incense_box",
+    "display_name": "Camellia incense box",
+    "group": 4,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 12,
+        "anchor_uv": [
+          0.5156,
+          0.526
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3231,
+      0.3335,
+      0.7081,
+      0.7185
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "carved_column_capital",
+    "display_name": "Capital",
+    "group": 4,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 15,
+        "anchor_uv": [
+          0.5052,
+          0.4948
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3265,
+      0.316,
+      0.684,
+      0.6735
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "carved_cupboard_door",
+    "display_name": "Door from a cupboard",
+    "group": 5,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 5,
+        "anchor_uv": [
+          0.4635,
+          0.5156
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.271,
+      0.3231,
+      0.656,
+      0.7081
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "ceremonial_drum",
+    "display_name": "Drum with Head",
+    "group": 5,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 5,
+        "anchor_uv": [
+          0.4948,
+          0.526
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.2954,
+      0.3267,
+      0.6942,
+      0.7254
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "cittern",
+    "display_name": "Cittern",
+    "group": 5,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 2,
+        "anchor_uv": [
+          0.5052,
+          0.5156
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3024,
+      0.3128,
+      0.708,
+      0.7184
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "crozier_head",
+    "display_name": "Crozier Head with Double Volute",
+    "group": 5,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.5156,
+          0.4635
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3369,
+      0.2848,
+      0.6944,
+      0.6423
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "double_vase",
+    "display_name": "Double vase",
+    "group": 5,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.4948,
+          0.526
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.2851,
+      0.3164,
+      0.7045,
+      0.7357
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "falcon_inlay",
+    "display_name": "Falcon inlay",
+    "group": 5,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.5156,
+          0.5052
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3162,
+      0.3058,
+      0.715,
+      0.7046
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "figural_bracelet",
+    "display_name": "Figural bracelet",
+    "group": 5,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 15,
+        "anchor_uv": [
+          0.5156,
+          0.5156
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3438,
+      0.3438,
+      0.6875,
+      0.6875
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "gold_neck_ring",
+    "display_name": "Gold Neck Ring",
+    "group": 6,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 5,
+        "anchor_uv": [
+          0.3281,
+          0.3177
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.1322,
+      0.1218,
+      0.5241,
+      0.5136
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "lectern",
+    "display_name": "Lectern (with revised old parts)",
+    "group": 6,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 12,
+        "anchor_uv": [
+          0.4948,
+          0.4635
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.2576,
+      0.2264,
+      0.732,
+      0.7007
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "lion_head_helmet",
+    "display_name": "Sallet in the Shape of a Lion's Head",
+    "group": 6,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 7,
+        "anchor_uv": [
+          0.5156,
+          0.5365
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3266,
+      0.3474,
+      0.7047,
+      0.7255
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "parade_shield",
+    "display_name": "Parade shield",
+    "group": 6,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.5052,
+          0.4948
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3265,
+      0.316,
+      0.684,
+      0.6735
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "priest_crown",
+    "display_name": "Vajracharya Priest's Crown",
+    "group": 6,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 1,
+        "anchor_uv": [
+          0.5052,
+          0.5573
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3265,
+      0.3785,
+      0.684,
+      0.736
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "ram_head_amulet",
+    "display_name": "Ram's-head  Amulet",
+    "group": 6,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 1,
+        "anchor_uv": [
+          0.4948,
+          0.5365
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3332,
+      0.3749,
+      0.6564,
+      0.698
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "royal_stool",
+    "display_name": "Lupona (royal seat)",
+    "group": 6,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 13,
+        "anchor_uv": [
+          0.4948,
+          0.4948
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.2576,
+      0.2576,
+      0.732,
+      0.732
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "sauceboat",
+    "display_name": "Sauceboat",
+    "group": 7,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 15,
+        "anchor_uv": [
+          0.5573,
+          0.5469
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.4129,
+      0.4025,
+      0.7017,
+      0.6913
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "snuffbox",
+    "display_name": "Snuffbox",
+    "group": 7,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 9,
+        "anchor_uv": [
+          0.4948,
+          0.5469
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.2748,
+      0.3269,
+      0.7148,
+      0.7669
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "swan_neck_bottle",
+    "display_name": "Swan-Neck Glass Bottle",
+    "group": 7,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 3,
+        "anchor_uv": [
+          0.5052,
+          0.6615
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.2602,
+      0.4165,
+      0.7502,
+      0.9065
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "terracotta_oil_lamp",
+    "display_name": "Terracotta oil lamp",
+    "group": 7,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.4844,
+          0.5052
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.2816,
+      0.3024,
+      0.6872,
+      0.708
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "victory_sculpture",
+    "display_name": "Victory",
+    "group": 7,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 12,
+        "anchor_uv": [
+          0.5052,
+          0.5052
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3058,
+      0.3058,
+      0.7046,
+      0.7046
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "wall_bracket",
+    "display_name": "Wall bracket",
+    "group": 7,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 3,
+        "anchor_uv": [
+          0.5156,
+          0.5156
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3197,
+      0.3197,
+      0.7116,
+      0.7116
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "wooden_bench_chest",
+    "display_name": "Bench or Chest",
+    "group": 7,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 7,
+        "anchor_uv": [
+          0.5365,
+          0.526
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3233,
+      0.3129,
+      0.7496,
+      0.7392
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "zoomorphic_headrest",
+    "display_name": "Headrest: Zoomorphic Heads",
+    "group": 8,
+    "method_count": 5,
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      {
+        "camera_index": 3,
+        "anchor_uv": [
+          0.5156,
+          0.5156
+        ]
+      }
+    ],
+    "crop_fraction": [
+      0.3334,
+      0.3334,
+      0.6978,
+      0.6978
+    ]
+  }
+]

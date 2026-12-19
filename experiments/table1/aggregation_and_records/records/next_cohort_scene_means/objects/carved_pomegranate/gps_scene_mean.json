@@ -1,0 +1,15 @@
+{
+  "scene": "carved_pomegranate",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 43.03064464535297,
+    "ssim": 0.9938256509799984,
+    "lpips": 0.025748765096068382,
+    "flip": 0.0076646204106509686
+  },
+  "seeds": [
+    17
+  ]
+}

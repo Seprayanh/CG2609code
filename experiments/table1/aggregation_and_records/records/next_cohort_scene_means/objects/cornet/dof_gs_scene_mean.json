@@ -1,0 +1,12 @@
+{
+  "scene": "cornet",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 41.9980781568683,
+    "ssim": 0.9964430310655256,
+    "lpips": 0.008712755516171455,
+    "flip": 0.011492369696497917
+  }
+}

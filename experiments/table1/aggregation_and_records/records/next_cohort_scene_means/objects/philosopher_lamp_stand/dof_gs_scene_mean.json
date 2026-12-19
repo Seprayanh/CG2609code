@@ -1,0 +1,12 @@
+{
+  "scene": "philosopher_lamp_stand",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 46.8019989555078,
+    "ssim": 0.9983092839434677,
+    "lpips": 0.0037315331865102053,
+    "flip": 0.0065432097762823105
+  }
+}

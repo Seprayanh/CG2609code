@@ -1,0 +1,12 @@
+{
+  "scene": "panama_reef",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 23.391637623668203,
+    "ssim": 0.8513225152120686,
+    "lpips": 0.3026544650395711,
+    "flip": 0.1764960139989853
+  }
+}

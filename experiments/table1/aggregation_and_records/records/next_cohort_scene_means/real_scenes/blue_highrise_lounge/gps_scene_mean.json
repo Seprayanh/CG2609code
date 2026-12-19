@@ -1,0 +1,17 @@
+{
+  "scene": "blue_highrise_lounge",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 29.543845002540444,
+    "ssim": 0.9022386365513643,
+    "lpips": 0.4705621666378445,
+    "flip": 0.09964136862092549
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

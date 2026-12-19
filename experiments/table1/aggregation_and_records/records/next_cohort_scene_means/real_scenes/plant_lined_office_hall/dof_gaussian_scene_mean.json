@@ -1,0 +1,12 @@
+{
+  "scene": "plant_lined_office_hall",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 40.6910402802313,
+    "ssim": 0.9943127006613752,
+    "lpips": 0.042858666429917015,
+    "flip": 0.027004975825548172
+  }
+}

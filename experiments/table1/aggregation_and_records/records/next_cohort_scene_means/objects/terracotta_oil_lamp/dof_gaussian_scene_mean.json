@@ -1,0 +1,12 @@
+{
+  "scene": "terracotta_oil_lamp",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 29.10980499374631,
+    "ssim": 0.9872463371526754,
+    "lpips": 0.01736510545015335,
+    "flip": 0.019840192049741745
+  }
+}

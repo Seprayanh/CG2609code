@@ -1,0 +1,12 @@
+{
+  "scene": "fenced_sports_court",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 30.68245105925476,
+    "ssim": 0.9565883404944729,
+    "lpips": 0.18409514427185059,
+    "flip": 0.08974750091632207
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "wrought_iron_garden_gate",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 23.849163364468836,
+    "ssim": 0.6804652480362029,
+    "lpips": 0.4671976566314697,
+    "flip": 0.18971102933088937
+  }
+}

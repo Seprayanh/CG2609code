@@ -1,0 +1,17 @@
+{
+  "scene": "yellow_panel_concourse",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 38.65533509903156,
+    "ssim": 0.9775138480342889,
+    "lpips": 0.39842239684528774,
+    "flip": 0.05782468865315119
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

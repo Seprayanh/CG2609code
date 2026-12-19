@@ -1,0 +1,12 @@
+{
+  "scene": "carpeted_gallery",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 40.250356688251856,
+    "ssim": 0.9953968513770691,
+    "lpips": 0.02297786343842745,
+    "flip": 0.026667632162570953
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "plant_lined_office_hall",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 30.222565150148125,
+    "ssim": 0.92773681715635,
+    "lpips": 0.21766595542430878,
+    "flip": 0.06568619484702747
+  }
+}

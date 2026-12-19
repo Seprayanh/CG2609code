@@ -1,0 +1,12 @@
+{
+  "scene": "bass_viol",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 43.32748882610288,
+    "ssim": 0.9985731947070541,
+    "lpips": 0.0028395396657288074,
+    "flip": 0.005167701281607151
+  }
+}

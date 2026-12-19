@@ -1,0 +1,12 @@
+{
+  "scene": "blue_highrise_lounge",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 29.894475007162356,
+    "ssim": 0.9294914985182409,
+    "lpips": 0.2355855107307434,
+    "flip": 0.07597733040650685
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "scene": "double_kohl_flask",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 51.1889409691458,
+    "ssim": 0.9975473026374949,
+    "lpips": 0.027001922950148582,
+    "flip": 0.006052588578313589
+  },
+  "seeds": [
+    17
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "historic_main_street",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 28.648310040088845,
+    "ssim": 0.8834828275058604,
+    "lpips": 0.22252592941125235,
+    "flip": 0.10636618236700694
+  }
+}

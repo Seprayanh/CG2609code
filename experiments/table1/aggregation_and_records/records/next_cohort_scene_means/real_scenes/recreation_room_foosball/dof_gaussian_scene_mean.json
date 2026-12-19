@@ -1,0 +1,12 @@
+{
+  "scene": "recreation_room_foosball",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 35.14357351120843,
+    "ssim": 0.9889786233535145,
+    "lpips": 0.06067096690336863,
+    "flip": 0.051178536067406334
+  }
+}

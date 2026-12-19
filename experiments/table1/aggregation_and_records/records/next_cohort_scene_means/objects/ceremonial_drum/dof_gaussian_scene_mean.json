@@ -1,0 +1,12 @@
+{
+  "scene": "ceremonial_drum",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 33.46040326585837,
+    "ssim": 0.9933825432725887,
+    "lpips": 0.00774820800870657,
+    "flip": 0.01169515959918499
+  }
+}

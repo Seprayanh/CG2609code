@@ -1,0 +1,17 @@
+{
+  "scene": "suburban_intersection",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 24.765568553014724,
+    "ssim": 0.7216808181161157,
+    "lpips": 0.5342942012680901,
+    "flip": 0.17224084006415474
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

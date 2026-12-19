@@ -1,0 +1,12 @@
+{
+  "scene": "pedestrian_shopping_plaza",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 27.71388819910068,
+    "ssim": 0.8866605338734129,
+    "lpips": 0.301287442445755,
+    "flip": 0.09343628336985906
+  }
+}

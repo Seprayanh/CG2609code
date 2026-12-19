@@ -1,0 +1,15 @@
+{
+  "scene": "figural_bracelet",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 45.73676511459218,
+    "ssim": 0.9945214395029045,
+    "lpips": 0.04483162611722946,
+    "flip": 0.0067451088689267635
+  },
+  "seeds": [
+    17
+  ]
+}

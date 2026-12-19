@@ -1,0 +1,12 @@
+{
+  "scene": "gold_neck_ring",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 29.7108708112895,
+    "ssim": 0.9909392052445067,
+    "lpips": 0.012829767540097237,
+    "flip": 0.021564342081546783
+  }
+}

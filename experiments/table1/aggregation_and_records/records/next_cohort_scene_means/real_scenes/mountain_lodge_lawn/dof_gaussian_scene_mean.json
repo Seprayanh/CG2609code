@@ -1,0 +1,12 @@
+{
+  "scene": "mountain_lodge_lawn",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 32.693080095196436,
+    "ssim": 0.9689825112209772,
+    "lpips": 0.1680316428343455,
+    "flip": 0.081816120694081
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "woodland_curve",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 22.553831131571602,
+    "ssim": 0.9219466860126324,
+    "lpips": 0.24395785232385,
+    "flip": 0.22236563762029013
+  }
+}

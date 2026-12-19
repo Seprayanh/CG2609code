@@ -1,0 +1,12 @@
+{
+  "scene": "barrier_lined_avenue",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 26.99524288328612,
+    "ssim": 0.8197832563818416,
+    "lpips": 0.36442280809084576,
+    "flip": 0.1333997199932734
+  }
+}

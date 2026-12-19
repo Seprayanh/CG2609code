@@ -1,0 +1,12 @@
+{
+  "scene": "woodland_curve",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 36.48900201648755,
+    "ssim": 0.9874888483867034,
+    "lpips": 0.09985116372505824,
+    "flip": 0.06257851297656696
+  }
+}

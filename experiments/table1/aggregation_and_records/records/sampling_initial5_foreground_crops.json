@@ -1,0 +1,96 @@
+{
+  "selection": "Foreground-region centers visually picked from the pre-existing scene references. Each rectangle spans 30 percent of the scene width and height and is shared by all modes, frame counts and seeds for that camera.",
+  "coordinates": "x0, y0, x1, y1 in pixels, half-open",
+  "crops": {
+    "stump_c019_dof16": [
+      806,
+      509,
+      1382,
+      891
+    ],
+    "stump_c026_dof16": [
+      634,
+      611,
+      1210,
+      993
+    ],
+    "stump_c097_dof16": [
+      710,
+      815,
+      1286,
+      1197
+    ],
+    "counter_c062_dof16": [
+      672,
+      742,
+      1248,
+      1126
+    ],
+    "counter_c150_dof16": [
+      806,
+      538,
+      1382,
+      922
+    ],
+    "counter_c100_dof16": [
+      672,
+      730,
+      1248,
+      1114
+    ],
+    "bonsai_c183_dof16": [
+      710,
+      499,
+      1286,
+      883
+    ],
+    "bonsai_c000_dof16": [
+      768,
+      448,
+      1344,
+      832
+    ],
+    "bonsai_c107_dof16": [
+      634,
+      474,
+      1210,
+      858
+    ],
+    "treehill_c036_dof16": [
+      672,
+      769,
+      1248,
+      1147
+    ],
+    "treehill_c014_dof16": [
+      672,
+      567,
+      1248,
+      945
+    ],
+    "treehill_c088_dof16": [
+      710,
+      630,
+      1286,
+      1008
+    ],
+    "room_c261_dof16": [
+      192,
+      639,
+      768,
+      1023
+    ],
+    "room_c195_dof16": [
+      1267,
+      729,
+      1843,
+      1113
+    ],
+    "room_c000_dof16": [
+      250,
+      703,
+      826,
+      1087
+    ]
+  }
+}

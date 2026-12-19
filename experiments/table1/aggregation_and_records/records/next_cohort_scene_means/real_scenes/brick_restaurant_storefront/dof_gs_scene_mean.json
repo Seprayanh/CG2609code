@@ -1,0 +1,12 @@
+{
+  "scene": "brick_restaurant_storefront",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 21.69430060638985,
+    "ssim": 0.8919163344685704,
+    "lpips": 0.2593938211599986,
+    "flip": 0.21794373790423074
+  }
+}

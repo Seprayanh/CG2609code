@@ -1,0 +1,12 @@
+{
+  "scene": "bird_rim_beaker",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 37.57766851683006,
+    "ssim": 0.9943247354694694,
+    "lpips": 0.01594686135649681,
+    "flip": 0.01190822385251522
+  }
+}

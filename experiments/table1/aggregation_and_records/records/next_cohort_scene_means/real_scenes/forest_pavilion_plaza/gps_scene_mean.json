@@ -1,0 +1,17 @@
+{
+  "scene": "forest_pavilion_plaza",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 25.056044632812338,
+    "ssim": 0.7348886120760983,
+    "lpips": 0.5706406235694885,
+    "flip": 0.16655743618806204
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

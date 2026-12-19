@@ -1,0 +1,15 @@
+{
+  "scene": "philosopher_lamp_stand",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 49.56208277504693,
+    "ssim": 0.9980716750823628,
+    "lpips": 0.020068686455488205,
+    "flip": 0.004939459729939699
+  },
+  "seeds": [
+    17
+  ]
+}

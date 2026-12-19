@@ -1,0 +1,12 @@
+{
+  "scene": "ceramic_llama",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 30.93566055769591,
+    "ssim": 0.9887242081054786,
+    "lpips": 0.013636041432619095,
+    "flip": 0.022544046863913536
+  }
+}

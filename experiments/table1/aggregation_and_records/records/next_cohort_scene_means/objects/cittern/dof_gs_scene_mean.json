@@ -1,0 +1,12 @@
+{
+  "scene": "cittern",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 31.681378733236663,
+    "ssim": 0.9908349058911395,
+    "lpips": 0.01073485892266035,
+    "flip": 0.019077714532613754
+  }
+}

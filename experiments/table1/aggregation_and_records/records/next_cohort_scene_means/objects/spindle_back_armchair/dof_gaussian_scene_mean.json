@@ -1,0 +1,12 @@
+{
+  "scene": "spindle_back_armchair",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 23.17293641633885,
+    "ssim": 0.9551947898156158,
+    "lpips": 0.043876077979803085,
+    "flip": 0.060341671109199524
+  }
+}

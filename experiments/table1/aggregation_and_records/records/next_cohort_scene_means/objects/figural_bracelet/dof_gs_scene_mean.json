@@ -1,0 +1,12 @@
+{
+  "scene": "figural_bracelet",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 26.018009320773782,
+    "ssim": 0.9659825654432662,
+    "lpips": 0.03980904072523117,
+    "flip": 0.04436655715107918
+  }
+}

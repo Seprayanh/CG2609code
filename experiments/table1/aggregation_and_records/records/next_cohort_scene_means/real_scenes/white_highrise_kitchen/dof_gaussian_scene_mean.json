@@ -1,0 +1,12 @@
+{
+  "scene": "white_highrise_kitchen",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 39.86727114279129,
+    "ssim": 0.9922647716146289,
+    "lpips": 0.05202430486679077,
+    "flip": 0.026131787647803623
+  }
+}

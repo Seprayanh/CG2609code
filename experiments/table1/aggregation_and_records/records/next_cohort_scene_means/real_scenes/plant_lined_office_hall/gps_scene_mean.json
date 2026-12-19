@@ -1,0 +1,17 @@
+{
+  "scene": "plant_lined_office_hall",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 29.655431692462397,
+    "ssim": 0.8940456546508087,
+    "lpips": 0.5075491964817047,
+    "flip": 0.09711433119244045
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

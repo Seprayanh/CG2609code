@@ -1,0 +1,12 @@
+{
+  "scene": "red_flower_border",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 36.200912370355155,
+    "ssim": 0.992125502703009,
+    "lpips": 0.040291205048561096,
+    "flip": 0.041806742548942566
+  }
+}

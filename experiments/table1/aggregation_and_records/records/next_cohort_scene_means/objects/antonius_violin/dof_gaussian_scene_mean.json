@@ -1,0 +1,12 @@
+{
+  "scene": "antonius_violin",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 27.854868525817626,
+    "ssim": 0.9843575918413382,
+    "lpips": 0.019252806901931763,
+    "flip": 0.018101919442415237
+  }
+}

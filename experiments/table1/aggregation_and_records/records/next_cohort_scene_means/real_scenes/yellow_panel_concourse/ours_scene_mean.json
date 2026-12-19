@@ -1,0 +1,17 @@
+{
+  "scene": "yellow_panel_concourse",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 42.27930344401344,
+    "ssim": 0.986872215110855,
+    "lpips": 0.40053821272320217,
+    "flip": 0.049121513962745667
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

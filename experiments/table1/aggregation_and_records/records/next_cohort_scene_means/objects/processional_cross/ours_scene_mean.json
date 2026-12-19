@@ -1,0 +1,15 @@
+{
+  "scene": "processional_cross",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 47.97837058303179,
+    "ssim": 0.9976914262585811,
+    "lpips": 0.012223592028021812,
+    "flip": 0.003633360844105482
+  },
+  "seeds": [
+    17
+  ]
+}

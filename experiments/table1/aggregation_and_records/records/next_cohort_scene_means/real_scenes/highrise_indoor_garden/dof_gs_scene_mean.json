@@ -1,0 +1,12 @@
+{
+  "scene": "highrise_indoor_garden",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 22.631750022507855,
+    "ssim": 0.9184315331086362,
+    "lpips": 0.2665928105513255,
+    "flip": 0.2132544219493866
+  }
+}

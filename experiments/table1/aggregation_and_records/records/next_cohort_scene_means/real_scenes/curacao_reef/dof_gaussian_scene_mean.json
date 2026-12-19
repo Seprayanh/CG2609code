@@ -1,0 +1,12 @@
+{
+  "scene": "curacao_reef",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 33.3848207021696,
+    "ssim": 0.9470930916139844,
+    "lpips": 0.20611971616744995,
+    "flip": 0.06942992533246677
+  }
+}

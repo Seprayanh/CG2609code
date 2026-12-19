@@ -1,0 +1,17 @@
+{
+  "scene": "tower_window_plant_corner",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 25.115828543974352,
+    "ssim": 0.8236819543996858,
+    "lpips": 0.5268060432540046,
+    "flip": 0.14666060275501674
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

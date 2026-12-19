@@ -1,0 +1,12 @@
+{
+  "scene": "red_brick_campus_walk",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 23.087970231315055,
+    "ssim": 0.6721322019993916,
+    "lpips": 0.46528767546017963,
+    "flip": 0.2068615754445394
+  }
+}

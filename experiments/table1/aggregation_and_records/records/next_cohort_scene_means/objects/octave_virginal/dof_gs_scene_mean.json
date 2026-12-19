@@ -1,0 +1,12 @@
+{
+  "scene": "octave_virginal",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 35.875916441809096,
+    "ssim": 0.9920473905906402,
+    "lpips": 0.01913474127650261,
+    "flip": 0.016118649393320084
+  }
+}

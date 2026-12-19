@@ -1,0 +1,12 @@
+{
+  "scene": "dark_cinema_corridor",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 42.10304222147564,
+    "ssim": 0.9764431398250915,
+    "lpips": 0.13000819087028503,
+    "flip": 0.025573703305174906
+  }
+}

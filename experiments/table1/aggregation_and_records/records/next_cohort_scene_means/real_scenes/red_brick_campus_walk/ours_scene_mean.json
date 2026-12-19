@@ -1,0 +1,17 @@
+{
+  "scene": "red_brick_campus_walk",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 31.153517320403598,
+    "ssim": 0.796062821666478,
+    "lpips": 0.575661364528868,
+    "flip": 0.11362290382385254
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

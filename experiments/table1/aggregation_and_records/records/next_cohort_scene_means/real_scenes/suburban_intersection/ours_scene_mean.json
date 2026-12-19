@@ -1,0 +1,17 @@
+{
+  "scene": "suburban_intersection",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 38.52917160797866,
+    "ssim": 0.939541473456112,
+    "lpips": 0.4873289200994704,
+    "flip": 0.05051601678133011
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

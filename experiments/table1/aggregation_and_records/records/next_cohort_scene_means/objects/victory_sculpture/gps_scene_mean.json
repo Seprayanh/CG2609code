@@ -1,0 +1,15 @@
+{
+  "scene": "victory_sculpture",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 40.39237522511777,
+    "ssim": 0.9874368309458416,
+    "lpips": 0.031159181147813797,
+    "flip": 0.012165113352239132
+  },
+  "seeds": [
+    17
+  ]
+}

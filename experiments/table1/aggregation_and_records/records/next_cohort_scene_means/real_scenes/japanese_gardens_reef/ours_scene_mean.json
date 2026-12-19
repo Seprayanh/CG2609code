@@ -1,0 +1,17 @@
+{
+  "scene": "japanese_gardens_reef",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 36.49361110986571,
+    "ssim": 0.9165609534505466,
+    "lpips": 0.477555019987954,
+    "flip": 0.05607174336910248
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

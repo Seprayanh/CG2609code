@@ -1,0 +1,17 @@
+{
+  "scene": "fenced_construction_walkway",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 36.12945354901687,
+    "ssim": 0.8718688957600874,
+    "lpips": 0.5476478139559428,
+    "flip": 0.05956620929969682
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

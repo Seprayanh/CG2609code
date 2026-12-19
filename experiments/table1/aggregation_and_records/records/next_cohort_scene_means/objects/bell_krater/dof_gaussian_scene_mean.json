@@ -1,0 +1,12 @@
+{
+  "scene": "bell_krater",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 31.067845431518602,
+    "ssim": 0.991315589932417,
+    "lpips": 0.01322802621871233,
+    "flip": 0.014992143027484417
+  }
+}

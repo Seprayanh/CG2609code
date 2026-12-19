@@ -1,0 +1,17 @@
+{
+  "scene": "white_highrise_kitchen",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 40.77893629361433,
+    "ssim": 0.9643650641090336,
+    "lpips": 0.435720208618376,
+    "flip": 0.051970685107840434
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

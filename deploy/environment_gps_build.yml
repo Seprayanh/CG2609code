@@ -1,0 +1,18 @@
+# Conda environment for compiling SCPS CUDA renderer (gps_headless)
+# Usage: conda env create -f environment_gps_build.yml
+name: gps
+channels:
+  - conda-forge
+dependencies:
+  - cuda-version=12.6
+  - cuda-nvcc=12.6.85
+  - cuda-cudart-dev=12.6.77
+  - cuda-cccl=12.6.77
+  - cuda-profiler-api=12.6.77
+  - libcublas-dev=12.6.4.1
+  - libcurand-dev=10.3.7.77
+  - cmake>=3.27,<4.0
+  - ninja=1.13.2
+  - make
+  - gcc_linux-64=13.4.*
+  - gxx_linux-64=13.4.*

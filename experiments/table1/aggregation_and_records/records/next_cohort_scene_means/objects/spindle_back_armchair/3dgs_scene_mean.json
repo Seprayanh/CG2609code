@@ -1,0 +1,12 @@
+{
+  "scene": "spindle_back_armchair",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 36.10348978909389,
+    "ssim": 0.9879762334503756,
+    "lpips": 0.01860777661204338,
+    "flip": 0.014326043426990509
+  }
+}

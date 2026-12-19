@@ -1,0 +1,12 @@
+{
+  "scene": "open_park_drive",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 33.519472073383774,
+    "ssim": 0.984931879109624,
+    "lpips": 0.1512532780567805,
+    "flip": 0.06584705039858818
+  }
+}

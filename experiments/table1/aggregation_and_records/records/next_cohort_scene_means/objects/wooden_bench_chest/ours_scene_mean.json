@@ -1,0 +1,15 @@
+{
+  "scene": "wooden_bench_chest",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 51.305891016025875,
+    "ssim": 0.9975038676196258,
+    "lpips": 0.03753158077597618,
+    "flip": 0.005132556892931461
+  },
+  "seeds": [
+    17
+  ]
+}

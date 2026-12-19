@@ -1,0 +1,17 @@
+{
+  "scene": "dark_cinema_corridor",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 44.101213911597924,
+    "ssim": 0.9805943994388658,
+    "lpips": 0.36891741222805446,
+    "flip": 0.02850223456819852
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

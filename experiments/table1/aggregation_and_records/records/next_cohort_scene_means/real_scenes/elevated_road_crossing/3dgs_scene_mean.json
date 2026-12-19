@@ -1,0 +1,12 @@
+{
+  "scene": "elevated_road_crossing",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 28.320485842217572,
+    "ssim": 0.8924355817976217,
+    "lpips": 0.3149276077747345,
+    "flip": 0.10108973830938339
+  }
+}

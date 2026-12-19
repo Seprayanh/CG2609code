@@ -1,0 +1,15 @@
+{
+  "scene": "reliquary_casket",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 40.32045141630587,
+    "ssim": 0.9511740282627597,
+    "lpips": 0.20848555862903595,
+    "flip": 0.01750047504901886
+  },
+  "seeds": [
+    17
+  ]
+}

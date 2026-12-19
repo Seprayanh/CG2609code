@@ -1,0 +1,12 @@
+{
+  "scene": "swan_neck_bottle",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 51.098883721433104,
+    "ssim": 0.9995888947463514,
+    "lpips": 0.0020081731490790844,
+    "flip": 0.0029836243484169245
+  }
+}

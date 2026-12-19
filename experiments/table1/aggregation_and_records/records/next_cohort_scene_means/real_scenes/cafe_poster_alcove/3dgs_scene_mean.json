@@ -1,0 +1,12 @@
+{
+  "scene": "cafe_poster_alcove",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 34.124753093809865,
+    "ssim": 0.9583623484055972,
+    "lpips": 0.1737349679072698,
+    "flip": 0.040883502612511315
+  }
+}

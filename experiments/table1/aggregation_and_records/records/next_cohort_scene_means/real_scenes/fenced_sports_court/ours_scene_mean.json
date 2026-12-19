@@ -1,0 +1,17 @@
+{
+  "scene": "fenced_sports_court",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 38.40939511384551,
+    "ssim": 0.9249435304145349,
+    "lpips": 0.5324353840616014,
+    "flip": 0.04631989490654734
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

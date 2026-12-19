@@ -1,0 +1,12 @@
+{
+  "scene": "suburban_intersection",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 25.013248103238162,
+    "ssim": 0.7451650871723369,
+    "lpips": 0.4118005037307739,
+    "flip": 0.15298100809256235
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "scene": "glass_dining_atrium",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 38.291845206475344,
+    "ssim": 0.9477934106256085,
+    "lpips": 0.498253646824095,
+    "flip": 0.06064092740416527
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

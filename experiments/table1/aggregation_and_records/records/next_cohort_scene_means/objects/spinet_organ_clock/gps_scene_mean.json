@@ -1,0 +1,15 @@
+{
+  "scene": "spinet_organ_clock",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 45.76176613667441,
+    "ssim": 0.9963764340046154,
+    "lpips": 0.03828295320272446,
+    "flip": 0.008311813697218895
+  },
+  "seeds": [
+    17
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "industrial_pipework",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 25.061965089375835,
+    "ssim": 0.9413983078648214,
+    "lpips": 0.205829123655955,
+    "flip": 0.1636876811583837
+  }
+}

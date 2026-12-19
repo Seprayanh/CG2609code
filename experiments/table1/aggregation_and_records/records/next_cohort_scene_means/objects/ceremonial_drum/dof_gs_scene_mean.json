@@ -1,0 +1,12 @@
+{
+  "scene": "ceremonial_drum",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 35.56654849635993,
+    "ssim": 0.9946344794225862,
+    "lpips": 0.008299466222524643,
+    "flip": 0.010117147117853165
+  }
+}

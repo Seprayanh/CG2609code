@@ -1,0 +1,15 @@
+{
+  "scene": "zoomorphic_headrest",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 41.079657071221234,
+    "ssim": 0.9883114319548404,
+    "lpips": 0.04883516952395439,
+    "flip": 0.010951820760965347
+  },
+  "seeds": [
+    17
+  ]
+}

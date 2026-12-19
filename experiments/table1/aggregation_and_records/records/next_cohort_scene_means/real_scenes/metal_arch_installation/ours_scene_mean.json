@@ -1,0 +1,17 @@
+{
+  "scene": "metal_arch_installation",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 38.2889182516598,
+    "ssim": 0.9137830161220263,
+    "lpips": 0.5319654709762998,
+    "flip": 0.042889093773232564
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

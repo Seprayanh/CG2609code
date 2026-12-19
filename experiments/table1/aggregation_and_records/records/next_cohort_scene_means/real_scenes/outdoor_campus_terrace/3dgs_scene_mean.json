@@ -1,0 +1,12 @@
+{
+  "scene": "outdoor_campus_terrace",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 26.426856389122253,
+    "ssim": 0.7525771400413516,
+    "lpips": 0.43677757183710736,
+    "flip": 0.14852007230122885
+  }
+}

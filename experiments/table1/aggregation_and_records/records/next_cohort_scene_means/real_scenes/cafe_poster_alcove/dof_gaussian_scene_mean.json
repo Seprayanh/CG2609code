@@ -1,0 +1,12 @@
+{
+  "scene": "cafe_poster_alcove",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 46.83978388479898,
+    "ssim": 0.997682677949712,
+    "lpips": 0.03178542169431845,
+    "flip": 0.01751340739428997
+  }
+}

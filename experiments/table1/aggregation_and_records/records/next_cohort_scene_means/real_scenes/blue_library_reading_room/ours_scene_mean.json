@@ -1,0 +1,17 @@
+{
+  "scene": "blue_library_reading_room",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 39.95012797999472,
+    "ssim": 0.9585279004862246,
+    "lpips": 0.4599233203464084,
+    "flip": 0.04840517168243726
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

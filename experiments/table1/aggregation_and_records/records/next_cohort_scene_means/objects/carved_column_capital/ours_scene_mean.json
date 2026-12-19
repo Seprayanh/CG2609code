@@ -1,0 +1,15 @@
+{
+  "scene": "carved_column_capital",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 51.172528789859335,
+    "ssim": 0.9964720949414305,
+    "lpips": 0.03685987740755081,
+    "flip": 0.006101737730205059
+  },
+  "seeds": [
+    17
+  ]
+}

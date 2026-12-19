@@ -1,0 +1,12 @@
+{
+  "scene": "queen_canopic_jar",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 34.59394136340924,
+    "ssim": 0.9951342623116135,
+    "lpips": 0.0082466509193182,
+    "flip": 0.01252332329750061
+  }
+}

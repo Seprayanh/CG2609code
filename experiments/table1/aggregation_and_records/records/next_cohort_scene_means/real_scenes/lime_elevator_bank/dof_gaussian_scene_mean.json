@@ -1,0 +1,12 @@
+{
+  "scene": "lime_elevator_bank",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 48.82082515046751,
+    "ssim": 0.9991693906093196,
+    "lpips": 0.008686669791738192,
+    "flip": 0.009734724337855974
+  }
+}

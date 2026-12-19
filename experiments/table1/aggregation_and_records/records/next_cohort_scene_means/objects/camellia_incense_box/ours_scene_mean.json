@@ -1,0 +1,15 @@
+{
+  "scene": "camellia_incense_box",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 50.95204293985071,
+    "ssim": 0.9967133205856092,
+    "lpips": 0.030715573579072952,
+    "flip": 0.006735458504408598
+  },
+  "seeds": [
+    17
+  ]
+}

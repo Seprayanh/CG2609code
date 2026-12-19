@@ -1,0 +1,12 @@
+{
+  "scene": "lectern",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 35.4148163836282,
+    "ssim": 0.9900861386211061,
+    "lpips": 0.01256523560732603,
+    "flip": 0.015139342285692692
+  }
+}

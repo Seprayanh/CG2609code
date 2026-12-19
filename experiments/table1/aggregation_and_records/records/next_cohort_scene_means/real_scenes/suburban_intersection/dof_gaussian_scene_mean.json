@@ -1,0 +1,12 @@
+{
+  "scene": "suburban_intersection",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 30.533754309238976,
+    "ssim": 0.9560502408460103,
+    "lpips": 0.13589059313138327,
+    "flip": 0.08087868988513947
+  }
+}

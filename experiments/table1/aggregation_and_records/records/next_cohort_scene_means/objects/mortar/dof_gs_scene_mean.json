@@ -1,0 +1,12 @@
+{
+  "scene": "mortar",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 31.183274863896354,
+    "ssim": 0.9870125410224353,
+    "lpips": 0.024955904111266136,
+    "flip": 0.023480290547013283
+  }
+}

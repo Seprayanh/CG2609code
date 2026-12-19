@@ -1,0 +1,12 @@
+{
+  "scene": "ram_head_amulet",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 35.66819053222321,
+    "ssim": 0.9941535053734766,
+    "lpips": 0.00825601164251566,
+    "flip": 0.012358312495052814
+  }
+}

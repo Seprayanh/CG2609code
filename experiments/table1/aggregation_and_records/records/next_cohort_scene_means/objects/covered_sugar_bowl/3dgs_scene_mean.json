@@ -1,0 +1,12 @@
+{
+  "scene": "covered_sugar_bowl",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 41.38805415886118,
+    "ssim": 0.9946811678728554,
+    "lpips": 0.021895069628953934,
+    "flip": 0.007021230645477772
+  }
+}

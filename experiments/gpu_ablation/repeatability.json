@@ -1,0 +1,24 @@
+[
+  {
+    "scene": "playroom",
+    "camera_index": 58,
+    "variant": "G1",
+    "baseline_repeat_byte_identical": true,
+    "variant_repeat_byte_identical": true,
+    "originally_reported_pixels": 4,
+    "originally_reported_max_abs": 1.531839370727539e-05,
+    "repeat_pixels": 4,
+    "repeat_max_abs": 1.531839370727539e-05
+  },
+  {
+    "scene": "lighthouse",
+    "camera_index": 28,
+    "variant": "G1",
+    "baseline_repeat_byte_identical": true,
+    "variant_repeat_byte_identical": true,
+    "originally_reported_pixels": 21,
+    "originally_reported_max_abs": 1.537799835205078e-05,
+    "repeat_pixels": 21,
+    "repeat_max_abs": 1.537799835205078e-05
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "scene": "amber_fibula",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 32.08287363582449,
+    "ssim": 0.9921855564333201,
+    "lpips": 0.009687354788184166,
+    "flip": 0.013916968367993832
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "prayer_desk",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 30.71292137625532,
+    "ssim": 0.9804125736906558,
+    "lpips": 0.0357636883854866,
+    "flip": 0.03452080488204956
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "queen_canopic_jar",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 39.21866680869798,
+    "ssim": 0.9966555043887607,
+    "lpips": 0.0063655986450612545,
+    "flip": 0.00983395241200924
+  }
+}

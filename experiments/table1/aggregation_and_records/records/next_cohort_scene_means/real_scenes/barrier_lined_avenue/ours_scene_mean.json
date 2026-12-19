@@ -1,0 +1,17 @@
+{
+  "scene": "barrier_lined_avenue",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 38.71883873776783,
+    "ssim": 0.9236312935527257,
+    "lpips": 0.5423345367113749,
+    "flip": 0.03841133684747749
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

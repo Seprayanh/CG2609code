@@ -1,0 +1,12 @@
+{
+  "scene": "clock_watch",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 31.66105581819263,
+    "ssim": 0.9914447797331292,
+    "lpips": 0.012027190066874027,
+    "flip": 0.020944805815815926
+  }
+}

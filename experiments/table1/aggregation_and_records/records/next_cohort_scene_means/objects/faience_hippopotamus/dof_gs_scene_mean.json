@@ -1,0 +1,12 @@
+{
+  "scene": "faience_hippopotamus",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 36.0357471023103,
+    "ssim": 0.9922975589988995,
+    "lpips": 0.013547902926802635,
+    "flip": 0.01242329552769661
+  }
+}

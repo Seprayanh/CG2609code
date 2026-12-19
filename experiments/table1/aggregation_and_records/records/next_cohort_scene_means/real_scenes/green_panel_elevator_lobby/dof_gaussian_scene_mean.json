@@ -1,0 +1,12 @@
+{
+  "scene": "green_panel_elevator_lobby",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 39.93055158184536,
+    "ssim": 0.9949808419701986,
+    "lpips": 0.05164145181576411,
+    "flip": 0.029168379803498585
+  }
+}

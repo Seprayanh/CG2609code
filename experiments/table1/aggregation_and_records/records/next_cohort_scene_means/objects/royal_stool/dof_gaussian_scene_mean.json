@@ -1,0 +1,12 @@
+{
+  "scene": "royal_stool",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 28.537108953337476,
+    "ssim": 0.9855342973881901,
+    "lpips": 0.018633203580975533,
+    "flip": 0.020627811551094055
+  }
+}

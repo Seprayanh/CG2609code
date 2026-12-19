@@ -1,0 +1,15 @@
+{
+  "scene": "xantil_deity_censer",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 50.11670152060169,
+    "ssim": 0.9964162230265333,
+    "lpips": 0.033737894147634506,
+    "flip": 0.005619171541184187
+  },
+  "seeds": [
+    17
+  ]
+}

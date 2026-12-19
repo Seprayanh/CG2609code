@@ -1,0 +1,12 @@
+{
+  "scene": "downtown_roadworks",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 19.45024712720861,
+    "ssim": 0.8281066985618472,
+    "lpips": 0.35573602716128033,
+    "flip": 0.2623180498679479
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "terracotta_oil_lamp",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 61.74237874314063,
+    "ssim": 0.9999417132059856,
+    "lpips": 0.00022986289695836604,
+    "flip": 0.001221140380948782
+  }
+}

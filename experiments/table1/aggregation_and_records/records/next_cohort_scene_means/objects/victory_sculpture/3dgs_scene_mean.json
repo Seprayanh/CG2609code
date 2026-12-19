@@ -1,0 +1,12 @@
+{
+  "scene": "victory_sculpture",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 40.8803516110984,
+    "ssim": 0.9898086439818972,
+    "lpips": 0.019736168906092644,
+    "flip": 0.010461382567882538
+  }
+}

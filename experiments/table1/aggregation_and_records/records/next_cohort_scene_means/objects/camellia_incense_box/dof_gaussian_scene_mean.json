@@ -1,0 +1,12 @@
+{
+  "scene": "camellia_incense_box",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 31.095417166741296,
+    "ssim": 0.9900205641245435,
+    "lpips": 0.015738198533654213,
+    "flip": 0.01951684057712555
+  }
+}

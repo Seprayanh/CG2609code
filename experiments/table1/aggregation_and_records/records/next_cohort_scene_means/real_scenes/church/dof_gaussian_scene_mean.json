@@ -1,0 +1,12 @@
+{
+  "scene": "church",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 29.44012082063357,
+    "ssim": 0.9277789077393241,
+    "lpips": 0.200887992978096,
+    "flip": 0.1267720585068067
+  }
+}

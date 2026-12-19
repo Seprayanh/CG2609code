@@ -1,0 +1,12 @@
+{
+  "scene": "reclining_figure",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 31.221722525777842,
+    "ssim": 0.9894188880042892,
+    "lpips": 0.014572730287909508,
+    "flip": 0.015544705092906952
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "scene": "highrise_bookcase_study",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 34.62365609105554,
+    "ssim": 0.9083160814394926,
+    "lpips": 0.535142805841234,
+    "flip": 0.07052442265881433
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

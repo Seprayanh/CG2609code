@@ -1,0 +1,12 @@
+{
+  "scene": "bass_viol",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 29.333412828467193,
+    "ssim": 0.9880834178717418,
+    "lpips": 0.015334321185946465,
+    "flip": 0.01491654384881258
+  }
+}

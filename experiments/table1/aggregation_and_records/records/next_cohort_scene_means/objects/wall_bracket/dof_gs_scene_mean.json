@@ -1,0 +1,12 @@
+{
+  "scene": "wall_bracket",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 46.493454878885515,
+    "ssim": 0.9984586613109334,
+    "lpips": 0.006274098064750433,
+    "flip": 0.006695346906781197
+  }
+}

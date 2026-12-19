@@ -1,0 +1,662 @@
+[
+  {
+    "name": "truck",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/truck",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/truck/cameras.json",
+    "camera_indices": [
+      171,
+      131,
+      65
+    ]
+  },
+  {
+    "name": "train",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/train",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/train/cameras.json",
+    "camera_indices": [
+      94,
+      173,
+      47
+    ]
+  },
+  {
+    "name": "garden",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/garden",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/garden/cameras.json",
+    "camera_indices": [
+      38,
+      0,
+      77
+    ]
+  },
+  {
+    "name": "stump",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/stump",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/stump/cameras.json",
+    "camera_indices": [
+      19,
+      26,
+      97
+    ]
+  },
+  {
+    "name": "bonsai",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/bonsai",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/bonsai/cameras.json",
+    "camera_indices": [
+      183,
+      0,
+      107
+    ]
+  },
+  {
+    "name": "room",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/room",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/room/cameras.json",
+    "camera_indices": [
+      261,
+      195,
+      0
+    ]
+  },
+  {
+    "name": "counter",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/counter",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/counter/cameras.json",
+    "camera_indices": [
+      62,
+      150,
+      100
+    ]
+  },
+  {
+    "name": "drjohnson",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/drjohnson",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/drjohnson/cameras.json",
+    "camera_indices": [
+      41,
+      234,
+      124
+    ]
+  },
+  {
+    "name": "playroom",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/playroom",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/playroom/cameras.json",
+    "camera_indices": [
+      117,
+      165,
+      58
+    ]
+  },
+  {
+    "name": "auditorium",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/auditorium",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/auditorium/cameras.json",
+    "camera_indices": [
+      19,
+      15,
+      31
+    ]
+  },
+  {
+    "name": "courthouse",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/courthouse",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/courthouse/cameras.json",
+    "camera_indices": [
+      58,
+      87,
+      72
+    ]
+  },
+  {
+    "name": "lighthouse",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/lighthouse",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/lighthouse/cameras.json",
+    "camera_indices": [
+      30,
+      38,
+      28
+    ]
+  },
+  {
+    "name": "caterpillar_construction_site",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/caterpillar_construction_site",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/caterpillar_construction_site/cameras.json",
+    "camera_indices": [
+      14,
+      20,
+      36
+    ]
+  },
+  {
+    "name": "church",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/church",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/church/cameras.json",
+    "camera_indices": [
+      16,
+      24,
+      48
+    ]
+  },
+  {
+    "name": "palace",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/palace",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/palace/cameras.json",
+    "camera_indices": [
+      22,
+      32,
+      46
+    ]
+  },
+  {
+    "name": "woodland_curve",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/woodland_curve",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/woodland_curve/cameras.json",
+    "camera_indices": [
+      14,
+      38,
+      48
+    ]
+  },
+  {
+    "name": "pedestrian_shopping_plaza",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/pedestrian_shopping_plaza",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/pedestrian_shopping_plaza/cameras.json",
+    "camera_indices": [
+      9,
+      31,
+      40
+    ]
+  },
+  {
+    "name": "glass_skybridge",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/glass_skybridge",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/glass_skybridge/cameras.json",
+    "camera_indices": [
+      10,
+      32,
+      48
+    ]
+  },
+  {
+    "name": "open_park_drive",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/open_park_drive",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/open_park_drive/cameras.json",
+    "camera_indices": [
+      13,
+      31,
+      53
+    ]
+  },
+  {
+    "name": "blue_highrise_lounge",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/blue_highrise_lounge",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/blue_highrise_lounge/cameras.json",
+    "camera_indices": [
+      15,
+      24,
+      57
+    ]
+  },
+  {
+    "name": "plant_lined_office_hall",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/plant_lined_office_hall",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/plant_lined_office_hall/cameras.json",
+    "camera_indices": [
+      17,
+      26,
+      53
+    ]
+  },
+  {
+    "name": "fenced_sports_court",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/fenced_sports_court",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/fenced_sports_court/cameras.json",
+    "camera_indices": [
+      20,
+      32,
+      48
+    ]
+  },
+  {
+    "name": "historic_main_street",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/historic_main_street",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/historic_main_street/cameras.json",
+    "camera_indices": [
+      43,
+      23,
+      6
+    ]
+  },
+  {
+    "name": "industrial_pipework",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/industrial_pipework",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/industrial_pipework/cameras.json",
+    "camera_indices": [
+      36,
+      3,
+      26
+    ]
+  },
+  {
+    "name": "colorful_exhibition_hall",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/colorful_exhibition_hall",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/colorful_exhibition_hall/cameras.json",
+    "camera_indices": [
+      3,
+      36,
+      0
+    ]
+  },
+  {
+    "name": "red_pump_room",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/red_pump_room",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/red_pump_room/cameras.json",
+    "camera_indices": [
+      3,
+      49,
+      26
+    ]
+  },
+  {
+    "name": "geometric_mural",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/geometric_mural",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/geometric_mural/cameras.json",
+    "camera_indices": [
+      43,
+      23,
+      26
+    ]
+  },
+  {
+    "name": "riverside_boardwalk",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/riverside_boardwalk",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/riverside_boardwalk/cameras.json",
+    "camera_indices": [
+      56,
+      29,
+      26
+    ]
+  },
+  {
+    "name": "lecture_theater",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/lecture_theater",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/lecture_theater/cameras.json",
+    "camera_indices": [
+      63,
+      6,
+      49
+    ]
+  },
+  {
+    "name": "corner_market",
+    "group": "five",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/corner_market",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/corner_market/cameras.json",
+    "camera_indices": [
+      49,
+      9,
+      39
+    ]
+  },
+  {
+    "name": "flowers",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/flowers",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/flowers/cameras.json",
+    "camera_indices": [
+      18,
+      99,
+      126
+    ]
+  },
+  {
+    "name": "treehill",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/treehill",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/treehill/cameras.json",
+    "camera_indices": [
+      36,
+      14,
+      88
+    ]
+  },
+  {
+    "name": "barn",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/barn",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/barn/cameras.json",
+    "camera_indices": [
+      10,
+      24,
+      38
+    ]
+  },
+  {
+    "name": "temple",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/temple",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/temple/cameras.json",
+    "camera_indices": [
+      7,
+      20,
+      28
+    ]
+  },
+  {
+    "name": "m60_outdoor_display",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/m60_outdoor_display",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/m60_outdoor_display/cameras.json",
+    "camera_indices": [
+      10,
+      20,
+      30
+    ]
+  },
+  {
+    "name": "forest_pavilion_plaza",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/forest_pavilion_plaza",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/forest_pavilion_plaza/cameras.json",
+    "camera_indices": [
+      20,
+      34,
+      48
+    ]
+  },
+  {
+    "name": "mountain_lodge_lawn",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/mountain_lodge_lawn",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/mountain_lodge_lawn/cameras.json",
+    "camera_indices": [
+      16,
+      34,
+      52
+    ]
+  },
+  {
+    "name": "red_brick_campus_walk",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/red_brick_campus_walk",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/red_brick_campus_walk/cameras.json",
+    "camera_indices": [
+      15,
+      24,
+      44
+    ]
+  },
+  {
+    "name": "wooded_campus_courtyard",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/wooded_campus_courtyard",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/wooded_campus_courtyard/cameras.json",
+    "camera_indices": [
+      7,
+      35,
+      44
+    ]
+  },
+  {
+    "name": "shuttered_shop_stairway",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/shuttered_shop_stairway",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/shuttered_shop_stairway/cameras.json",
+    "camera_indices": [
+      16,
+      32,
+      48
+    ]
+  },
+  {
+    "name": "highrise_indoor_garden",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/highrise_indoor_garden",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/highrise_indoor_garden/cameras.json",
+    "camera_indices": [
+      16,
+      32,
+      46
+    ]
+  },
+  {
+    "name": "orange_door_lounge",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/orange_door_lounge",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/orange_door_lounge/cameras.json",
+    "camera_indices": [
+      29,
+      0,
+      36
+    ]
+  },
+  {
+    "name": "blue_library_reading_room",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/blue_library_reading_room",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/blue_library_reading_room/cameras.json",
+    "camera_indices": [
+      12,
+      34,
+      44
+    ]
+  },
+  {
+    "name": "cafe_poster_alcove",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/cafe_poster_alcove",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/cafe_poster_alcove/cameras.json",
+    "camera_indices": [
+      20,
+      38,
+      56
+    ]
+  },
+  {
+    "name": "suburban_intersection",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/suburban_intersection",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/suburban_intersection/cameras.json",
+    "camera_indices": [
+      16,
+      33,
+      56
+    ]
+  },
+  {
+    "name": "white_highrise_kitchen",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/white_highrise_kitchen",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/white_highrise_kitchen/cameras.json",
+    "camera_indices": [
+      18,
+      34,
+      54
+    ]
+  },
+  {
+    "name": "covered_glass_walkway",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/covered_glass_walkway",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/covered_glass_walkway/cameras.json",
+    "camera_indices": [
+      49,
+      16,
+      46
+    ]
+  },
+  {
+    "name": "school_bus_lane",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/school_bus_lane",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/school_bus_lane/cameras.json",
+    "camera_indices": [
+      9,
+      26,
+      49
+    ]
+  },
+  {
+    "name": "carpeted_gallery",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/carpeted_gallery",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/carpeted_gallery/cameras.json",
+    "camera_indices": [
+      0,
+      39,
+      33
+    ]
+  },
+  {
+    "name": "circular_sofa_lobby",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/circular_sofa_lobby",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/circular_sofa_lobby/cameras.json",
+    "camera_indices": [
+      6,
+      63,
+      29
+    ]
+  },
+  {
+    "name": "suburban_house",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/suburban_house",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/suburban_house/cameras.json",
+    "camera_indices": [
+      43,
+      0,
+      29
+    ]
+  },
+  {
+    "name": "barrier_lined_avenue",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/barrier_lined_avenue",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/barrier_lined_avenue/cameras.json",
+    "camera_indices": [
+      29,
+      16,
+      39
+    ]
+  },
+  {
+    "name": "loading_dock",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/loading_dock",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/loading_dock/cameras.json",
+    "camera_indices": [
+      43,
+      0,
+      19
+    ]
+  },
+  {
+    "name": "kiosk_counter",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/kiosk_counter",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/kiosk_counter/cameras.json",
+    "camera_indices": [
+      19,
+      29,
+      3
+    ]
+  },
+  {
+    "name": "outdoor_campus_terrace",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/outdoor_campus_terrace",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/outdoor_campus_terrace/cameras.json",
+    "camera_indices": [
+      18,
+      38,
+      47
+    ]
+  },
+  {
+    "name": "fenced_service_alley",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/fenced_service_alley",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/fenced_service_alley/cameras.json",
+    "camera_indices": [
+      56,
+      63,
+      29
+    ]
+  },
+  {
+    "name": "timber_footbridge",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/timber_footbridge",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/timber_footbridge/cameras.json",
+    "camera_indices": [
+      56,
+      36,
+      9
+    ]
+  },
+  {
+    "name": "red_flower_border",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/red_flower_border",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/red_flower_border/cameras.json",
+    "camera_indices": [
+      46,
+      59,
+      6
+    ]
+  },
+  {
+    "name": "elevated_road_crossing",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/elevated_road_crossing",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/elevated_road_crossing/cameras.json",
+    "camera_indices": [
+      16,
+      33,
+      53
+    ]
+  },
+  {
+    "name": "open_meadow",
+    "group": "three",
+    "model": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/open_meadow",
+    "cameras": "/mnt/c/Users/rex/Desktop/CG/Graphics/data/models/real_scenes/open_meadow/cameras.json",
+    "camera_indices": [
+      53,
+      59,
+      29
+    ]
+  }
+]

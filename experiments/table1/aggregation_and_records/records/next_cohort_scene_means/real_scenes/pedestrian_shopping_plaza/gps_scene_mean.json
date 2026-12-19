@@ -1,0 +1,17 @@
+{
+  "scene": "pedestrian_shopping_plaza",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 26.87321506129408,
+    "ssim": 0.7930924926048104,
+    "lpips": 0.593249175283644,
+    "flip": 0.13126232971747717
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

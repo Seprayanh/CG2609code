@@ -1,0 +1,12 @@
+{
+  "scene": "samurai_armor",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 37.36230374176341,
+    "ssim": 0.9949375376888132,
+    "lpips": 0.007671264000236988,
+    "flip": 0.01416307594627142
+  }
+}

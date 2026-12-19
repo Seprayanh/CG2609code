@@ -1,0 +1,12 @@
+{
+  "scene": "yellow_panel_concourse",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 41.36172029167719,
+    "ssim": 0.989348105754104,
+    "lpips": 0.09422403201460838,
+    "flip": 0.01861094186703364
+  }
+}

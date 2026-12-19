@@ -1,0 +1,17 @@
+{
+  "scene": "dark_cinema_corridor",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 37.63662538333672,
+    "ssim": 0.9590861992263668,
+    "lpips": 0.3903422984811995,
+    "flip": 0.04265454846123854
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

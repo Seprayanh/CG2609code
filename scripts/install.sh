@@ -26,7 +26,8 @@ if [ "$STEP" = all ] || [ "$STEP" = env ]; then
     conda env create -n "$ENV_NAME" -f environment.yml
   fi
 fi
-conda activate "$ENV_NAME"
+# conda activation hooks (activate-gcc_linux-64.sh) read unset variables
+set +u; conda activate "$ENV_NAME"; set -u
 export CUDA_HOME="$CONDA_PREFIX"
 
 if [ -z "${CUDA_ARCHS:-}" ]; then
@@ -36,6 +37,8 @@ export CUDA_ARCHS="${CUDA_ARCHS:-80;86;89}"
 
 if [ "$STEP" = all ] || [ "$STEP" = env ]; then
   echo "=== gsplat CUDA extension (compiled once, ~3-5 min) ==="
+  # conda-forge CUDA 12 keeps its headers in targets/x86_64-linux/include (gsplat's C++ files need them)
+  CPATH="$CONDA_PREFIX/targets/x86_64-linux/include${CPATH:+:$CPATH}" \
   TORCH_CUDA_ARCH_LIST="$(echo "$CUDA_ARCHS" | sed 's/;/ /g; s/\([0-9]\)\([0-9]\)/\1.\2/g')" \
     python -c "from gsplat.cuda._backend import _C; print('gsplat extension ready')" \
     || echo "gsplat extension not built now; it will compile on first use"

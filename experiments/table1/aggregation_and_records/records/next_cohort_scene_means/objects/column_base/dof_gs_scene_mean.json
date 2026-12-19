@@ -1,0 +1,12 @@
+{
+  "scene": "column_base",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 37.033387082733135,
+    "ssim": 0.9949652202379436,
+    "lpips": 0.012196194380521774,
+    "flip": 0.013518255203962326
+  }
+}

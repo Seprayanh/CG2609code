@@ -1,0 +1,17 @@
+{
+  "scene": "wrought_iron_garden_gate",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 37.76034474764101,
+    "ssim": 0.9032238345082956,
+    "lpips": 0.5401507748497857,
+    "flip": 0.04592059676845869
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

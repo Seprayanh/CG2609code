@@ -1,0 +1,12 @@
+{
+  "scene": "kiosk_counter",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 25.06758934443179,
+    "ssim": 0.9299084567604687,
+    "lpips": 0.214292640487353,
+    "flip": 0.14291470994551977
+  }
+}

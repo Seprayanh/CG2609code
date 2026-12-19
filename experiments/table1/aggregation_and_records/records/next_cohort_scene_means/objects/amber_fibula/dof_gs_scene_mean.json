@@ -1,0 +1,12 @@
+{
+  "scene": "amber_fibula",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 45.7284361021441,
+    "ssim": 0.9982600201337042,
+    "lpips": 0.005276555195450783,
+    "flip": 0.00763305276632309
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "red_pump_room",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 38.534125809729495,
+    "ssim": 0.9901862156664675,
+    "lpips": 0.04935024927059809,
+    "flip": 0.032833062733213104
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "crossbow_brooch",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 31.63786676185665,
+    "ssim": 0.9914771882540266,
+    "lpips": 0.016545671969652176,
+    "flip": 0.02769019640982151
+  }
+}

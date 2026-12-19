@@ -1,0 +1,12 @@
+{
+  "scene": "circular_sofa_lobby",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 24.90856530070814,
+    "ssim": 0.9490212123886045,
+    "lpips": 0.19681099553902945,
+    "flip": 0.14028050750494003
+  }
+}

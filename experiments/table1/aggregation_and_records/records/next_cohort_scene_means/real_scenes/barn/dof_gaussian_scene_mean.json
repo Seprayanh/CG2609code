@@ -1,0 +1,12 @@
+{
+  "scene": "barn",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 30.51403532182981,
+    "ssim": 0.967129407112044,
+    "lpips": 0.09800861279169719,
+    "flip": 0.06530594453215599
+  }
+}

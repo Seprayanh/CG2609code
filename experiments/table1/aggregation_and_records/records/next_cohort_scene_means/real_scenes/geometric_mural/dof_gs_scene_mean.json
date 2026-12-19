@@ -1,0 +1,12 @@
+{
+  "scene": "geometric_mural",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 21.373925827033716,
+    "ssim": 0.8489836008241471,
+    "lpips": 0.2995300491650899,
+    "flip": 0.25451799233754474
+  }
+}

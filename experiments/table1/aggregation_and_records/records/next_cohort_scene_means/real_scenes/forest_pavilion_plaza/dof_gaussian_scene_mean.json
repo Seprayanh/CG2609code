@@ -1,0 +1,12 @@
+{
+  "scene": "forest_pavilion_plaza",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 35.22727227906576,
+    "ssim": 0.9871391196625852,
+    "lpips": 0.09320701162020366,
+    "flip": 0.059380060682694115
+  }
+}

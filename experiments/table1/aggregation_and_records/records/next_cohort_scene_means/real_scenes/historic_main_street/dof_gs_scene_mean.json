@@ -1,0 +1,12 @@
+{
+  "scene": "historic_main_street",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 21.318612133001608,
+    "ssim": 0.8660619129498299,
+    "lpips": 0.2666129171848297,
+    "flip": 0.2370425413052241
+  }
+}

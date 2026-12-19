@@ -1,0 +1,150 @@
+{
+  "verified_at": "2026-12-19 12:12:50",
+  "graphics_branch": "main",
+  "graphics_commit": "a77c000eaf082582a74abe1dc17de5fb61ceaf74",
+  "gpu": "NVIDIA GeForce RTX 3060, 610.88",
+  "stock_a77c000_gps_headless_sha256": "28ba032a506ae94df0d235cb1f359bca9532e3053453493b863fb787d59e5ce9",
+  "ablation_a77c000_gps_headless_sha256": "547f5acd88899d8ff7bdb62362b322373a621bf88dde6511bc12dfddb5406c2d",
+  "patch_a77c000_sha256": "2c43e4ae7c64ac4c972f3c6759631469a6654f6ed62d16923d817c48ac312ec1",
+  "ptxas_log_a77c000_sha256": "1dfacb3e9716f40fb12830b14631e29da8affed218ed8155f3f2798556532ee8",
+  "runtime_resources_on_a77c000": {
+    "G0": {
+      "preprocess": {
+        "registers_per_thread": 40,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 0
+      },
+      "splat": {
+        "registers_per_thread": 52,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 13312
+      }
+    },
+    "G1": {
+      "preprocess": {
+        "registers_per_thread": 40,
+        "local_bytes_per_thread": 528,
+        "static_shared_bytes_per_block": 0
+      },
+      "splat": {
+        "registers_per_thread": 61,
+        "local_bytes_per_thread": 240,
+        "static_shared_bytes_per_block": 15360
+      }
+    },
+    "G2": {
+      "preprocess": {
+        "registers_per_thread": 40,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 0
+      },
+      "splat": {
+        "registers_per_thread": 51,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 13312
+      }
+    },
+    "G3": {
+      "preprocess": {
+        "registers_per_thread": 40,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 0
+      },
+      "splat": {
+        "registers_per_thread": 46,
+        "local_bytes_per_thread": 64,
+        "static_shared_bytes_per_block": 0
+      }
+    }
+  },
+  "cases": {
+    "column_base": [
+      {
+        "view": "column_base_c010_dof16",
+        "stock_a77c000_pfm_sha256": "81a72b3213f56b6f194ecd7ffd01785bbb9de8fdfe46968de7d6bf4d0bf09c85",
+        "stock_cbccd83_pfm_sha256": "81a72b3213f56b6f194ecd7ffd01785bbb9de8fdfe46968de7d6bf4d0bf09c85",
+        "G0_pfm_sha256": "81a72b3213f56b6f194ecd7ffd01785bbb9de8fdfe46968de7d6bf4d0bf09c85",
+        "G1_pfm_sha256": "81a72b3213f56b6f194ecd7ffd01785bbb9de8fdfe46968de7d6bf4d0bf09c85",
+        "G2_pfm_sha256": "81a72b3213f56b6f194ecd7ffd01785bbb9de8fdfe46968de7d6bf4d0bf09c85",
+        "G3_pfm_sha256": "81a72b3213f56b6f194ecd7ffd01785bbb9de8fdfe46968de7d6bf4d0bf09c85",
+        "G0_equals_stock_a77c000": true,
+        "stock_a77c000_equals_cbccd83": true,
+        "G1_equals_G0": true,
+        "G2_equals_G0": true,
+        "G3_equals_G0": true,
+        "timings": {
+          "stock_a77c000_ms": 8.02,
+          "G0_ms": 7.981,
+          "G1_ms": 13.975,
+          "G2_ms": 12.918,
+          "G3_ms": 9.731
+        }
+      }
+    ],
+    "auditorium": [
+      {
+        "view": "auditorium_c019_dof16",
+        "stock_a77c000_pfm_sha256": "96ae1bce199ef803af0f33561c188ef6669267c5e88e1bea64c54e11e31f9f03",
+        "stock_cbccd83_pfm_sha256": "96ae1bce199ef803af0f33561c188ef6669267c5e88e1bea64c54e11e31f9f03",
+        "G0_pfm_sha256": "96ae1bce199ef803af0f33561c188ef6669267c5e88e1bea64c54e11e31f9f03",
+        "G1_pfm_sha256": "96ae1bce199ef803af0f33561c188ef6669267c5e88e1bea64c54e11e31f9f03",
+        "G2_pfm_sha256": "96ae1bce199ef803af0f33561c188ef6669267c5e88e1bea64c54e11e31f9f03",
+        "G3_pfm_sha256": "96ae1bce199ef803af0f33561c188ef6669267c5e88e1bea64c54e11e31f9f03",
+        "G0_equals_stock_a77c000": true,
+        "stock_a77c000_equals_cbccd83": true,
+        "G1_equals_G0": true,
+        "G2_equals_G0": true,
+        "G3_equals_G0": true,
+        "timings": {
+          "stock_a77c000_ms": 76.617,
+          "G0_ms": 78.771,
+          "G1_ms": 147.127,
+          "G2_ms": 110.153,
+          "G3_ms": 93.051
+        }
+      },
+      {
+        "view": "auditorium_c015_dof16",
+        "stock_a77c000_pfm_sha256": "7dc86e1df9393b3aba2fb92dbcabb0a435d0796b0f4286884e9abf99450d3985",
+        "stock_cbccd83_pfm_sha256": "7dc86e1df9393b3aba2fb92dbcabb0a435d0796b0f4286884e9abf99450d3985",
+        "G0_pfm_sha256": "7dc86e1df9393b3aba2fb92dbcabb0a435d0796b0f4286884e9abf99450d3985",
+        "G1_pfm_sha256": "7dc86e1df9393b3aba2fb92dbcabb0a435d0796b0f4286884e9abf99450d3985",
+        "G2_pfm_sha256": "7dc86e1df9393b3aba2fb92dbcabb0a435d0796b0f4286884e9abf99450d3985",
+        "G3_pfm_sha256": "7dc86e1df9393b3aba2fb92dbcabb0a435d0796b0f4286884e9abf99450d3985",
+        "G0_equals_stock_a77c000": true,
+        "stock_a77c000_equals_cbccd83": true,
+        "G1_equals_G0": true,
+        "G2_equals_G0": true,
+        "G3_equals_G0": true,
+        "timings": {
+          "stock_a77c000_ms": 61.561,
+          "G0_ms": 60.235,
+          "G1_ms": 115.171,
+          "G2_ms": 83.004,
+          "G3_ms": 72.118
+        }
+      },
+      {
+        "view": "auditorium_c031_dof16",
+        "stock_a77c000_pfm_sha256": "8b239ed183c73ce66a17b4e141fddc91a7b544b6dd34e08871ec609481b2b00e",
+        "stock_cbccd83_pfm_sha256": "8b239ed183c73ce66a17b4e141fddc91a7b544b6dd34e08871ec609481b2b00e",
+        "G0_pfm_sha256": "8b239ed183c73ce66a17b4e141fddc91a7b544b6dd34e08871ec609481b2b00e",
+        "G1_pfm_sha256": "8b239ed183c73ce66a17b4e141fddc91a7b544b6dd34e08871ec609481b2b00e",
+        "G2_pfm_sha256": "8b239ed183c73ce66a17b4e141fddc91a7b544b6dd34e08871ec609481b2b00e",
+        "G3_pfm_sha256": "8b239ed183c73ce66a17b4e141fddc91a7b544b6dd34e08871ec609481b2b00e",
+        "G0_equals_stock_a77c000": true,
+        "stock_a77c000_equals_cbccd83": true,
+        "G1_equals_G0": true,
+        "G2_equals_G0": true,
+        "G3_equals_G0": true,
+        "timings": {
+          "stock_a77c000_ms": 86.234,
+          "G0_ms": 85.343,
+          "G1_ms": 163.604,
+          "G2_ms": 119.142,
+          "G3_ms": 100.15
+        }
+      }
+    ]
+  }
+}

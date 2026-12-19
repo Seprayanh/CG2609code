@@ -1,0 +1,12 @@
+{
+  "scene": "long_snouted_animal",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 30.2559377200607,
+    "ssim": 0.990868073179723,
+    "lpips": 0.01496733445674181,
+    "flip": 0.013204265385866165
+  }
+}

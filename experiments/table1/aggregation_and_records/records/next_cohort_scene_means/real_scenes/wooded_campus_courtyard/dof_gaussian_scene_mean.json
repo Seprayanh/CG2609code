@@ -1,0 +1,12 @@
+{
+  "scene": "wooded_campus_courtyard",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 30.103009360172614,
+    "ssim": 0.9522974059595771,
+    "lpips": 0.22963036596775055,
+    "flip": 0.10559840003649394
+  }
+}

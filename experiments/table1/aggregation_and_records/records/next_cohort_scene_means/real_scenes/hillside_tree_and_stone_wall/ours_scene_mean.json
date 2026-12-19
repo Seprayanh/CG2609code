@@ -1,0 +1,17 @@
+{
+  "scene": "hillside_tree_and_stone_wall",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 35.627334921298605,
+    "ssim": 0.8895284956040557,
+    "lpips": 0.5368286834822761,
+    "flip": 0.06835993627707164
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

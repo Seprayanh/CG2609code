@@ -1,0 +1,12 @@
+{
+  "scene": "carved_cupboard_door",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 42.215273644477534,
+    "ssim": 0.9918451466106181,
+    "lpips": 0.025910496711730957,
+    "flip": 0.008786637336015701
+  }
+}

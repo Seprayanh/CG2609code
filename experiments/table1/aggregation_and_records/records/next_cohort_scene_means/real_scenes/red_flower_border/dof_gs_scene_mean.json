@@ -1,0 +1,12 @@
+{
+  "scene": "red_flower_border",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 23.493366725333665,
+    "ssim": 0.9013226959616825,
+    "lpips": 0.258362998565038,
+    "flip": 0.17711418370405832
+  }
+}

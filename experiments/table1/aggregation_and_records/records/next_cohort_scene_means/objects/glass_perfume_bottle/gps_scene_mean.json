@@ -1,0 +1,15 @@
+{
+  "scene": "glass_perfume_bottle",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 43.32877908490083,
+    "ssim": 0.9919824958018051,
+    "lpips": 0.018769579008221626,
+    "flip": 0.007821018807590008
+  },
+  "seeds": [
+    17
+  ]
+}

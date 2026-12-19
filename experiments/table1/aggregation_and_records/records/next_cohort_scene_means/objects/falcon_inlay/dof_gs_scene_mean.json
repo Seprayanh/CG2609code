@@ -1,0 +1,12 @@
+{
+  "scene": "falcon_inlay",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 42.68903860277408,
+    "ssim": 0.9975970011644234,
+    "lpips": 0.005391019396483898,
+    "flip": 0.008274907246232033
+  }
+}

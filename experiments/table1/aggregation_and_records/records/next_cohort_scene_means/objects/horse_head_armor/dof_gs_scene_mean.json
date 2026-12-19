@@ -1,0 +1,12 @@
+{
+  "scene": "horse_head_armor",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 32.61479069492807,
+    "ssim": 0.988616847728225,
+    "lpips": 0.015107929706573486,
+    "flip": 0.02585570700466633
+  }
+}

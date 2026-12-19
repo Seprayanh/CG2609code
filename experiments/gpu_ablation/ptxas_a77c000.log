@@ -1,0 +1,113 @@
+/home/rex/cg-experiments/micromamba/envs/gps/bin/nvcc -I/home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/passes -forward-unknown-to-host-compiler -DGLFW_INCLUDE_NONE -DGPS_HEADLESS '-DPROJECT_ROOT="/home/rex/clean_repro_a77c000/Graphics/build/gps"' -I/home/rex/clean_repro_a77c000/Graphics/build/gps/src -I/home/rex/clean_repro_a77c000/Graphics/build/gps/packages -I/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glm -I/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/stb -I/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glfw/include -I/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/tinybvh -isystem /home/rex/cg-experiments/micromamba/envs/gps/targets/x86_64-linux/include -O3 -DNDEBUG -std=c++17 '--generate-code=arch=compute_86,code=[compute_86,sm_86]' -O3 -use_fast_math --expt-extended-lambda --expt-relaxed-constexpr -lineinfo -allow-unsupported-compiler -D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH -MD -MT /home/rex/clean_repro_a77c000/ablation_a77c000/gaussian_point_splatting.cu.o -MF /home/rex/clean_repro_a77c000/ablation_a77c000/gaussian_point_splatting.cu.o.d -x cu -rdc=true -c /home/rex/clean_repro_a77c000/ablation_a77c000/gaussian_point_splatting.cu -o /home/rex/clean_repro_a77c000/ablation_a77c000/gaussian_point_splatting.cu.o
+In file included from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/passes/gaussian_point_splatting.cuh:21,
+                 from /home/rex/clean_repro_a77c000/ablation_a77c000/gaussian_point_splatting.cu:1:
+/home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/math/linalg.cuh:7: warning: "CUDA_VERSION" redefined
+    7 | #define CUDA_VERSION 12600
+      | 
+In file included from /home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glm/glm/detail/../simd/platform.h:154,
+                 from /home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glm/glm/detail/setup.hpp:42,
+                 from /home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glm/glm/glm.hpp:106,
+                 from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/render_settings.cuh:2,
+                 from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/render_pass.cuh:3,
+                 from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/passes/gaussian_point_splatting.cuh:5:
+/home/rex/cg-experiments/micromamba/envs/gps/targets/x86_64-linux/include/cuda.h:250: note: this is the location of the previous definition
+  250 | #define CUDA_VERSION 12060
+      | 
+In file included from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/passes/post_processing_kernels.cuh:10,
+                 from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/passes/gaussian_point_splatting.cuh:25:
+/home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/gaussians/gaussian_types.cuh:212: warning: "M_EPS" redefined
+  212 | #define M_EPS 1e-8f
+      | 
+/home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/gaussians/gaussian_types.cuh:33: note: this is the location of the previous definition
+   33 | #define M_EPS 1.0e-12f
+      | 
+In file included from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/occlusion/gaussian_bvh.cuh:16,
+                 from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/passes/gaussian_point_splatting.cuh:32:
+/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/tinybvh/tiny_bvh.h:222:13: warning: SSE4.2 not enabled in compilation.
+  222 | WARNING( "SSE4.2 not enabled in compilation." )
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/tinybvh/tiny_bvh.h:230:13: warning: AVX not enabled in compilation.
+  230 | WARNING( "AVX not enabled in compilation." )
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/tinybvh/tiny_bvh.h:237:13: warning: AVX2 and FMA not enabled in compilation.
+  237 | WARNING( "AVX2 and FMA not enabled in compilation." )
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+In file included from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/passes/gaussian_point_splatting.cuh:21,
+                 from /home/rex/clean_repro_a77c000/ablation_a77c000/gaussian_point_splatting.cu:1:
+/home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/math/linalg.cuh:7: warning: "CUDA_VERSION" redefined
+    7 | #define CUDA_VERSION 12600
+      | 
+In file included from /home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glm/glm/detail/../simd/platform.h:154,
+                 from /home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glm/glm/detail/setup.hpp:42,
+                 from /home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glm/glm/glm.hpp:106,
+                 from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/render_settings.cuh:2,
+                 from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/render_pass.cuh:3,
+                 from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/passes/gaussian_point_splatting.cuh:5:
+/home/rex/cg-experiments/micromamba/envs/gps/targets/x86_64-linux/include/cuda.h:250: note: this is the location of the previous definition
+  250 | #define CUDA_VERSION 12060
+      | 
+In file included from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/passes/post_processing_kernels.cuh:10,
+                 from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/passes/gaussian_point_splatting.cuh:25:
+/home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/gaussians/gaussian_types.cuh:212: warning: "M_EPS" redefined
+  212 | #define M_EPS 1e-8f
+      | 
+/home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/gaussians/gaussian_types.cuh:33: note: this is the location of the previous definition
+   33 | #define M_EPS 1.0e-12f
+      | 
+In file included from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/occlusion/gaussian_bvh.cuh:16,
+                 from /home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/passes/gaussian_point_splatting.cuh:32:
+/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/tinybvh/tiny_bvh.h:222:13: warning: SSE4.2 not enabled in compilation.
+  222 | WARNING( "SSE4.2 not enabled in compilation." )
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/tinybvh/tiny_bvh.h:230:13: warning: AVX not enabled in compilation.
+  230 | WARNING( "AVX not enabled in compilation." )
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/tinybvh/tiny_bvh.h:237:13: warning: AVX2 and FMA not enabled in compilation.
+  237 | WARNING( "AVX2 and FMA not enabled in compilation." )
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glm/glm/./gtx/io.inl(103): warning #20040-D: a __host__ function("glm::io::get_facet") redeclared with __host__ __device__, hence treated as a __host__ __device__ function
+  inline FTy const& get_facet(std::basic_ios<CTy, CTr>& ios)
+                    ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glm/glm/./gtx/io.inl(126): warning #20040-D: a __host__ function("glm::io::operator<<") redeclared with __host__ __device__, hence treated as a __host__ __device__ function
+  inline std::basic_ostream<CTy, CTr>& operator<<(std::basic_ostream<CTy, CTr>& os, precision const& a)
+                                       ^
+
+/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glm/glm/./gtx/io.inl(133): warning #20040-D: a __host__ function("glm::io::operator<<") redeclared with __host__ __device__, hence treated as a __host__ __device__ function
+  inline std::basic_ostream<CTy, CTr>& operator<<(std::basic_ostream<CTy, CTr>& os, width const& a)
+                                       ^
+
+/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glm/glm/./gtx/io.inl(140): warning #20040-D: a __host__ function("glm::io::operator<<") redeclared with __host__ __device__, hence treated as a __host__ __device__ function
+  inline std::basic_ostream<CTy, CTr>& operator<<(std::basic_ostream<CTy, CTr>& os, delimeter<CTy> const& a)
+                                       ^
+
+/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glm/glm/./gtx/io.inl(152): warning #20040-D: a __host__ function("glm::io::operator<<") redeclared with __host__ __device__, hence treated as a __host__ __device__ function
+  inline std::basic_ostream<CTy, CTr>& operator<<(std::basic_ostream<CTy, CTr>& os, order const& a)
+                                       ^
+
+/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glm/glm/./gtx/pca.inl(12): warning #20040-D: a __host__ function("glm::computeCovarianceMatrix") redeclared with __host__ __device__, hence treated as a __host__ __device__ function
+  inline mat<D, D, T, Q> computeCovarianceMatrix(vec<D, T, Q> const* v, size_t n)
+                         ^
+
+/home/rex/clean_repro_a77c000/Graphics/build/gps/packages/glm/glm/./gtx/pca.inl(19): warning #20040-D: a __host__ function("glm::computeCovarianceMatrix") redeclared with __host__ __device__, hence treated as a __host__ __device__ function
+  inline mat<D, D, T, Q> computeCovarianceMatrix(vec<D, T, Q> const* v, size_t n, vec<D, T, Q> const& c)
+                         ^
+
+/home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/math/sh.cuh(128): warning #177-D: variable "b" was declared but never referenced
+    constexpr float b = 1 << (channel_size - max_channel_size);
+                    ^
+
+/home/rex/clean_repro_a77c000/Graphics/build/gps/src/core/rendering/passes/post_processing_kernels.cuh(99): warning #177-D: variable "tiles_per_col" was declared but never referenced
+   const int tiles_per_col = (height + 64 - 1) >> 6;
+             ^
+
+/home/rex/clean_repro_a77c000/ablation_a77c000/gaussian_point_splatting.cu(941): warning #177-D: variable "expected_num_points" was declared but never referenced
+    uint32_t expected_num_points = static_cast<uint32_t>(importance);
+             ^
+
+/home/rex/clean_repro_a77c000/ablation_a77c000/gaussian_point_splatting.cu(755): warning #177-D: variable "expected_num_points" was declared but never referenced
+    uint32_t expected_num_points = static_cast<uint32_t>(importance);
+             ^
+

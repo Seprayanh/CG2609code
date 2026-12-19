@@ -1,0 +1,12 @@
+{
+  "scene": "riverside_boardwalk",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 29.696244430451205,
+    "ssim": 0.9012866303863611,
+    "lpips": 0.29154495398203534,
+    "flip": 0.09505071987708409
+  }
+}

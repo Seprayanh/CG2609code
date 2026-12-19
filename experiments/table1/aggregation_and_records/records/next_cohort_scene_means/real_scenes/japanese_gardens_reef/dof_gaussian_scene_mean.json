@@ -1,0 +1,12 @@
+{
+  "scene": "japanese_gardens_reef",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 27.991166917518758,
+    "ssim": 0.9267382214436207,
+    "lpips": 0.21898074944814047,
+    "flip": 0.10334522773822148
+  }
+}

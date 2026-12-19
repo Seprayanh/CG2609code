@@ -1,0 +1,17 @@
+{
+  "scene": "metal_arch_installation",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 28.590739690836276,
+    "ssim": 0.831969028770608,
+    "lpips": 0.5528202123112149,
+    "flip": 0.11918873174322976
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

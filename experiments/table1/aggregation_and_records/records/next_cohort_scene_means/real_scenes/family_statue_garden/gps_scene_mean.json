@@ -1,0 +1,17 @@
+{
+  "scene": "family_statue_garden",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 21.257408903232665,
+    "ssim": 0.5896827820490799,
+    "lpips": 0.6017898784743415,
+    "flip": 0.21798684530787998
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

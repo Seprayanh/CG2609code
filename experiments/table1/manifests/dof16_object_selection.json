@@ -1,0 +1,567 @@
+{
+  "source": "Met Open Access photo-derived 3DGS with synthetic orbital cameras (CC0-1.0)",
+  "background": [
+    1,
+    1,
+    1
+  ],
+  "width": 1920,
+  "groups": [
+    {
+      "group": 1,
+      "objects": [
+        {
+          "name": "cornet",
+          "display_name": "Cornet",
+          "camera_index": 2,
+          "camera_name": "orbit_090_el08",
+          "crop_uv": [
+            0.25,
+            0.28,
+            0.73,
+            0.71
+          ],
+          "focus_anchor_uv": [
+            0.5,
+            0.5
+          ],
+          "projected_coverage": 0.194,
+          "projected_depth_p15_p50_p85": [
+            1.657939,
+            1.776822,
+            1.85691
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "4e40bff13a498495022639ce662d6286c83b59ba31feb3c8b32835f77b0c8ffc",
+          "point_sha256": "4f7979e8363b9ac985571c0f28f67db67c17b5d396269c48673cf4e87b649f8f",
+          "met_object_id": 503577
+        },
+        {
+          "name": "spindle_back_armchair",
+          "display_name": "Spindle-back armchair",
+          "camera_index": 2,
+          "camera_name": "orbit_090_el08",
+          "crop_uv": [
+            0.5178,
+            0.3739,
+            0.7178,
+            0.7544
+          ],
+          "focus_anchor_uv": [
+            0.6178,
+            0.5642
+          ],
+          "projected_coverage": 0.2382,
+          "projected_depth_p15_p50_p85": [
+            1.587972,
+            1.758683,
+            1.915826
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "462136a807c2c670390af38f5e6c4933602d8c038d6577e0e536d744230d76a5",
+          "point_sha256": "204f1097ab40582dd35c0294030c0124114ec3b89a02fd89dd8f2606e688cb3c",
+          "met_object_id": 200
+        },
+        {
+          "name": "clock_watch",
+          "display_name": "Clock watch",
+          "camera_index": 7,
+          "camera_name": "orbit_315_el08",
+          "crop_uv": [
+            0.382,
+            0.1868,
+            0.621,
+            0.5014
+          ],
+          "focus_anchor_uv": [
+            0.5015,
+            0.3441
+          ],
+          "projected_coverage": 0.2599,
+          "projected_depth_p15_p50_p85": [
+            1.734543,
+            1.940461,
+            2.161863
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "9af61b0a66764f2908255c89133d665c0471e0ff8e1560f71cfbe4a64de5c654",
+          "point_sha256": "44647dc7ceb0865a2ce8fa7e378a64deb4e28d4f760eb0f818db8342ca1cf000",
+          "met_object_id": 194220
+        },
+        {
+          "name": "horse_head_armor",
+          "display_name": "Horse-head armor",
+          "camera_index": 9,
+          "camera_name": "orbit_045_el24",
+          "crop_uv": [
+            0.3993,
+            0.2234,
+            0.6672,
+            0.5265
+          ],
+          "focus_anchor_uv": [
+            0.5332,
+            0.3749
+          ],
+          "projected_coverage": 0.2339,
+          "projected_depth_p15_p50_p85": [
+            1.919938,
+            2.093301,
+            2.319699
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "95e562dccf2ab996b0e4042f69ed221d136cd7d2a18bd311b42d78d74662adbc",
+          "point_sha256": "4a759c477fa5c1793896676270ac4fd475902ffb7fed2de5e978c2709c67b975",
+          "met_object_id": 24251
+        },
+        {
+          "name": "faience_hippopotamus",
+          "display_name": "Faience hippopotamus",
+          "camera_index": 9,
+          "camera_name": "orbit_045_el24",
+          "crop_uv": [
+            0.1952,
+            0.3334,
+            0.4876,
+            0.5612
+          ],
+          "focus_anchor_uv": [
+            0.3414,
+            0.4473
+          ],
+          "projected_coverage": 0.2007,
+          "projected_depth_p15_p50_p85": [
+            1.535547,
+            1.783423,
+            2.071763
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "d7ec8c5afb7bf49331a9f76e3b165cd63d547d8c72db050bdfeee1a1ad1794d5",
+          "point_sha256": "50fe47b76df7266d6770a5ddf47e13ab2be0b224b76631abf23b039e3f3a7fab",
+          "met_object_id": 546220
+        },
+        {
+          "name": "lidded_teapot",
+          "display_name": "Lidded teapot",
+          "camera_index": 6,
+          "camera_name": "orbit_270_el08",
+          "crop_uv": [
+            0.5174,
+            0.4,
+            0.7856,
+            0.6627
+          ],
+          "focus_anchor_uv": [
+            0.6515,
+            0.5314
+          ],
+          "projected_coverage": 0.1968,
+          "projected_depth_p15_p50_p85": [
+            1.958448,
+            2.135288,
+            2.348309
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "26289089f8452e95ff6a558083c5acaef5e30afd773f44cb44f94b086e3e969d",
+          "point_sha256": "d48c8131bae9419ff07d3f889cce616142f8ddb37b9f93a0628f84e2252059ce",
+          "met_object_id": 460668
+        },
+        {
+          "name": "crossbow_brooch",
+          "display_name": "Crossbow brooch",
+          "camera_index": 3,
+          "camera_name": "orbit_135_el08",
+          "crop_uv": [
+            0.422,
+            0.3606,
+            0.7365,
+            0.6437
+          ],
+          "focus_anchor_uv": [
+            0.5792,
+            0.5022
+          ],
+          "projected_coverage": 0.2123,
+          "projected_depth_p15_p50_p85": [
+            1.67685,
+            1.825587,
+            2.073739
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "cffba55244306ea450e86890a3a9e3621b074be73d1df743ab38cdf8ad6cca0f",
+          "point_sha256": "58de1a1e0e35021b5ecb8e4925d91016820f44fcb39864d7ba30e0fbeee52594",
+          "met_object_id": 466286
+        }
+      ]
+    },
+    {
+      "group": 2,
+      "objects": [
+        {
+          "name": "grand_piano",
+          "display_name": "Grand piano",
+          "camera_index": 2,
+          "camera_name": "orbit_090_el08",
+          "crop_uv": [
+            0.156,
+            0.4103,
+            0.4649,
+            0.6311
+          ],
+          "focus_anchor_uv": [
+            0.3104,
+            0.5207
+          ],
+          "projected_coverage": 0.1779,
+          "projected_depth_p15_p50_p85": [
+            1.921031,
+            2.145665,
+            2.304292
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "0b0b419b94a58890926c0cc8fb1627393b25ad16dcc50715db90d3943184b485",
+          "point_sha256": "d8f1b66e82b84393154ca307584ec8488fe896f6f9111a8510bf2f909930b27a",
+          "met_object_id": 503677
+        },
+        {
+          "name": "secretary_desk",
+          "display_name": "Secretary desk",
+          "camera_index": 9,
+          "camera_name": "orbit_045_el24",
+          "crop_uv": [
+            0.3952,
+            0.2485,
+            0.6385,
+            0.5738
+          ],
+          "focus_anchor_uv": [
+            0.5169,
+            0.4111
+          ],
+          "projected_coverage": 0.2644,
+          "projected_depth_p15_p50_p85": [
+            1.526673,
+            1.710585,
+            1.923126
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "7842ce848b881dc10a11698579813ffb05d42cd47a8f6555cc6b94a0ed348dea",
+          "point_sha256": "bd526092aa20fc56bd856c6c7caafea72f855457fb8bf853ed52f8ffdbfb1f83",
+          "met_object_id": 459251
+        },
+        {
+          "name": "processional_cross",
+          "display_name": "Processional cross",
+          "camera_index": 14,
+          "camera_name": "orbit_270_el24",
+          "crop_uv": [
+            0.3326,
+            0.2804,
+            0.603,
+            0.6029
+          ],
+          "focus_anchor_uv": [
+            0.4678,
+            0.4416
+          ],
+          "projected_coverage": 0.127,
+          "projected_depth_p15_p50_p85": [
+            1.926714,
+            2.031748,
+            2.170383
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "d8a980d64a4d37a614df92824173c9ede15d85accfb01614197d01c7b3d68440",
+          "point_sha256": "e2f0232fe796dc9738ca5c6c659fa5993fe8184a4f95863b165efc3eec3cb92c",
+          "met_object_id": 464023
+        },
+        {
+          "name": "stone_ax_head",
+          "display_name": "Stone axe head",
+          "camera_index": 10,
+          "camera_name": "orbit_090_el24",
+          "crop_uv": [
+            0.5205,
+            0.1472,
+            0.7371,
+            0.494
+          ],
+          "focus_anchor_uv": [
+            0.6288,
+            0.3206
+          ],
+          "projected_coverage": 0.244,
+          "projected_depth_p15_p50_p85": [
+            1.878669,
+            2.080286,
+            2.281746
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "ffa6eff94701f30f45c6c92537bb5f4c424374584bd18ea66fdd618949f2e6a5",
+          "point_sha256": "3f43313933271a0411869d7940f1a1845f67caf0ba5b36af2569d73312b880ba",
+          "met_object_id": 552156
+        },
+        {
+          "name": "funerary_mask",
+          "display_name": "Funerary mask",
+          "camera_index": 6,
+          "camera_name": "orbit_270_el08",
+          "crop_uv": [
+            0.2963,
+            0.376,
+            0.6201,
+            0.6559
+          ],
+          "focus_anchor_uv": [
+            0.4582,
+            0.5159
+          ],
+          "projected_coverage": 0.3196,
+          "projected_depth_p15_p50_p85": [
+            1.940791,
+            2.001348,
+            2.071228
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "c5232d6c9847a9ce1237cb4247d5dc7f1d76aa5e67093bd2aa6b755eb18763bd",
+          "point_sha256": "de2a334b75b824107df45f1e63bd8fae53280cd4202ec5b3f76a7f83b2523398",
+          "met_object_id": 316699
+        },
+        {
+          "name": "leaf_dish",
+          "display_name": "Leaf dish",
+          "camera_index": 10,
+          "camera_name": "orbit_090_el24",
+          "crop_uv": [
+            0.5213,
+            0.5168,
+            0.867,
+            0.769
+          ],
+          "focus_anchor_uv": [
+            0.6942,
+            0.6429
+          ],
+          "projected_coverage": 0.2949,
+          "projected_depth_p15_p50_p85": [
+            1.736116,
+            1.846078,
+            1.954833
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "6cce1c1e9aee3311bbaa53fd7afd65982c49695b6ccb483d0d5122f11c950271",
+          "point_sha256": "9bfbf9a2e3f20b6d7977fcae34037dd71bc6631712bf5f977c6a2b1dbdcf7579",
+          "met_object_id": 42183
+        },
+        {
+          "name": "double_kohl_flask",
+          "display_name": "Double kohl flask",
+          "camera_index": 2,
+          "camera_name": "orbit_090_el08",
+          "crop_uv": [
+            0.25,
+            0.18,
+            0.75,
+            0.72
+          ],
+          "focus_anchor_uv": [
+            0.47,
+            0.49
+          ],
+          "projected_coverage": 0.2286,
+          "gaussians": 32768,
+          "camera_sha256": "973b58dbbb1f0328843781153597936f27db29fda9b2c769731524678e8d0fdb",
+          "point_sha256": "d8af2e7cb867b569c2668e3126eb13ad09c5f7647dcd04373ec4c5c2f2987280",
+          "met_object_id": 245658
+        }
+      ]
+    },
+    {
+      "group": 3,
+      "objects": [
+        {
+          "name": "saung_gauk_harp",
+          "display_name": "Saung gauk harp",
+          "camera_index": 13,
+          "camera_name": "orbit_225_el24",
+          "crop_uv": [
+            0.4349,
+            0.4451,
+            0.6533,
+            0.7492
+          ],
+          "focus_anchor_uv": [
+            0.5441,
+            0.5971
+          ],
+          "projected_coverage": 0.1024,
+          "projected_depth_p15_p50_p85": [
+            1.920635,
+            2.223586,
+            2.456054
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "ea8f4f3181eca09261758dbdb738cb02e10835c06065312e16ddc729dd47c5bd",
+          "point_sha256": "1d1d2f93e2bb27ab0281b0e84c2815ef09c39cbd15711d8cf5ca01a1f0ac6752",
+          "met_object_id": 502040
+        },
+        {
+          "name": "samurai_armor",
+          "display_name": "Samurai armor",
+          "camera_index": 8,
+          "camera_name": "orbit_000_el24",
+          "crop_uv": [
+            0.4452,
+            0.3212,
+            0.6452,
+            0.7105
+          ],
+          "focus_anchor_uv": [
+            0.5452,
+            0.5158
+          ],
+          "projected_coverage": 0.1592,
+          "projected_depth_p15_p50_p85": [
+            1.483237,
+            1.644493,
+            1.777855
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "04d38349e5dbbaf3ea5ab301c6427e2c095e19aedbb00a59fb4e110eb98e454e",
+          "point_sha256": "29af8959f1a39bdffa97b7ce36edb32cc5b903ac2e78d00e638f05478be6f317",
+          "met_object_id": 22521
+        },
+        {
+          "name": "carved_game_piece",
+          "display_name": "Carved game piece",
+          "camera_index": 10,
+          "camera_name": "orbit_090_el24",
+          "crop_uv": [
+            0.5221,
+            0.4039,
+            0.8018,
+            0.6686
+          ],
+          "focus_anchor_uv": [
+            0.6619,
+            0.5362
+          ],
+          "projected_coverage": 0.2552,
+          "projected_depth_p15_p50_p85": [
+            1.831162,
+            2.061124,
+            2.388884
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "3e0ac6e67120fc1d0a289f308163658ed8d4e94fe8afeae4c56b616b53cf4baf",
+          "point_sha256": "0421245a77daa8004907b7a0882b4968be10f9814955cbc711692376546ebaf8",
+          "met_object_id": 478566
+        },
+        {
+          "name": "candlestick",
+          "display_name": "Candlestick",
+          "camera_index": 8,
+          "camera_name": "orbit_000_el24",
+          "crop_uv": [
+            0.5125,
+            0.4587,
+            0.7125,
+            0.8151
+          ],
+          "focus_anchor_uv": [
+            0.6125,
+            0.6369
+          ],
+          "projected_coverage": 0.1822,
+          "projected_depth_p15_p50_p85": [
+            1.972394,
+            2.108294,
+            2.370114
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "e68ebea007508b917aff7f9261ff1f7b7892b44715020ec2d4a0448e42cf3bc7",
+          "point_sha256": "0a76d1bed398e12f59209fb07ce205d8f1b1f301d07cfb977171f30ac309d37c",
+          "met_object_id": 451832
+        },
+        {
+          "name": "caracalla_bust",
+          "display_name": "Caracalla bust",
+          "camera_index": 0,
+          "camera_name": "orbit_000_el08",
+          "crop_uv": [
+            0.5147,
+            0.1442,
+            0.7147,
+            0.4981
+          ],
+          "focus_anchor_uv": [
+            0.6147,
+            0.3211
+          ],
+          "projected_coverage": 0.2274,
+          "projected_depth_p15_p50_p85": [
+            1.642482,
+            1.816044,
+            1.991563
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "0f2f965353a8c31bc7745c45128137b6d830b9a5ae57f8ed6ad03f14cf47ecf9",
+          "point_sha256": "93d47c3d2092061d526a000b6093bd02dbc388544768b8bfd532fb6ac1d540db",
+          "met_object_id": 253592
+        },
+        {
+          "name": "reliquary_casket",
+          "display_name": "Reliquary casket",
+          "camera_index": 1,
+          "camera_name": "orbit_045_el08",
+          "crop_uv": [
+            0.4353,
+            0.2513,
+            0.7457,
+            0.5349
+          ],
+          "focus_anchor_uv": [
+            0.5905,
+            0.3931
+          ],
+          "projected_coverage": 0.3021,
+          "projected_depth_p15_p50_p85": [
+            1.645153,
+            1.912802,
+            2.236217
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "7a6aebd3f63271df61eed0a6cda7a400047b4d6fcee5b53f317a5145b018f458",
+          "point_sha256": "a2f0fb73d7469b657785031ad94582357bc3403a7cfe86daea9e4de0fc015a1f",
+          "met_object_id": 464490
+        },
+        {
+          "name": "mortar",
+          "display_name": "Mortar",
+          "camera_index": 8,
+          "camera_name": "orbit_000_el24",
+          "crop_uv": [
+            0.2165,
+            0.2547,
+            0.4764,
+            0.5546
+          ],
+          "focus_anchor_uv": [
+            0.3464,
+            0.4047
+          ],
+          "projected_coverage": 0.2349,
+          "projected_depth_p15_p50_p85": [
+            2.131555,
+            2.477438,
+            2.77409
+          ],
+          "gaussians": 32768,
+          "camera_sha256": "a6350b83a02dbed31e0cc1bbbf0395f460526784239ead208e6a07413849fb9a",
+          "point_sha256": "39fc237c0ea96baa00f8acbe49222627cd29175b3d01e33cedc25677a2bda164",
+          "met_object_id": 460437
+        }
+      ]
+    }
+  ]
+}

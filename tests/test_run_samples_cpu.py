@@ -3,7 +3,7 @@
 Builds case folders laid out like release samples-v1 (jobs file with a UTF-8 BOM,
 recorded_metrics.json, a timing-only case, a tiled case without a model), renders the
 reference with the numpy backend and checks the per-view rows, the per-configuration
-averages, the G3 byte-identity check and the skip of the tiled case.
+averages, the G1 / G2 / G3 byte-identity checks and the skip of the tiled case.
 """
 
 import json
@@ -34,7 +34,7 @@ for j in jobs:
     if j.get("save_pfm", True):
         with open(os.path.join(out, j["name"] + ".pfm"), "wb") as f:
             f.write(b"PF\n%d %d\n-1.0\n" % (W, H)); f.write(img[::-1].astype("<f4").tobytes())
-    ms = 10.0 if j.get("interleave_compaction", True) else 12.5
+    ms = {"G1": 17.5, "G2": 15.0}.get(os.environ.get("GPS_GPU_ABLATION"), 10.0 if j.get("interleave_compaction", True) else 12.5)
     json.dump({"name": j["name"], "gpu_ms_median": ms}, open(os.path.join(out, j["name"] + ".json"), "w"))
 '''
 
@@ -86,7 +86,8 @@ def main():
 
     out = os.path.join(tmp, "out")
     r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "run_samples.py"), os.path.join(tmp, "samples"),
-                        "--out", out, "--gps-bin", gps, "--ref-backend", "numpy", "--g3", "--no-lpips", "--no-flip"],
+                        "--out", out, "--gps-bin", gps, "--ablation-bin", gps, "--ref-backend", "numpy", "--g3",
+                        "--no-lpips", "--no-flip"],
                        capture_output=True, text=True)
     print(r.stdout[-3000:], r.stderr[-3000:])
     assert r.returncode == 0, "run_samples.py failed"
@@ -96,6 +97,9 @@ def main():
     cfg = res["per_config"]["objA_dof16"]
     assert cfg["views"] == 2 and abs(cfg["psnr"] - np.mean([v["psnr"] for v in res["per_view"]])) < 1e-9
     assert cfg["G3_identical_all"] is True and abs(cfg["speedup_G0_vs_G3"] - 1.25) < 1e-9
+    assert cfg["G1_identical_all"] is True and abs(cfg["speedup_G0_vs_G1"] - 1.75) < 1e-9
+    assert cfg["G2_identical_all"] is True and abs(cfg["speedup_G0_vs_G2"] - 1.5) < 1e-9
+    assert "GPS_GPU_ABLATION=G1" in r.stdout
     assert res["recorded"]["Ours_PSNR"] == "40.0"
 
     t = json.load(open(os.path.join(out, "1_Tiny_c000", "results.json")))

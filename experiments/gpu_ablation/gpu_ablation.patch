@@ -1,0 +1,590 @@
+--- a/src/core/rendering/passes/gaussian_point_splatting.cu
++++ b/src/core/rendering/passes/gaussian_point_splatting.cu
+@@ -8,6 +8,28 @@
+ #include <limits>
+ #include <tuple>
+ #include <stdexcept>
++
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++// Experiment-only switch. The standard dispatcher and kernels stay the default.
++static int gpuAblationMode() {
++    const char* mode = std::getenv("GPS_GPU_ABLATION");
++    if (mode && std::strcmp(mode, "G1") == 0) return 1;
++    if (mode && std::strcmp(mode, "G2") == 0) return 2;
++    return 0;
++}
++
++template<typename Kernel>
++static void logAblationResources(const char* label, Kernel kernel) {
++    cudaFuncAttributes info{};
++    cudaError_t status = cudaFuncGetAttributes(&info, kernel);
++    if (status != cudaSuccess) throw std::runtime_error(cudaGetErrorString(status));
++    std::fprintf(stderr, "GPU_ABLATION %s registers=%d local_bytes=%zu shared_bytes=%zu\n",
++        label, info.numRegs, info.localSizeBytes, info.sharedSizeBytes);
++}
++
+ 
+ 
+ // --------------------------------------
+@@ -404,7 +426,7 @@
+ // Each lane makes B = GPSDOF_COMPACT_BATCH point draws and screens their R^2 candidates. The matched
+ // (draw, class) pairs of the whole warp are packed densely (prefix sum over lanes) and evaluated by all
+ // 32 lanes, so no lane idles when a draw matches 0, 1 or several classes. Same splats, different order.
+-template<int R, bool MOTION, bool DOF>
++template<int R, bool MOTION, bool DOF, bool EARLY_CLASS_TEST = true>
+ __device__ __forceinline__ void splatGaussianPointInterleavedCompact(
+ 	uint32_t* __restrict__ s_stage,
+ 	const bool valid,
+@@ -483,12 +505,18 @@
+ 		const float2 xy = interleavedNormalPair(seed, opacity, use_unbiased_2d_splatting);
+ 		const glm::vec2 q0 = GpsDof::sample_point(base, L, xy.x, xy.y);
+ 		accepted = 0u;
++        if constexpr (EARLY_CLASS_TEST) {
+ #pragma unroll (CLASS_TEST_UNROLL)
+ 		for (int s = 0; s < N; ++s) {
+ 			const bool hit = GpsDof::class_hit<R, MOTION, DOF>(c_interleaveSamples.lens_px_x[s], c_interleaveSamples.lens_px_y[s],
+ 				c_interleaveSamples.shutter[s], s, q0, g, motion, depth_open, dz, inv_zf, g_max);
+ 			accepted |= (hit ? 1u : 0u) << s;
+ 		}
++        } else {
++            // Retain every (draw,class) pair from each valid lane. The consumer
++            // applies the same class predicate after computing the splat.
++            accepted = (1u << N) - 1u;
++        }
+ 		return q0;
+ 	};
+ 
+@@ -566,6 +594,14 @@
+ 			if (!GpsDof::class_splat<MOTION, DOF>(c_interleaveSamples.lens_px_x[s], c_interleaveSamples.lens_px_y[s],
+ 				c_interleaveSamples.shutter[s], q0, b, g_s, motion_s, z_open_s, dz_s, inv_zf, g_max,
+ 				ext, conic, GpsDof::stage_float(st[ST::OPACITY]), up_width, up_height, x, y, z_s)) continue;
++            if constexpr (!EARLY_CLASS_TEST) {
++                int checked_class = s;
++                // Keep the late predicate dependent on the successful splat.
++                asm volatile("" : "+r"(checked_class) : "r"(x), "r"(y));
++                if (!GpsDof::class_hit<R, MOTION, DOF>(c_interleaveSamples.lens_px_x[checked_class],
++                    c_interleaveSamples.lens_px_y[checked_class], c_interleaveSamples.shutter[checked_class], checked_class,
++                    q0, g_s, motion_s, z_open_s, dz_s, inv_zf, g_max)) continue;
++            }
+ 			uint64_t depth_bits;
+ 			if constexpr (MOTION)
+ 				depth_bits = GpsDof::depth_quantize(z_s, near_plane, far_plane, DEPTH_MAX) << DEPTH_SHIFT;
+@@ -774,6 +810,231 @@
+ 	}
+ }
+ 
++
++template<bool INTERLEAVED>
++__device__ __forceinline__ void gpuAblationPreprocess(
++	GPUGaussianScene scene,
++	const bool onlyPreviouslyOccludedGaussians,
++	uint32_t* __restrict__ d_gaussianPointWeights,
++	WEIGHT_MASK_TYPE* __restrict__ d_gaussianPointWeightMasksCurrent,
++	const WEIGHT_MASK_TYPE* __restrict__ d_gaussianPointWeightMasksPrevious,
++	//#ifdef ENABLE_FREEZING_CULLING
++	WEIGHT_MASK_TYPE* __restrict__ d_gaussianWeightFrameMask,
++	const bool freeze_culling,
++	//#endif    
++	uint64_t* __restrict__ imageBuffer,
++	const DepthMipChainDevice depthMipChain,
++	const GaussianBVH::GaussianBVHDevice gaussianBVHDev,
++	const glm::mat4 vpMatrix,
++	const glm::mat4 vMatrix,
++	const glm::mat4 camMatrix,
++	const glm::vec4* d_frustumPlanes,
++	const glm::vec2 tan_fov,
++	const glm::vec2 focal,
++	const int numGaussians,
++	const int up_width,
++	const int up_height,
++	const int frame_seed,
++	const int numPasses,
++	const float near_plane,
++	const float far_plane,
++	const bool enable_occlusion_culling,
++	const bool enable_hierarchical_culling,
++	const bool cull_small_gaussians,
++	const bool use_unbiased_2d_splatting,
++	const bool reduce_point_count,
++	const int supersampling_factor,
++	const int immediate_splat_threshold,
++	const CameraEffectsParams camFx
++) {
++	int idx = blockIdx.x * blockDim.x + threadIdx.x;
++	uint2 seed = Random::makeSeed(idx, frame_seed);
++
++	bool splats_points = false;
++	do {
++		if (idx >= numGaussians) break;
++
++		if (enable_hierarchical_culling && gaussianBVHDev.is_culled(idx)) {
++			break;
++		}
++
++#ifdef ENABLE_FREEZING_CULLING
++		if (freeze_culling && d_gaussianWeightFrameMask[idx] <= 0) break;
++#endif  
++
++		if (onlyPreviouslyOccludedGaussians && WorkloadDistributor::is_valid_weight(idx, d_gaussianPointWeightMasksPrevious)) {
++			break;
++		}
++
++		float opacity = scene.get_opacity(idx);
++		if (opacity <= 0.0f) break;
++
++		GaussianGeometry gaussianGeometry;
++		glm::vec4 proj_mean;
++		glm::vec2 pixel_mean;
++		glm::vec3 cov2d;
++		glm::ivec2 p_min_bounds, p_max_bounds;
++		float det, view_z;
++		float alpha_scale, alpha_cutoff;
++
++		if constexpr (INTERLEAVED) {
++			glm::vec2 p_open;
++			float depth_open;
++			alpha_scale = 1.0f;
++			alpha_cutoff = GPSDOF_ALPHA_CUTOFF;
++			if (!loadAndTransformGaussianInterleaved(
++				scene, idx, vpMatrix, vMatrix, tan_fov, focal,
++				up_width, up_height, supersampling_factor, camFx,
++				gaussianGeometry, proj_mean, pixel_mean, cov2d,
++				p_min_bounds, p_max_bounds, det, view_z,
++				p_open, depth_open))
++			{
++				break;
++			}
++		}
++		else {
++			if (!loadAndTransformGaussian(
++				scene, idx, vpMatrix, vMatrix, tan_fov, focal,
++				up_width, up_height, supersampling_factor, camFx,
++				gaussianGeometry, proj_mean, pixel_mean, cov2d,
++				p_min_bounds, p_max_bounds, det, view_z,
++				alpha_scale, alpha_cutoff))
++			{
++				break;
++			}
++		}
++		opacity *= alpha_scale;
++
++		// Frustum culling
++		if (p_min_bounds.x >= up_width || p_min_bounds.y >= up_height || p_max_bounds.x < 0 || p_max_bounds.y < 0) {
++			break;
++		}
++
++		if (cull_small_gaussians) {
++			float _trace = cov2d.x + cov2d.z;
++			float _traceOver2 = 0.5f * _trace;
++			float _term2 = __fsqrt_rn(fmaxf(0.1f, _traceOver2 * _traceOver2 - det));
++			float _eigenValue1 = _traceOver2 + _term2;
++			float _eigenValue2 = _traceOver2 - _term2;
++
++			if (_eigenValue1 < 0.02f || _eigenValue2 < 0.02f) break;
++		}
++
++		constexpr float TWO_PI = 2.0f * 3.14159265358979323846f;
++		float importance = 0.0f;
++		float s_det = __fsqrt_rn(det);
++
++		if (use_unbiased_2d_splatting) {
++			importance = TWO_PI * s_det * Random::dilog(opacity);
++		}
++		else {
++			importance = opacity * TWO_PI * s_det;
++		}
++
++		if (enable_occlusion_culling && depth_mip_is_occluded(depthMipChain, proj_mean.z, p_min_bounds / supersampling_factor, p_max_bounds / supersampling_factor)) {
++			break;
++		}
++
++		float K = static_cast<float>(supersampling_factor * supersampling_factor * POINTS_PER_KERNEL);
++		if (!reduce_point_count) K = 1.0f;
++
++		uint32_t expected_num_points = static_cast<uint32_t>(importance);
++		uint32_t num_points = 0;
++
++		if (use_unbiased_2d_splatting)
++			num_points = Random::poisson(seed, importance);
++		else
++			num_points = Random::stochastic_round(importance, Random::pcg2d(seed).x);
++
++		if (K > 1)
++			num_points = Random::stochastic_round(static_cast<float>(num_points) / K, Random::pcg2d(seed).x);
++
++		if (num_points <= 0)  break;
++
++		num_points = glm::min(num_points, (uint32_t)(up_width * up_height / (2 * K)));
++
++#ifndef DISABLE_SPHERICAL_HARMONICS
++		glm::vec3 cameraPosition = glm::vec3(camMatrix[3]);
++		scene.set_color(idx, scene.get_sh(idx, 4, gaussianGeometry.mean, cameraPosition));
++#endif
++
++#ifdef  ENABLE_IMMEDIATE_SPLATTING
++		if (!INTERLEAVED && num_points <= immediate_splat_threshold) {
++			// Inline splat small point counts to save global memory and future kernel execution
++			if constexpr (!INTERLEAVED) splatGaussianPoint(
++				idx, num_points, scene, imageBuffer, seed,
++				pixel_mean, cov2d, p_min_bounds, p_max_bounds,
++				det, view_z, up_width, up_height, numPasses,
++				near_plane, far_plane, use_unbiased_2d_splatting,
++				reduce_point_count, supersampling_factor,
++				alpha_scale, alpha_cutoff
++			);
++
++			// Set pointcount to 0 so the points WorkloadDistributor skips it later
++			d_gaussianPointWeights[idx] = 0;
++			splats_points = false;
++		}
++		else 
++#endif
++		{
++			d_gaussianPointWeights[idx] = num_points;
++			splats_points = true;
++		}
++
++#ifdef ENABLE_FREEZING_CULLING
++		d_gaussianWeightFrameMask[idx] = 1;
++#endif 
++	} while (false);
++
++	uint32_t points_mask = __ballot_sync(0xffffffff, splats_points);
++	if ((threadIdx.x & 31) == 0) {
++		uint32_t warpBase = idx & ~31u;
++		uint32_t wordIdx = warpBase >> 5;
++		if (warpBase < numGaussians) {
++			d_gaussianPointWeightMasksCurrent[wordIdx] = points_mask;
++		}
++	}
++}
++
++__global__ void gpuAblationPreprocessUnified(
++	GPUGaussianScene scene,
++	const bool onlyPreviouslyOccludedGaussians,
++	uint32_t* __restrict__ d_gaussianPointWeights,
++	WEIGHT_MASK_TYPE* __restrict__ d_gaussianPointWeightMasksCurrent,
++	const WEIGHT_MASK_TYPE* __restrict__ d_gaussianPointWeightMasksPrevious,
++	//#ifdef ENABLE_FREEZING_CULLING
++	WEIGHT_MASK_TYPE* __restrict__ d_gaussianWeightFrameMask,
++	const bool freeze_culling,
++	//#endif    
++	uint64_t* __restrict__ imageBuffer,
++	const DepthMipChainDevice depthMipChain,
++	const GaussianBVH::GaussianBVHDevice gaussianBVHDev,
++	const glm::mat4 vpMatrix,
++	const glm::mat4 vMatrix,
++	const glm::mat4 camMatrix,
++	const glm::vec4* d_frustumPlanes,
++	const glm::vec2 tan_fov,
++	const glm::vec2 focal,
++	const int numGaussians,
++	const int up_width,
++	const int up_height,
++	const int frame_seed,
++	const int numPasses,
++	const float near_plane,
++	const float far_plane,
++	const bool enable_occlusion_culling,
++	const bool enable_hierarchical_culling,
++	const bool cull_small_gaussians,
++	const bool use_unbiased_2d_splatting,
++	const bool reduce_point_count,
++	const int supersampling_factor,
++	const int immediate_splat_threshold,
++	const CameraEffectsParams camFx
++) {
++    if (camFx.interleaved) gpuAblationPreprocess<true>(scene, onlyPreviouslyOccludedGaussians, d_gaussianPointWeights, d_gaussianPointWeightMasksCurrent, d_gaussianPointWeightMasksPrevious, d_gaussianWeightFrameMask, freeze_culling, imageBuffer, depthMipChain, gaussianBVHDev, vpMatrix, vMatrix, camMatrix, d_frustumPlanes, tan_fov, focal, numGaussians, up_width, up_height, frame_seed, numPasses, near_plane, far_plane, enable_occlusion_culling, enable_hierarchical_culling, cull_small_gaussians, use_unbiased_2d_splatting, reduce_point_count, supersampling_factor, immediate_splat_threshold, camFx);
++    else gpuAblationPreprocess<false>(scene, onlyPreviouslyOccludedGaussians, d_gaussianPointWeights, d_gaussianPointWeightMasksCurrent, d_gaussianPointWeightMasksPrevious, d_gaussianWeightFrameMask, freeze_culling, imageBuffer, depthMipChain, gaussianBVHDev, vpMatrix, vMatrix, camMatrix, d_frustumPlanes, tan_fov, focal, numGaussians, up_width, up_height, frame_seed, numPasses, near_plane, far_plane, enable_occlusion_culling, enable_hierarchical_culling, cull_small_gaussians, use_unbiased_2d_splatting, reduce_point_count, supersampling_factor, immediate_splat_threshold, camFx);
++}
++
+ static void launch_preprocessKernel(GPUGaussianScene& scene, const bool onlyPreviouslyOccludedGaussians,
+ 	uint32_t* __restrict__ d_gaussianPointWeights,
+ 	WEIGHT_MASK_TYPE* __restrict__ d_gaussianPointWeightMasksCurrent,
+@@ -813,6 +1074,12 @@
+ 	dim3 grid = makeGrid1D(numGaussians, blockSize);
+ 
+ 	auto kernel = interleaved ? preprocessGaussiansKernel<true> : preprocessGaussiansKernel<false>;
++    if (gpuAblationMode() == 1) kernel = gpuAblationPreprocessUnified;
++    static bool resource_logged = false;
++    if (!resource_logged) {
++        logAblationResources("preprocess", kernel);
++        resource_logged = true;
++    }
+ 	KERNEL_LAUNCH(kernel, grid, blockSize,
+ 		scene,
+ 		onlyPreviouslyOccludedGaussians,
+@@ -909,7 +1176,7 @@
+ 
+ // [SCPS] Splat kernel, one thread per (Gaussian, point batch). Template: R (classes R x R), MOTION
+ // (motion blur on), COMPACT (multi-draw warp compaction).
+-template<int R, bool MOTION, bool COMPACT>
++template<int R, bool MOTION, bool COMPACT, bool EARLY_CLASS_TEST = true>
+ __global__ void splatGaussianPointsKernelInterleaved(
+ 	const GPUGaussianScene scene,
+ 	const uint32_t* __restrict__ d_gaussian_indices,
+@@ -964,7 +1231,7 @@
+ 		int K = supersampling_factor * supersampling_factor * POINTS_PER_KERNEL;
+ 		if (!reduce_point_count) K = 1;
+ 
+-#define GPSDOF_SPLAT_ILC(DD) splatGaussianPointInterleavedCompact<R, MOTION, DD>(s_stage, valid, color, opacity, \
++#define GPSDOF_SPLAT_ILC(DD) splatGaussianPointInterleavedCompact<R, MOTION, DD, EARLY_CLASS_TEST>(s_stage, valid, color, opacity, \
+ 			depthBuffer, seed, pixel_mean, p_open, -view_z, depth_open, cov2d, det, up_width, up_height, numPasses, \
+ 			near_plane, far_plane, use_unbiased_2d_splatting, K, camFx)
+ 		if constexpr (MOTION) {
+@@ -1020,6 +1287,229 @@
+ 	}
+ #undef GPSDOF_SPLAT_IL
+ 	}
++}
++
++
++__device__ __forceinline__ void gpuAblationSplatPlain(
++	const GPUGaussianScene scene,
++	const uint32_t* __restrict__ d_gaussian_indices,
++	uint64_t* __restrict__ depthBuffer,
++	const glm::mat4 vpMatrix,
++	const glm::mat4 vMatrix,
++	const glm::mat4 camMatrix,
++	const glm::vec2 tan_fov,
++	const glm::vec2 focal,
++	const int up_width,
++	const int up_height,
++	const int numPasses,
++	const int frame_seed,
++	const int numPoints,
++	const float near_plane,
++	const float far_plane,
++	const bool use_unbiased_2d_splatting,
++	const bool reduce_point_count,
++	const int supersampling_factor,
++	const CameraEffectsParams camFx
++) {
++	int idx = blockIdx.x * blockDim.x + threadIdx.x;
++	if (idx >= numPoints) return;
++
++	uint2 seed = Random::makeSeed(idx, frame_seed);
++	uint32_t g_i = d_gaussian_indices[idx];
++
++	GaussianGeometry gaussianGeometry;
++	glm::vec4 proj_mean;
++	glm::vec2 pixel_mean;
++	glm::vec3 cov2d;
++	glm::ivec2 p_min_bounds, p_max_bounds;
++	float det, view_z;
++	float alpha_scale, alpha_cutoff;
++
++	if (!loadAndTransformGaussian(
++		scene, g_i, vpMatrix, vMatrix, tan_fov, focal,
++		up_width, up_height, supersampling_factor, camFx,
++		gaussianGeometry, proj_mean, pixel_mean, cov2d,
++		p_min_bounds, p_max_bounds, det, view_z,
++		alpha_scale, alpha_cutoff))
++	{
++		return;
++	}
++
++	splatGaussianPoint(
++		g_i, 1, scene, depthBuffer, seed,
++		pixel_mean, cov2d, p_min_bounds, p_max_bounds,
++		det, view_z, up_width, up_height, numPasses,
++		near_plane, far_plane, use_unbiased_2d_splatting,
++		reduce_point_count, supersampling_factor,
++		alpha_scale, alpha_cutoff
++	);
++}
++
++template<int R, bool MOTION, bool COMPACT>
++__device__ __forceinline__ void gpuAblationSplatInterleaved(
++	const GPUGaussianScene scene,
++	const uint32_t* __restrict__ d_gaussian_indices,
++	uint64_t* __restrict__ depthBuffer,
++	const glm::mat4 vpMatrix,
++	const glm::mat4 vMatrix,
++	const glm::mat4 camMatrix,
++	const glm::vec2 tan_fov,
++	const glm::vec2 focal,
++	const int up_width,
++	const int up_height,
++	const int numPasses,
++	const int frame_seed,
++	const int numPoints,
++	const float near_plane,
++	const float far_plane,
++	const bool use_unbiased_2d_splatting,
++	const bool reduce_point_count,
++	const int supersampling_factor,
++	const CameraEffectsParams camFx, uint32_t* s_stage
++) {
++	static_assert(!COMPACT || R > 1, "R = 1 has no class divergence and is never compacted");
++	if constexpr (COMPACT) {
++		// Unified kernel supplies the shared staging buffer.
++		const int idx = blockIdx.x * blockDim.x + threadIdx.x;
++		const bool in_range = idx < numPoints;
++		uint2 seed = Random::makeSeed(idx, frame_seed);
++		const uint32_t g_i = in_range ? d_gaussian_indices[idx] : 0u;
++
++		GaussianGeometry gaussianGeometry;
++		glm::vec4 proj_mean;
++		glm::vec2 pixel_mean(0.0f);
++		glm::vec3 cov2d(1.0f, 0.0f, 1.0f);
++		glm::ivec2 p_min_bounds, p_max_bounds;
++		float det = 1.0f, view_z = -1.0f;
++		glm::vec2 p_open(0.0f);
++		float depth_open = 1.0f;
++		const bool valid = in_range && loadAndTransformGaussianInterleaved(
++			scene, g_i, vpMatrix, vMatrix, tan_fov, focal,
++			up_width, up_height, supersampling_factor, camFx,
++			gaussianGeometry, proj_mean, pixel_mean, cov2d,
++			p_min_bounds, p_max_bounds, det, view_z,
++			p_open, depth_open);
++		if (__ballot_sync(0xffffffffu, valid) == 0u) return;
++
++		uint64_t color = 0u;
++		float opacity = 0.0f;
++		if (valid) {
++			color = scene.get_color(g_i);
++			opacity = scene.get_opacity(g_i);
++		}
++		int K = supersampling_factor * supersampling_factor * POINTS_PER_KERNEL;
++		if (!reduce_point_count) K = 1;
++
++#define GPSDOF_SPLAT_ILC(DD) splatGaussianPointInterleavedCompact<R, MOTION, DD>(s_stage, valid, color, opacity, \
++			depthBuffer, seed, pixel_mean, p_open, -view_z, depth_open, cov2d, det, up_width, up_height, numPasses, \
++			near_plane, far_plane, use_unbiased_2d_splatting, K, camFx)
++		if constexpr (MOTION) {
++			if (camFx.dof_enabled) GPSDOF_SPLAT_ILC(true);
++			else GPSDOF_SPLAT_ILC(false);
++		}
++		else {
++			GPSDOF_SPLAT_ILC(true);
++		}
++#undef GPSDOF_SPLAT_ILC
++		return;
++	}
++	else {
++	int idx = blockIdx.x * blockDim.x + threadIdx.x;
++	if (idx >= numPoints) return;
++
++	uint2 seed = Random::makeSeed(idx, frame_seed);
++	uint32_t g_i = d_gaussian_indices[idx];
++
++	GaussianGeometry gaussianGeometry;
++	glm::vec4 proj_mean;
++	glm::vec2 pixel_mean;
++	glm::vec3 cov2d;
++	glm::ivec2 p_min_bounds, p_max_bounds;
++	float det, view_z;
++	glm::vec2 p_open;
++	float depth_open;
++
++	if (!loadAndTransformGaussianInterleaved(
++		scene, g_i, vpMatrix, vMatrix, tan_fov, focal,
++		up_width, up_height, supersampling_factor, camFx,
++		gaussianGeometry, proj_mean, pixel_mean, cov2d,
++		p_min_bounds, p_max_bounds, det, view_z,
++		p_open, depth_open))
++	{
++		return;
++	}
++
++	const uint64_t color = scene.get_color(g_i);
++	const float opacity = scene.get_opacity(g_i);
++	int K = supersampling_factor * supersampling_factor * POINTS_PER_KERNEL;
++	if (!reduce_point_count) K = 1;
++
++#define GPSDOF_SPLAT_IL(DD) splatGaussianPointInterleaved<R, MOTION, DD>(color, opacity, 1, depthBuffer, seed, \
++		pixel_mean, p_open, -view_z, depth_open, cov2d, det, up_width, up_height, numPasses, \
++		near_plane, far_plane, use_unbiased_2d_splatting, K, camFx)
++	if constexpr (MOTION) {
++		if (camFx.dof_enabled) GPSDOF_SPLAT_IL(true);
++		else GPSDOF_SPLAT_IL(false);
++	}
++	else {
++		GPSDOF_SPLAT_IL(true);
++	}
++#undef GPSDOF_SPLAT_IL
++	}
++}
++
++__global__ void gpuAblationSplatUnified(
++	const GPUGaussianScene scene,
++	const uint32_t* __restrict__ d_gaussian_indices,
++	uint64_t* __restrict__ depthBuffer,
++	const glm::mat4 vpMatrix,
++	const glm::mat4 vMatrix,
++	const glm::mat4 camMatrix,
++	const glm::vec2 tan_fov,
++	const glm::vec2 focal,
++	const int up_width,
++	const int up_height,
++	const int numPasses,
++	const int frame_seed,
++	const int numPoints,
++	const float near_plane,
++	const float far_plane,
++	const bool use_unbiased_2d_splatting,
++	const bool reduce_point_count,
++	const int supersampling_factor,
++	const CameraEffectsParams camFx
++) {
++    if (!camFx.interleaved) {
++        gpuAblationSplatPlain(scene, d_gaussian_indices, depthBuffer, vpMatrix, vMatrix, camMatrix, tan_fov, focal, up_width, up_height, numPasses, frame_seed, numPoints, near_plane, far_plane, use_unbiased_2d_splatting, reduce_point_count, supersampling_factor, camFx);
++        return;
++    }
++    __shared__ uint32_t stage[GPSDOF_COMPACT_MAX_BLOCK * GpsDof::CompactStage<true>::STRIDE];
++    const bool motion = camFx.camera_motion_enabled || camFx.object_motion_enabled;
++    
++    if (camFx.R == 2) {
++        if (camFx.compaction) {
++            if (motion) gpuAblationSplatInterleaved<2, true, true>(scene, d_gaussian_indices, depthBuffer, vpMatrix, vMatrix, camMatrix, tan_fov, focal, up_width, up_height, numPasses, frame_seed, numPoints, near_plane, far_plane, use_unbiased_2d_splatting, reduce_point_count, supersampling_factor, camFx, stage);
++            else gpuAblationSplatInterleaved<2, false, true>(scene, d_gaussian_indices, depthBuffer, vpMatrix, vMatrix, camMatrix, tan_fov, focal, up_width, up_height, numPasses, frame_seed, numPoints, near_plane, far_plane, use_unbiased_2d_splatting, reduce_point_count, supersampling_factor, camFx, stage);
++        } else {
++            if (motion) gpuAblationSplatInterleaved<2, true, false>(scene, d_gaussian_indices, depthBuffer, vpMatrix, vMatrix, camMatrix, tan_fov, focal, up_width, up_height, numPasses, frame_seed, numPoints, near_plane, far_plane, use_unbiased_2d_splatting, reduce_point_count, supersampling_factor, camFx, stage);
++            else gpuAblationSplatInterleaved<2, false, false>(scene, d_gaussian_indices, depthBuffer, vpMatrix, vMatrix, camMatrix, tan_fov, focal, up_width, up_height, numPasses, frame_seed, numPoints, near_plane, far_plane, use_unbiased_2d_splatting, reduce_point_count, supersampling_factor, camFx, stage);
++        }
++        return;
++    }
++
++    if (camFx.R == 4) {
++        if (camFx.compaction) {
++            if (motion) gpuAblationSplatInterleaved<4, true, true>(scene, d_gaussian_indices, depthBuffer, vpMatrix, vMatrix, camMatrix, tan_fov, focal, up_width, up_height, numPasses, frame_seed, numPoints, near_plane, far_plane, use_unbiased_2d_splatting, reduce_point_count, supersampling_factor, camFx, stage);
++            else gpuAblationSplatInterleaved<4, false, true>(scene, d_gaussian_indices, depthBuffer, vpMatrix, vMatrix, camMatrix, tan_fov, focal, up_width, up_height, numPasses, frame_seed, numPoints, near_plane, far_plane, use_unbiased_2d_splatting, reduce_point_count, supersampling_factor, camFx, stage);
++        } else {
++            if (motion) gpuAblationSplatInterleaved<4, true, false>(scene, d_gaussian_indices, depthBuffer, vpMatrix, vMatrix, camMatrix, tan_fov, focal, up_width, up_height, numPasses, frame_seed, numPoints, near_plane, far_plane, use_unbiased_2d_splatting, reduce_point_count, supersampling_factor, camFx, stage);
++            else gpuAblationSplatInterleaved<4, false, false>(scene, d_gaussian_indices, depthBuffer, vpMatrix, vMatrix, camMatrix, tan_fov, focal, up_width, up_height, numPasses, frame_seed, numPoints, near_plane, far_plane, use_unbiased_2d_splatting, reduce_point_count, supersampling_factor, camFx, stage);
++        }
++        return;
++    }
++
++    if (motion) gpuAblationSplatInterleaved<1, true, false>(scene, d_gaussian_indices, depthBuffer, vpMatrix, vMatrix, camMatrix, tan_fov, focal, up_width, up_height, numPasses, frame_seed, numPoints, near_plane, far_plane, use_unbiased_2d_splatting, reduce_point_count, supersampling_factor, camFx, stage);
++    else gpuAblationSplatInterleaved<1, false, false>(scene, d_gaussian_indices, depthBuffer, vpMatrix, vMatrix, camMatrix, tan_fov, focal, up_width, up_height, numPasses, frame_seed, numPoints, near_plane, far_plane, use_unbiased_2d_splatting, reduce_point_count, supersampling_factor, camFx, stage);
+ }
+ 
+ static void launch_splatPointsKernel(GPUGaussianScene& scene,
+@@ -1060,8 +1550,20 @@
+ 		default: kernel = motion ? splatGaussianPointsKernelInterleaved<1, true, false> : splatGaussianPointsKernelInterleaved<1, false, false>; break;
+ 		}
+ 	}
+-	int blockSize = suggestBlockSize(kernel);
+-	if (compact) {
++	const int gpu_ablation = gpuAblationMode();
++    if (gpu_ablation == 1) kernel = gpuAblationSplatUnified;
++    if (gpu_ablation == 2) {
++        if (!compact || camFx.R != 2 || !camFx.dof_enabled || camFx.camera_motion_enabled || camFx.object_motion_enabled)
++            throw std::runtime_error("G2 requires compacted R=2 DoF-only rendering");
++        kernel = splatGaussianPointsKernelInterleaved<2, false, true, false>;
++    }
++    static bool resource_logged = false;
++    if (!resource_logged) {
++        logAblationResources("splat", kernel);
++        resource_logged = true;
++    }
++    int blockSize = suggestBlockSize(kernel);
++    if (compact) {
+ 		int minGridSize = 0, bs = 0;
+ 		cudaOccupancyMaxPotentialBlockSize(&minGridSize, &bs, kernel, 0, GPSDOF_COMPACT_MAX_BLOCK);
+ 		blockSize = bs > 0 ? bs : GPSDOF_COMPACT_MAX_BLOCK;

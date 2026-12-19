@@ -1,0 +1,12 @@
+{
+  "scene": "green_panel_elevator_lobby",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 32.08509545911316,
+    "ssim": 0.9542000483908796,
+    "lpips": 0.18728671967983246,
+    "flip": 0.06044084702928861
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "scene": "terracotta_oil_lamp",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 51.42132691597152,
+    "ssim": 0.9982087488037005,
+    "lpips": 0.00928570982068777,
+    "flip": 0.005911420565098524
+  },
+  "seeds": [
+    17
+  ]
+}

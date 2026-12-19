@@ -1,0 +1,12 @@
+{
+  "scene": "hillside_tree_and_stone_wall",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 23.875858893128775,
+    "ssim": 0.6764329004104033,
+    "lpips": 0.4872242212295532,
+    "flip": 0.2143645187218984
+  }
+}

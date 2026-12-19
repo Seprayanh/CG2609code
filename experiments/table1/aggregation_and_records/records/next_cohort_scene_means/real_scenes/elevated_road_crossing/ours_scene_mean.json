@@ -1,0 +1,17 @@
+{
+  "scene": "elevated_road_crossing",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 39.82315283116613,
+    "ssim": 0.942334555837685,
+    "lpips": 0.5172734326786466,
+    "flip": 0.03830679857896434
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

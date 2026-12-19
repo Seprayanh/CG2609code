@@ -1,0 +1,17 @@
+{
+  "scene": "fenced_service_alley",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 28.58462832884081,
+    "ssim": 0.8387014893452871,
+    "lpips": 0.5525206592347887,
+    "flip": 0.11693599571784337
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

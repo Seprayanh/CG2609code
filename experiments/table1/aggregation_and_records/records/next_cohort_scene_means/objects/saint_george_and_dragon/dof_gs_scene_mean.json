@@ -1,0 +1,12 @@
+{
+  "scene": "saint_george_and_dragon",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 38.46971469280439,
+    "ssim": 0.9965470724280969,
+    "lpips": 0.004824959672987461,
+    "flip": 0.009438982233405113
+  }
+}

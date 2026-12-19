@@ -1,0 +1,12 @@
+{
+  "scene": "samurai_armor",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 30.591677821384863,
+    "ssim": 0.990876005100891,
+    "lpips": 0.012044474482536316,
+    "flip": 0.01703457534313202
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "processional_cross",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 40.13778070190764,
+    "ssim": 0.9965178346714244,
+    "lpips": 0.0045531983487308025,
+    "flip": 0.010095520876348019
+  }
+}

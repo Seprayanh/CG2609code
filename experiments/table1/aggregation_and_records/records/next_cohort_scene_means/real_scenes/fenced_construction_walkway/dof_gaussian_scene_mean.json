@@ -1,0 +1,12 @@
+{
+  "scene": "fenced_construction_walkway",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 30.387343532232745,
+    "ssim": 0.9431082847499258,
+    "lpips": 0.2322222888469696,
+    "flip": 0.11635117481152217
+  }
+}

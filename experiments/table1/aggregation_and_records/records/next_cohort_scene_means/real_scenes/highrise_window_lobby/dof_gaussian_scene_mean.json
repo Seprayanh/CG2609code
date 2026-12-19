@@ -1,0 +1,12 @@
+{
+  "scene": "highrise_window_lobby",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 36.37722200235703,
+    "ssim": 0.986761776105177,
+    "lpips": 0.07997557272513707,
+    "flip": 0.04989763473471006
+  }
+}

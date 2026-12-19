@@ -1,0 +1,15 @@
+{
+  "scene": "philosopher_lamp_stand",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 49.954611285424456,
+    "ssim": 0.9978506666473744,
+    "lpips": 0.02408086135983467,
+    "flip": 0.004798614885658026
+  },
+  "seeds": [
+    17
+  ]
+}

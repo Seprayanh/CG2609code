@@ -1,0 +1,12 @@
+{
+  "scene": "hillside_park_road",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 25.58381883365059,
+    "ssim": 0.6951000519131754,
+    "lpips": 0.4552513062953949,
+    "flip": 0.18527726332346597
+  }
+}

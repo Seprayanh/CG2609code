@@ -1,0 +1,12 @@
+{
+  "scene": "colorful_exhibition_hall",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 39.64893376203592,
+    "ssim": 0.9965463366066791,
+    "lpips": 0.024962568655610085,
+    "flip": 0.037298103173573814
+  }
+}

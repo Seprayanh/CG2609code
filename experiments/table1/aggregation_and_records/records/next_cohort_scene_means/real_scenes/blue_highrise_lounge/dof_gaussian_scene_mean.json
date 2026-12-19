@@ -1,0 +1,12 @@
+{
+  "scene": "blue_highrise_lounge",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 39.929553165146004,
+    "ssim": 0.9956164214584312,
+    "lpips": 0.035864281157652535,
+    "flip": 0.030157339448730152
+  }
+}

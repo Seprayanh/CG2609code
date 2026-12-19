@@ -1,0 +1,17 @@
+{
+  "scene": "shuttered_shop_stairway",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 36.865536757569885,
+    "ssim": 0.9236896934120112,
+    "lpips": 0.5260854065418243,
+    "flip": 0.06337450982795821
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

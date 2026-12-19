@@ -1,0 +1,15 @@
+{
+  "scene": "long_snouted_animal",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 57.064547816053796,
+    "ssim": 0.9994963490809717,
+    "lpips": 0.006581696681678295,
+    "flip": 0.00415270309895277
+  },
+  "seeds": [
+    17
+  ]
+}

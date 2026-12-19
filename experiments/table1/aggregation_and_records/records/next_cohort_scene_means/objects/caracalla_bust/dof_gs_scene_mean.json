@@ -1,0 +1,12 @@
+{
+  "scene": "caracalla_bust",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 38.497233927648466,
+    "ssim": 0.9962251118634012,
+    "lpips": 0.0070955390110611916,
+    "flip": 0.009733675979077816
+  }
+}

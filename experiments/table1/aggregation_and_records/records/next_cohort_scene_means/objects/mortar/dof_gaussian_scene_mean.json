@@ -1,0 +1,12 @@
+{
+  "scene": "mortar",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 31.20667743996675,
+    "ssim": 0.9906525743658054,
+    "lpips": 0.009519867599010468,
+    "flip": 0.01652279868721962
+  }
+}

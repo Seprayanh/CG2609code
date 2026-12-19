@@ -1,0 +1,12 @@
+{
+  "scene": "marble_market_woman",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 34.26650112862866,
+    "ssim": 0.9942039740503109,
+    "lpips": 0.007028557360172272,
+    "flip": 0.012242933735251427
+  }
+}

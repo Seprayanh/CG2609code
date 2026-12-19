@@ -1,0 +1,12 @@
+{
+  "scene": "lecture_theater",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 36.322167741914484,
+    "ssim": 0.9907670989986782,
+    "lpips": 0.04326518004139265,
+    "flip": 0.03898379889627298
+  }
+}

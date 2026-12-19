@@ -1,0 +1,12 @@
+{
+  "scene": "lion_head_helmet",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 33.039360792107075,
+    "ssim": 0.9922578473563526,
+    "lpips": 0.013497615233063698,
+    "flip": 0.015438228845596313
+  }
+}

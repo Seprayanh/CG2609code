@@ -1,0 +1,12 @@
+{
+  "scene": "antique_table",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 24.62448410273659,
+    "ssim": 0.9697122728473083,
+    "lpips": 0.04456645995378494,
+    "flip": 0.02961358241736889
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "secretary_desk",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 28.70969696566698,
+    "ssim": 0.9855677463167387,
+    "lpips": 0.014526471495628357,
+    "flip": 0.026454243808984756
+  }
+}

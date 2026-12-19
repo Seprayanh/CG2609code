@@ -1,0 +1,17 @@
+{
+  "scene": "brick_restaurant_storefront",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 37.691848193279334,
+    "ssim": 0.9012146856124662,
+    "lpips": 0.560687243938446,
+    "flip": 0.05109660161866082
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

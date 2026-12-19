@@ -1,0 +1,12 @@
+{
+  "scene": "panama_reef",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 30.350257595008785,
+    "ssim": 0.9505318358240237,
+    "lpips": 0.16642998158931732,
+    "flip": 0.0776787834862868
+  }
+}

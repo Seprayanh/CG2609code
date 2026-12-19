@@ -1,0 +1,12 @@
+{
+  "scene": "double_kohl_flask",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 35.13010305313564,
+    "ssim": 0.9941357738441523,
+    "lpips": 0.007491639349609613,
+    "flip": 0.01399360690265894
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "scene": "wooden_bench_chest",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 37.7940073201553,
+    "ssim": 0.9906303825836519,
+    "lpips": 0.04968908429145813,
+    "flip": 0.00939523708075285
+  },
+  "seeds": [
+    17
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "scene": "spiral_stair_garden",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 34.77594554531689,
+    "ssim": 0.9338620244346588,
+    "lpips": 0.5167155398262872,
+    "flip": 0.05132958334353235
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

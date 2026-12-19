@@ -1,0 +1,12 @@
+{
+  "scene": "wooden_bench_chest",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 28.25355030753024,
+    "ssim": 0.9842444380395916,
+    "lpips": 0.0191864725202322,
+    "flip": 0.0176162701100111
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "parade_shield",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 42.687027538677576,
+    "ssim": 0.9958773686953236,
+    "lpips": 0.009044412523508072,
+    "flip": 0.020178012549877167
+  }
+}

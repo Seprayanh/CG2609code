@@ -1,0 +1,12 @@
+{
+  "scene": "open_meadow",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 36.68948278285705,
+    "ssim": 0.9916172145539751,
+    "lpips": 0.054242946207523346,
+    "flip": 0.04545962686340014
+  }
+}

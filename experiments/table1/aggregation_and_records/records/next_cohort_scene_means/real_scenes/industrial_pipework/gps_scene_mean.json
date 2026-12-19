@@ -1,0 +1,17 @@
+{
+  "scene": "industrial_pipework",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 30.792223309028266,
+    "ssim": 0.8784649751993868,
+    "lpips": 0.5800683365927802,
+    "flip": 0.08061000787549549
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "snuffbox",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 28.6058282184083,
+    "ssim": 0.9744706047850751,
+    "lpips": 0.03698692470788956,
+    "flip": 0.0381401926279068
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "priest_crown",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 32.696590430221576,
+    "ssim": 0.9912274692385207,
+    "lpips": 0.009820896200835705,
+    "flip": 0.018568942323327065
+  }
+}

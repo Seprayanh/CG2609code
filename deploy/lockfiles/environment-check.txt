@@ -1,0 +1,24 @@
+Experiment environment checks
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NVIDIA GeForce RTX 3060, 12288 MiB, 8.6, 610.88
+Graphics revision: cbccd835f7e3948190123c8b6bacf08cd881a1da
+GPS upstream revision: 54d1308ede68662c9129db5b4af61c26f69499a6
+DOF-GS upstream revision: cfd635c7d215eec1cbb104c6f6d139b29278ece7
+DoF-Gaussian upstream revision: a33dda66b4824121eac4127aa86452ebcd2f5771
+
+gps: Cuda compilation tools, release 12.6, V12.6.85
+gpsref: Cuda compilation tools, release 12.4, V12.4.131
+dofgs: Cuda compilation tools, release 11.8, V11.8.89
+dof-gaussian: Cuda compilation tools, release 12.1, V12.1.105
+
+GPS headless binary: /home/rex/cg-experiments/Graphics/build/gps/build/gps_headless
+GPS CLI GPU initialization and ptxas resource reporting verified.
+PSNR synthetic check: 24.771034
+SSIM synthetic check: 0.990816
+LPIPS synthetic check: 0.013510
+FLIP synthetic check: 0.207785
+Reference gsplat CUDA kernel and metrics verified
+DOF-GS renderer and GPU visibility kernel verified with Kornia 0.6.12
+ModuleRenderScatter synthetic CUDA execution verified
+ModuleRenderScatterEX synthetic CUDA execution verified
+Official DoF-Gaussian renderer and CuPy 13.6.0 verified

@@ -1,0 +1,15 @@
+{
+  "scene": "carved_column_capital",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 39.02175523518352,
+    "ssim": 0.9870332396358177,
+    "lpips": 0.04478660225868225,
+    "flip": 0.011961285024881363
+  },
+  "seeds": [
+    17
+  ]
+}

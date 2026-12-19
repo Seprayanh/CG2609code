@@ -1,0 +1,17 @@
+{
+  "scene": "circular_sofa_lobby",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 42.72085053788871,
+    "ssim": 0.9749552896515638,
+    "lpips": 0.4588666194015079,
+    "flip": 0.03506515299280485
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

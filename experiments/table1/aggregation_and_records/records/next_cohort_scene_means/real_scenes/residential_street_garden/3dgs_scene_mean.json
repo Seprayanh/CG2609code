@@ -1,0 +1,12 @@
+{
+  "scene": "residential_street_garden",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 22.953191307137384,
+    "ssim": 0.6305136304504623,
+    "lpips": 0.4960179030895233,
+    "flip": 0.20127404729525247
+  }
+}

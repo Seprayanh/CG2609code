@@ -1,0 +1,17 @@
+{
+  "scene": "recreation_room_foosball",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 39.80688136327787,
+    "ssim": 0.9426977934917536,
+    "lpips": 0.5047050052218967,
+    "flip": 0.04112180405192905
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "lime_elevator_bank",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 38.94143623417605,
+    "ssim": 0.9841706835373291,
+    "lpips": 0.12826967239379883,
+    "flip": 0.028094656765460968
+  }
+}

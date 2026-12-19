@@ -10,7 +10,7 @@ any of them with this repository and prints the result next to the recorded numb
 | `dof16_cases.zip` (861 MB) | Fig. 1A, depth of field | 2 objects (Met Splats), 2 real scenes (Wanderland) | `jobs_scps_ours.json` | PSNR / SSIM / LPIPS / FLIP vs. 256-sample thin-lens reference |
 | `motion_blur_mbcam48_cases.zip` (359 MB) | Fig. 1B, camera motion blur | `counter` (Mip-NeRF 360), `cafe_poster_alcove` (Wanderland) | `jobs_scps_ours.json` | same, vs. 128-sample shutter reference |
 | `sampling_ablation_cases.zip` (751 MB) | Fig. 2, sampling ablation | 2 objects, 2 real scenes | `jobs_sampling_ablation_a_b_c.json` | (a) / (b) / (c) at 16 and 64 frames |
-| `gpu_ablation_cases.zip` (281 MB) | Fig. 3, GPU ablation | 2 objects, 2 real scenes (Tanks and Temples) | `jobs_scps_ours.json` | G0 time; G3 = same job without warp compaction (`--g3`) |
+| `gpu_ablation_cases.zip` (281 MB) | Fig. 3, GPU ablation | 2 objects, 2 real scenes (Tanks and Temples) | `jobs_scps_ours.json` | G0–G3 times and byte identity with G0 (`--g3`, `--ablation-bin`) |
 | `scaling_and_efficiency_cases.zip` (832 MB) | Fig. 4, efficiency and scaling | Truck 2.5M, Bicycle x1 / x4 / x9 / x16 | `jobs_speed_c*.json` | median GPU time per frame |
 | `reverification_report.md`, `reverify_results.json` | all | — | — | re-run on an RTX 3060 (WSL2) |
 
@@ -26,13 +26,16 @@ All cases use the job format of [`headless_jobs.md`](headless_jobs.md); the vari
 | Fig. 2 (a) shared random | `interleaved` | 1 | `random` | `true` |
 | Fig. 2 (b) interleaved random | `interleaved` | 2 | `random` | `true` |
 | Fig. 2 (c) interleaved LD (ours) | `interleaved` | 2 | `ld_fixed_jitter` | `true` |
+| Fig. 3 G1, without kernel specialization | as G0, rendered by `gps_headless_ablation` with `GPS_GPU_ABLATION=G1` | | | |
+| Fig. 3 G2, without early class testing | as G0, rendered by `gps_headless_ablation` with `GPS_GPU_ABLATION=G2` | | | |
 | Fig. 3 G3, without warp compaction | `interleaved` | 2 | `ld_fixed_jitter` | `false` |
 | Fig. 4 GPS pinhole | — | — | — | — |
 | Fig. 4 SCPS R = 2 / R = 4 | `interleaved` | 2 / 4 | `ld_fixed_jitter` | `true` |
 
-Fig. 3 variants G1 (without kernel specialization) and G2 (without early class testing) were
-timed with a separately built binary, `gps_headless_ablation`; its sources are not part of this
-repository yet, so `run_samples.py` reproduces G0 and G3 only.
+Fig. 3 variants G1 and G2 need a second binary, `gps_headless_ablation`, built from the same
+sources by [`experiments/gpu_ablation/build_ablation.py`](../experiments/gpu_ablation/build_ablation.py)
+(see [`experiments/README.md`](../experiments/README.md)). With `GPS_GPU_ABLATION` unset it renders
+exactly like `gps_headless` (G0).
 
 ## Running the cases
 
@@ -48,8 +51,10 @@ python scripts/run_samples.py data/samples/图1A_DoF16_景深优秀样例 --out 
 python scripts/run_samples.py data/samples/图1B_MBcam48_运动模糊优秀样例 --out runs/samples
 python scripts/run_samples.py data/samples/图2_采样消融优秀样例 --out runs/samples
 
-# 3. Fig. 3: G0, plus G3 with a byte-identity check against G0
-python scripts/run_samples.py data/samples/图3_GPU消融100%一致优秀样例 --out runs/samples --g3
+# 3. Fig. 3: G0, G3 and (with the ablation binary) G1 / G2, each checked byte for byte against G0
+python experiments/gpu_ablation/build_ablation.py --graphics-dir . --out-dir build/ablation   # in the gps / scps environment
+python scripts/run_samples.py data/samples/图3_GPU消融100%一致优秀样例 --out runs/samples --g3 \
+    --ablation-bin build/ablation/gps_headless_ablation
 
 # 4. Fig. 4: timing only; --generate-tiled builds the x4 / x9 / x16 scenes from x1
 python scripts/run_samples.py data/samples/图4_渲染效率与大规模优秀样例 --out runs/samples --only-gps --generate-tiled
@@ -67,6 +72,8 @@ recorded numbers) and logs; `runs/samples/summary.json` collects all cases.
   real-scene values of Fig. 1 were recorded as the mean of seeds 17, 29 and 43 while the job files
   contain seed 17, so they differ by up to about 0.02 dB.
 - **Fig. 2 Crop RMSE** is recorded in `recorded_metrics.json` but not recomputed by the script.
+- **Fig. 3 byte identity.** G2 and G3 match G0 byte for byte in all recorded views; G1 matches in
+  122 of 135 views and differs by at most 7.4e-4 (below one 8-bit level) in the other 13.
 - **Timings (Figs. 3 and 4)** depend on the GPU. The recorded Fig. 4 numbers come from an A100
   80 GB; compare the ratio SCPS / GPS pinhole rather than milliseconds.
 - **Memory.** Bicycle x4 (24.5M Gaussians, 1.3 GB file) needed more than 7.7 GB of host RAM to build

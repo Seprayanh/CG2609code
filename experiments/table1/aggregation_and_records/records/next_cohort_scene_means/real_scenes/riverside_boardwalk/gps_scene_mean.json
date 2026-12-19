@@ -1,0 +1,17 @@
+{
+  "scene": "riverside_boardwalk",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 28.913847690992856,
+    "ssim": 0.8240250567279809,
+    "lpips": 0.5708254973093668,
+    "flip": 0.11314317418469323
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

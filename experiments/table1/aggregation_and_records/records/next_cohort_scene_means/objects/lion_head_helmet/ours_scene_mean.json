@@ -1,0 +1,15 @@
+{
+  "scene": "lion_head_helmet",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 47.08942971926939,
+    "ssim": 0.9906015851256513,
+    "lpips": 0.0668431967496872,
+    "flip": 0.007794853299856186
+  },
+  "seeds": [
+    17
+  ]
+}

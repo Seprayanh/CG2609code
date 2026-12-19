@@ -1,0 +1,17 @@
+{
+  "scene": "traffic_light_crossing",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 37.08314253037915,
+    "ssim": 0.9111471506341924,
+    "lpips": 0.5007797479629517,
+    "flip": 0.04693561585413085
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

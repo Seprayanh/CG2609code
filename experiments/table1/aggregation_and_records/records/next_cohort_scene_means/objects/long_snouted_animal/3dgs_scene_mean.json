@@ -1,0 +1,12 @@
+{
+  "scene": "long_snouted_animal",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 42.23040541721072,
+    "ssim": 0.9972834982165825,
+    "lpips": 0.011100012809038162,
+    "flip": 0.004843150265514851
+  }
+}

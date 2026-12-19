@@ -1,0 +1,12 @@
+{
+  "scene": "dress_ornament",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 27.511306231547927,
+    "ssim": 0.9787740830164458,
+    "lpips": 0.02201390452682972,
+    "flip": 0.03131990507245064
+  }
+}

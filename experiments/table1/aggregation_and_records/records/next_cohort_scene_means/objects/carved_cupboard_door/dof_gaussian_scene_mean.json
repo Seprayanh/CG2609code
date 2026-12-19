@@ -1,0 +1,12 @@
+{
+  "scene": "carved_cupboard_door",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 30.38678362120041,
+    "ssim": 0.9884079294404889,
+    "lpips": 0.012912357226014137,
+    "flip": 0.018804581835865974
+  }
+}

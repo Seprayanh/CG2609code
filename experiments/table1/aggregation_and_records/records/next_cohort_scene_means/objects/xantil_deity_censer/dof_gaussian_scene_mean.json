@@ -1,0 +1,12 @@
+{
+  "scene": "xantil_deity_censer",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 33.904396767500316,
+    "ssim": 0.9936933230805192,
+    "lpips": 0.0073122382164001465,
+    "flip": 0.013353129848837852
+  }
+}

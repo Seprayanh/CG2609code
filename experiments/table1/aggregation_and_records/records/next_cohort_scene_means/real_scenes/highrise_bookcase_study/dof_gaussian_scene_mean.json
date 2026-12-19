@@ -1,0 +1,12 @@
+{
+  "scene": "highrise_bookcase_study",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 39.29477509643522,
+    "ssim": 0.9948802659184387,
+    "lpips": 0.038544668505589165,
+    "flip": 0.03727481079598268
+  }
+}

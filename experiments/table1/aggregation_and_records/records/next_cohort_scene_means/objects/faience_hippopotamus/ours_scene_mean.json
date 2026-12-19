@@ -1,0 +1,15 @@
+{
+  "scene": "faience_hippopotamus",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 51.29145172907612,
+    "ssim": 0.9971914406646903,
+    "lpips": 0.034962646663188934,
+    "flip": 0.0052634975872933865
+  },
+  "seeds": [
+    17
+  ]
+}

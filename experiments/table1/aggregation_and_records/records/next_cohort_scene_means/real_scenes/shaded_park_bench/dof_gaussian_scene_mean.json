@@ -1,0 +1,12 @@
+{
+  "scene": "shaded_park_bench",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 34.03121252504283,
+    "ssim": 0.9667893841836155,
+    "lpips": 0.1865712801615397,
+    "flip": 0.0867353044450283
+  }
+}

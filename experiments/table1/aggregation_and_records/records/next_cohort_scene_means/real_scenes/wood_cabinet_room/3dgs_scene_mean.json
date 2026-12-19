@@ -1,0 +1,12 @@
+{
+  "scene": "wood_cabinet_room",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 39.49208872719737,
+    "ssim": 0.9842197167152726,
+    "lpips": 0.14913762112458548,
+    "flip": 0.03230636132260164
+  }
+}

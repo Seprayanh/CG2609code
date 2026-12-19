@@ -1,0 +1,17 @@
+{
+  "scene": "historic_main_street",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 37.38998785384879,
+    "ssim": 0.9089941703910545,
+    "lpips": 0.5031422343518999,
+    "flip": 0.04397902306583193
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

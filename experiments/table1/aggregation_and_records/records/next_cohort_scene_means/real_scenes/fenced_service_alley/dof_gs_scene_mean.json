@@ -1,0 +1,12 @@
+{
+  "scene": "fenced_service_alley",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 22.486591480884492,
+    "ssim": 0.8824080545394972,
+    "lpips": 0.2880604763825734,
+    "flip": 0.22135551770528158
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "burghley_ewer",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 44.77942267201139,
+    "ssim": 0.9982937510250514,
+    "lpips": 0.004181503783911467,
+    "flip": 0.00806800089776516
+  }
+}

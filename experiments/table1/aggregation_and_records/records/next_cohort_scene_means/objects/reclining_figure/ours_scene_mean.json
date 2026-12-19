@@ -1,0 +1,15 @@
+{
+  "scene": "reclining_figure",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 54.228237763685044,
+    "ssim": 0.9989255011942572,
+    "lpips": 0.007603926584124565,
+    "flip": 0.00390419689938426
+  },
+  "seeds": [
+    17
+  ]
+}

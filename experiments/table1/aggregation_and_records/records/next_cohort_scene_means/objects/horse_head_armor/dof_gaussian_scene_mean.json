@@ -1,0 +1,12 @@
+{
+  "scene": "horse_head_armor",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 34.870189585835774,
+    "ssim": 0.9946027104920946,
+    "lpips": 0.011814543977379799,
+    "flip": 0.021961264312267303
+  }
+}

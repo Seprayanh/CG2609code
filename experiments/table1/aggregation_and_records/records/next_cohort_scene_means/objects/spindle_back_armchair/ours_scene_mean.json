@@ -1,0 +1,15 @@
+{
+  "scene": "spindle_back_armchair",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 46.996674919751975,
+    "ssim": 0.9970092174254727,
+    "lpips": 0.036940768361091614,
+    "flip": 0.0064240433275699615
+  },
+  "seeds": [
+    17
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "blue_library_reading_room",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 37.32832500713181,
+    "ssim": 0.9906400515430086,
+    "lpips": 0.0566699393093586,
+    "flip": 0.0476997842391332
+  }
+}

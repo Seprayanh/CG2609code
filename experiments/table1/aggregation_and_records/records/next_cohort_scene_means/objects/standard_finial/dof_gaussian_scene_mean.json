@@ -1,0 +1,12 @@
+{
+  "scene": "standard_finial",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 26.593886328111456,
+    "ssim": 0.9789470027422907,
+    "lpips": 0.02667471393942833,
+    "flip": 0.026790540665388107
+  }
+}

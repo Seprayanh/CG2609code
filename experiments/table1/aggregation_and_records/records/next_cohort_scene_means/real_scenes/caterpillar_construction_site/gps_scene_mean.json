@@ -1,0 +1,17 @@
+{
+  "scene": "caterpillar_construction_site",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 24.538808226176705,
+    "ssim": 0.6200132006904451,
+    "lpips": 0.5409597522682614,
+    "flip": 0.18448834949069554
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

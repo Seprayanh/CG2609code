@@ -1,0 +1,17 @@
+{
+  "scene": "white_stoop_rowhouses",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 25.87118514235414,
+    "ssim": 0.810989830540787,
+    "lpips": 0.500348859363132,
+    "flip": 0.13381448056962755
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "royal_stool",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 37.331504882607454,
+    "ssim": 0.9957336140526492,
+    "lpips": 0.009338186122477055,
+    "flip": 0.011139399372041225
+  }
+}

@@ -15,6 +15,9 @@ Usage:
       <folder> is a case folder or any folder above case folders (searched recursively)
     --g3                 also run every job with interleave_compaction = false (Fig. 3, variant G3)
                          and check that its images are byte-identical to G0
+    --ablation-bin PATH  gps_headless_ablation built by experiments/gpu_ablation/build_ablation.py:
+                         also run variants G1 (GPS_GPU_ABLATION=G1, no kernel specialization) and
+                         G2 (GPS_GPU_ABLATION=G2, no early class testing) and compare them with G0
     --generate-tiled     build missing tiled scenes (x4 / x9 / x16) with eval/tools/replicate_scene.py
     --only-gps           skip reference rendering and metrics (timing only)
     --no-lpips --no-flip skip these metrics
@@ -70,22 +73,22 @@ def generate_tiled(case):
     subprocess.run(cmd, check=True)
 
 
-def run(cmd, log_path):
-    print("  $", " ".join(cmd))
+def run(cmd, log_path, env=None):
+    print("  $", " ".join(f"{k}={v}" for k, v in (env or {}).items()), " ".join(cmd))
     with open(log_path, "w") as log:
-        r = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT)
+        r = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, **env) if env else None)
     if r.returncode != 0:
         sys.exit(f"command failed (exit {r.returncode}), see {log_path}")
 
 
-def render_gps(a, case, jobs_path, scene, out_dir, log_path):
+def render_gps(a, case, jobs_path, scene, out_dir, log_path, binary=None, env=None):
     os.makedirs(out_dir, exist_ok=True)
     ss = next((j.get("supersampling_factor") for j in load_json(jobs_path)["jobs"]
                if j.get("supersampling_factor")), 2)
-    run([a.gps_bin, "--model-path", case, "--camera-path", os.path.join(case, "cameras.json"),
+    run([binary or a.gps_bin, "--model-path", case, "--camera-path", os.path.join(case, "cameras.json"),
          "--set-target-width", str(scene.get("width", 1920)),
          "--samples-per-pixel", str(scene.get("samples_per_pixel", 1)),
-         "--supersampling-factor", str(ss), "--jobs", jobs_path, "--out-dir", out_dir], log_path)
+         "--supersampling-factor", str(ss), "--jobs", jobs_path, "--out-dir", out_dir], log_path, env)
 
 
 def config_key(name):
@@ -138,17 +141,24 @@ def process_case(a, case):
 
     render_gps(a, case, clean_jobs, scene, os.path.join(out, "gps"), os.path.join(out, "gps.log"))
 
-    g3_dir = None
+    # Fig. 3 variants: G3 = same binary without warp compaction; G1 / G2 = ablation binary
+    variant_dirs = {}
+    scps_jobs = [j for j in jobs if j.get("save_pfm", True)
+                 and j.get("method") == "interleaved" and (j.get("interleave") or 1) >= 2]
+    variants = []
     if a.g3:
-        g3 = [dict(j, interleave_compaction=False) for j in jobs if j.get("save_pfm", True)
-              and j.get("method") == "interleaved" and (j.get("interleave") or 1) >= 2]
-        g3_spec = {"scene": scene, "jobs": g3}
-        g3_jobs = os.path.join(out, "jobs_G3.json")
-        with open(g3_jobs, "w") as f:
-            json.dump(g3_spec, f, indent=1)
-        if g3:
-            g3_dir = os.path.join(out, "gps_G3")
-            render_gps(a, case, g3_jobs, scene, g3_dir, os.path.join(out, "gps_G3.log"))
+        variants.append(("G3", None, None, [dict(j, interleave_compaction=False) for j in scps_jobs]))
+    if a.ablation_bin:
+        for v in ("G1", "G2"):
+            variants.append((v, a.ablation_bin, {"GPS_GPU_ABLATION": v}, scps_jobs))
+    for v, binary, env, vjobs in variants:
+        if not vjobs:
+            continue
+        vjobs_path = os.path.join(out, f"jobs_{v}.json")
+        with open(vjobs_path, "w") as f:
+            json.dump({"scene": scene, "jobs": vjobs}, f, indent=1)
+        variant_dirs[v] = os.path.join(out, f"gps_{v}")
+        render_gps(a, case, vjobs_path, scene, variant_dirs[v], os.path.join(out, f"gps_{v}.log"), binary, env)
 
     image_jobs = [j for j in jobs if j.get("save_pfm", True) and (j.get("dof") or j.get("motion"))]
     rows = []
@@ -175,23 +185,25 @@ def process_case(a, case):
             rows.append(dict(job=j["name"], config=config_key(j["name"]),
                              gpu_ms=gpu_ms(os.path.join(out, "gps", j["name"] + ".json"))))
 
-    if g3_dir:
+    for v, vdir in variant_dirs.items():
         for r in rows:
             g0 = os.path.join(out, "gps", r["job"] + ".pfm")
-            g3 = os.path.join(g3_dir, r["job"] + ".pfm")
-            if os.path.exists(g0) and os.path.exists(g3):
-                r["G3_identical"] = sha256(g0) == sha256(g3)
-                r["G3_gpu_ms"] = gpu_ms(os.path.splitext(g3)[0] + ".json")
+            gv = os.path.join(vdir, r["job"] + ".pfm")
+            if os.path.exists(g0) and os.path.exists(gv):
+                r[f"{v}_identical"] = sha256(g0) == sha256(gv)
+                r[f"{v}_gpu_ms"] = gpu_ms(os.path.splitext(gv)[0] + ".json")
 
     configs = {}
     for r in rows:
         configs.setdefault(r["config"], []).append(r)
-    summary = {c: dict(views=len(rs), **mean_rows(rs, METRIC_KEYS + ("gpu_ms", "G3_gpu_ms")))
+    timing_keys = ("gpu_ms",) + tuple(f"{v}_gpu_ms" for v in variant_dirs)
+    summary = {c: dict(views=len(rs), **mean_rows(rs, METRIC_KEYS + timing_keys))
                for c, rs in configs.items()}
     for c, s in summary.items():
-        if "G3_gpu_ms" in s:
-            s["G3_identical_all"] = all(r.get("G3_identical") for r in configs[c])
-            s["speedup_G0_vs_G3"] = s["G3_gpu_ms"] / s["gpu_ms"] if s.get("gpu_ms") else None
+        for v in variant_dirs:
+            if f"{v}_gpu_ms" in s:
+                s[f"{v}_identical_all"] = all(r.get(f"{v}_identical") for r in configs[c])
+                s[f"speedup_G0_vs_{v}"] = s[f"{v}_gpu_ms"] / s["gpu_ms"] if s.get("gpu_ms") else None
 
     recorded_path = os.path.join(case, "recorded_metrics.json")
     recorded = load_json(recorded_path) if os.path.exists(recorded_path) else {}
@@ -217,6 +229,7 @@ def main():
     ap.add_argument("--ref-backend", default="gsplat", choices=["gsplat", "numpy"],
                     help="reference rasterizer (numpy: CPU, only for tiny test scenes)")
     ap.add_argument("--g3", action="store_true")
+    ap.add_argument("--ablation-bin", default=None)
     ap.add_argument("--generate-tiled", action="store_true")
     ap.add_argument("--only-gps", action="store_true")
     ap.add_argument("--no-lpips", action="store_true")
@@ -224,6 +237,8 @@ def main():
     a = ap.parse_args()
     if not os.path.exists(a.gps_bin):
         sys.exit(f"{a.gps_bin} not found: build it with scripts/build_gps.sh")
+    if a.ablation_bin and not os.path.exists(a.ablation_bin):
+        sys.exit(f"{a.ablation_bin} not found: build it with experiments/gpu_ablation/build_ablation.py")
     cases = find_cases(a.paths)
     if not cases:
         sys.exit("no case folders (cameras.json + jobs_*.json) found")

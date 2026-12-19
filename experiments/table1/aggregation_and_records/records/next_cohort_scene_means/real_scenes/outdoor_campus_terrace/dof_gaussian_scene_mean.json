@@ -1,0 +1,12 @@
+{
+  "scene": "outdoor_campus_terrace",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 35.653252553384576,
+    "ssim": 0.9849410681313565,
+    "lpips": 0.08955967177947362,
+    "flip": 0.058232758194208145
+  }
+}

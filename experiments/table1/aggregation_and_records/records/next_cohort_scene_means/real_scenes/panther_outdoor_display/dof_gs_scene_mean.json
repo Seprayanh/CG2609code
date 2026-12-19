@@ -1,0 +1,12 @@
+{
+  "scene": "panther_outdoor_display",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 18.666091955255936,
+    "ssim": 0.7801720511144984,
+    "lpips": 0.3547423978646596,
+    "flip": 0.2794910321633021
+  }
+}

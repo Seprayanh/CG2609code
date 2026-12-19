@@ -1,0 +1,12 @@
+{
+  "scene": "brick_courtyard_steps",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 26.81804009783025,
+    "ssim": 0.8847150019833467,
+    "lpips": 0.260789896051089,
+    "flip": 0.12152737379074097
+  }
+}

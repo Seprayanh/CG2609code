@@ -1,0 +1,15 @@
+{
+  "scene": "queen_canopic_jar",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 44.48488562691196,
+    "ssim": 0.9939363685763816,
+    "lpips": 0.03150293976068497,
+    "flip": 0.008184460923075676
+  },
+  "seeds": [
+    17
+  ]
+}

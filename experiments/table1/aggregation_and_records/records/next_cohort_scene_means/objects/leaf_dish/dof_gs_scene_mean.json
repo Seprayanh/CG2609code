@@ -1,0 +1,12 @@
+{
+  "scene": "leaf_dish",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 35.4650111033289,
+    "ssim": 0.9948680096575732,
+    "lpips": 0.014695283025503159,
+    "flip": 0.029483115300536156
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "spinet_organ_clock",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 40.16613151890566,
+    "ssim": 0.9959982125119257,
+    "lpips": 0.00905873067677021,
+    "flip": 0.01130937784910202
+  }
+}

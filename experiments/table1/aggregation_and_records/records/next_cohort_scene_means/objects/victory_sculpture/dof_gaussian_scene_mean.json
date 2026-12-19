@@ -1,0 +1,12 @@
+{
+  "scene": "victory_sculpture",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 27.05476721447824,
+    "ssim": 0.9825327885424224,
+    "lpips": 0.02442084439098835,
+    "flip": 0.027010180056095123
+  }
+}

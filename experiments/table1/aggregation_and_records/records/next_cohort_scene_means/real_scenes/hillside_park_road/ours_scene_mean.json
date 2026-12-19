@@ -1,0 +1,17 @@
+{
+  "scene": "hillside_park_road",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 37.1172197346641,
+    "ssim": 0.8856568840278044,
+    "lpips": 0.49732739064428544,
+    "flip": 0.0516361076798704
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

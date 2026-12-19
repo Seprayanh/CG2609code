@@ -1,0 +1,17 @@
+{
+  "scene": "tree_lined_parking_lot",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 25.83578124429452,
+    "ssim": 0.7430644479443824,
+    "lpips": 0.5173671907848783,
+    "flip": 0.1463189141617881
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

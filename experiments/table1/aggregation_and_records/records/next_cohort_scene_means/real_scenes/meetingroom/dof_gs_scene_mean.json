@@ -1,0 +1,12 @@
+{
+  "scene": "meetingroom",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 19.69383448890269,
+    "ssim": 0.841665014175318,
+    "lpips": 0.2851289411385854,
+    "flip": 0.27199367185433704
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "funerary_mask",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 48.48923425634435,
+    "ssim": 0.9986930278110099,
+    "lpips": 0.011413278058171272,
+    "flip": 0.010094559751451015
+  }
+}

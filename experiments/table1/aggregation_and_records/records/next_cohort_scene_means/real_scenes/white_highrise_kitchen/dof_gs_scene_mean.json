@@ -1,0 +1,12 @@
+{
+  "scene": "white_highrise_kitchen",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 28.81362717738332,
+    "ssim": 0.9756807794712965,
+    "lpips": 0.10937868058681488,
+    "flip": 0.12115966280301411
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "scene": "panther_outdoor_display",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 41.26743764293914,
+    "ssim": 0.9611227763577497,
+    "lpips": 0.36151108145713806,
+    "flip": 0.03095996069411437
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

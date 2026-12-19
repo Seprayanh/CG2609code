@@ -1,0 +1,12 @@
+{
+  "scene": "m60_outdoor_display",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 19.656120000253882,
+    "ssim": 0.831447301145215,
+    "lpips": 0.27656304836273193,
+    "flip": 0.22646649181842804
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "scene": "saint_george_and_dragon",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 44.104312526873954,
+    "ssim": 0.9962464905406728,
+    "lpips": 0.018581099808216095,
+    "flip": 0.006212819833308458
+  },
+  "seeds": [
+    17
+  ]
+}

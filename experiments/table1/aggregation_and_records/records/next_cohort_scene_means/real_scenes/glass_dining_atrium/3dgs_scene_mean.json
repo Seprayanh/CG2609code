@@ -1,0 +1,12 @@
+{
+  "scene": "glass_dining_atrium",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 28.577750650956446,
+    "ssim": 0.9128842858923745,
+    "lpips": 0.2607908050219218,
+    "flip": 0.09112736334403355
+  }
+}

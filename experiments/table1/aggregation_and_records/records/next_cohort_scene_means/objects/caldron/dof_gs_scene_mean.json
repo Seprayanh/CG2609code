@@ -1,0 +1,12 @@
+{
+  "scene": "caldron",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 31.847063148163546,
+    "ssim": 0.9904314985784041,
+    "lpips": 0.01750696823000908,
+    "flip": 0.015801837667822838
+  }
+}

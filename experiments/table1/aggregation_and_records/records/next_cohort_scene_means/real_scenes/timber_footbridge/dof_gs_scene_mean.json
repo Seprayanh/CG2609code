@@ -1,0 +1,12 @@
+{
+  "scene": "timber_footbridge",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 21.196651088564998,
+    "ssim": 0.8756930198123792,
+    "lpips": 0.3250034948190053,
+    "flip": 0.2165642629067103
+  }
+}

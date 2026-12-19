@@ -1,0 +1,12 @@
+{
+  "scene": "lidded_teapot",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 42.243690788241196,
+    "ssim": 0.9983032790217248,
+    "lpips": 0.0043540955521166325,
+    "flip": 0.006287619937211275
+  }
+}

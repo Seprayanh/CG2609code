@@ -1,0 +1,12 @@
+{
+  "scene": "lidded_neck_amphora",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 33.20673911691676,
+    "ssim": 0.9920083969537692,
+    "lpips": 0.00850642193108797,
+    "flip": 0.016036003828048706
+  }
+}

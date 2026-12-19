@@ -1,0 +1,12 @@
+{
+  "scene": "camellia_incense_box",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 38.25485674641,
+    "ssim": 0.9848498404522233,
+    "lpips": 0.03410530090332031,
+    "flip": 0.011928640305995941
+  }
+}

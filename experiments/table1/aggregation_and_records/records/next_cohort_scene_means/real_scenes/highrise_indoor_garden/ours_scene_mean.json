@@ -1,0 +1,17 @@
+{
+  "scene": "highrise_indoor_garden",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 38.30393876316172,
+    "ssim": 0.9206451747640882,
+    "lpips": 0.5524755915006002,
+    "flip": 0.05044535961416033
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

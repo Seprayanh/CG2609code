@@ -67,3 +67,15 @@ Every source file starts with a comment that names its module; the tags follow t
 | Sample cases of Figs. 1–4 (release `samples-v1`) | `scripts/run_samples.py`, [samples.md](samples.md) | `runs/samples/<case>/results.json` |
 | Fig. 1 bias (correlated visibility, CPU) | `prototype/test_multilayer.py`, `prototype/test_bias.py`, `eval/tools/paper_diagrams.py` | `results/multilayer/`, `results/bias/`, `results/paper_figs/fig_bias_1d.png` |
 | GPS prototype validation (CPU) | `prototype/test_gps_proto.py` | `results/proto/` |
+
+## 6. Report tables → code → records
+
+Details, environment variables and the experiment-machine layout: [experiments/README.md](../experiments/README.md).
+
+| Table | Code | Records |
+|---|---|---|
+| 1 left, DoF16 (167 models, 5 methods) | SCPS `gps_headless`; reference `reference/render_reference.py`; DOF-GS / DoF-Gaussian `experiments/table1/baselines/`; batch `experiments/table1/batch_runners/dof16_cohort/`, `dof16_extension_and_ablations/` | `experiments/table1/aggregation_and_records/records/` (`dof16_case_metrics.csv`, `*scene_means*`) |
+| 1 right, MBcam48 (30 scenes, 3 methods) | `experiments/table1/batch_runners/mbcam48_motion_blur/` | `records/mbcam48_means.json` |
+| 2, sampling (65 models) | job fields `interleave`, `frame_sampler`; `dof16_extension_and_ablations/ablations.py`, `historical_protocols/run_sampling.py` | `records/sampling_case_metrics.json` |
+| 3, GPU ablation (65 models, 135 views) | G1 / G2 `experiments/gpu_ablation/build_ablation.py`; G3 job field `interleave_compaction` | `records/gpu_per_view.csv`, `experiments/gpu_ablation/compiler_resources.json`, `verification_a77c000.json` |
+| All tables | `experiments/table1/recompute_paper_tables.py` (recompute and assert) | — |

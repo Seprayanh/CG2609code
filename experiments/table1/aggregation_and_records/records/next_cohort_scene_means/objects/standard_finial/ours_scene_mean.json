@@ -1,0 +1,15 @@
+{
+  "scene": "standard_finial",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 47.60204862680703,
+    "ssim": 0.9974409719076119,
+    "lpips": 0.013957228511571884,
+    "flip": 0.003922661766409874
+  },
+  "seeds": [
+    17
+  ]
+}

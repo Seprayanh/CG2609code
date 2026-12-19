@@ -1,0 +1,12 @@
+{
+  "scene": "wood_cabinet_room",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 48.55370755296821,
+    "ssim": 0.9987067361490929,
+    "lpips": 0.009879872823754946,
+    "flip": 0.011409004063655933
+  }
+}

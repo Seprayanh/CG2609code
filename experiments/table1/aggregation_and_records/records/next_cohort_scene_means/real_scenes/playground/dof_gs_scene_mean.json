@@ -1,0 +1,12 @@
+{
+  "scene": "playground",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 17.968999880641828,
+    "ssim": 0.7918231527978471,
+    "lpips": 0.4237986405690511,
+    "flip": 0.31391288836797077
+  }
+}

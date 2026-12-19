@@ -1,0 +1,40 @@
+# ==============================================================================
+# External Baseline 1: DoF-Gaussian (Shen et al., CVPR 2025)
+# Upstream repo: https://github.com/zju3dv/DoF-Gaussian
+# Pinned commit: a33dda66b4824121eac4127aa86452ebcd2f5771
+# Python: 3.9.23 | CUDA Toolkit: 12.1.105
+#
+# Setup Steps (ArtGS style):
+#   conda create -n dof-gaussian python=3.9 -y
+#   conda activate dof-gaussian
+#   conda install -c nvidia/label/cuda-12.1.1 cuda-nvcc=12.1.105 cuda-cudart-dev=12.1.105 cuda-cccl=12.1.109 -y
+#   pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r baselines/requirements_dof_gaussian.txt
+#   # Apply CuPy 13.6 compatibility patch in DoF-Gaussian repo root:
+#   git apply baselines/dof-gaussian-cupy-compat.patch
+#   pip install ./submodules/diff-gaussian-rasterization
+#   pip install ./submodules/simple-knn
+# ==============================================================================
+
+numpy==1.26.4
+scipy==1.13.1
+cupy-cuda12x==13.6.0
+fastrlock==0.8.4
+plyfile==1.1.3
+opencv-python==4.11.0.86
+pillow==11.3.0
+ImageIO==2.37.2
+scikit-image==0.24.0
+scikit-learn==1.6.1
+open3d==0.19.0
+trimesh==4.12.2
+pyquaternion==0.9.9
+ConfigArgParse==1.10.2
+PyYAML==6.0.3
+pandas==2.3.3
+matplotlib==3.9.4
+tqdm==4.70.1
+addict==2.4.0
+joblib==1.5.3
+requests==2.32.5
+typing_extensions==4.16.0

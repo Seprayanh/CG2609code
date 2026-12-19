@@ -1,0 +1,17 @@
+{
+  "scene": "residential_street_garden",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 35.39451804126744,
+    "ssim": 0.9221288514551349,
+    "lpips": 0.5047203467951881,
+    "flip": 0.07792624334494273
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

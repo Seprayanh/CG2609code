@@ -1,0 +1,12 @@
+{
+  "scene": "tower_window_plant_corner",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 25.45174983933509,
+    "ssim": 0.8620264224188842,
+    "lpips": 0.2843218247095744,
+    "flip": 0.1146456425388654
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "scene": "carved_game_piece",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 52.23205346165983,
+    "ssim": 0.9975205319522088,
+    "lpips": 0.04169980809092522,
+    "flip": 0.006406583357602358
+  },
+  "seeds": [
+    17
+  ]
+}

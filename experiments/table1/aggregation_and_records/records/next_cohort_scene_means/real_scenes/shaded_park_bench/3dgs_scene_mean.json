@@ -1,0 +1,12 @@
+{
+  "scene": "shaded_park_bench",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 25.92918482905102,
+    "ssim": 0.7284791406849982,
+    "lpips": 0.42723991473515827,
+    "flip": 0.17287551860014597
+  }
+}

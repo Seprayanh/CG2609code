@@ -1,0 +1,12 @@
+{
+  "scene": "tower_window_plant_corner",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 32.719210783985474,
+    "ssim": 0.9821707132138179,
+    "lpips": 0.08346017946799596,
+    "flip": 0.056864687552054725
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "saung_gauk_harp",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 26.6513351725296,
+    "ssim": 0.980813239989926,
+    "lpips": 0.022066008299589157,
+    "flip": 0.024198535829782486
+  }
+}

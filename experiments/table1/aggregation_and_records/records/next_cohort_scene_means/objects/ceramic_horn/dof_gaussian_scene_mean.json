@@ -1,0 +1,12 @@
+{
+  "scene": "ceramic_horn",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 33.20299823793952,
+    "ssim": 0.9938453246235776,
+    "lpips": 0.005534554831683636,
+    "flip": 0.01465766690671444
+  }
+}

@@ -1,0 +1,1832 @@
+[
+  {
+    "kind": "real_scenes",
+    "name": "industrial_pipework",
+    "display_name": "industrial pipework",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 36,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 3,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 26,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "brick_courtyard_steps",
+    "display_name": "brick courtyard steps",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 3,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 39,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 26,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "riverside_boardwalk",
+    "display_name": "riverside boardwalk",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 56,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 29,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 26,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "traffic_light_crossing",
+    "display_name": "traffic light crossing",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 36,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 13,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 23,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "fenced_service_alley",
+    "display_name": "fenced service alley",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 56,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 63,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 29,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "orange_door_lounge",
+    "display_name": "orange door lounge",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 29,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 0,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 36,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "lime_elevator_bank",
+    "display_name": "lime elevator bank",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 26,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 53,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "barrier_lined_avenue",
+    "display_name": "barrier lined avenue",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 29,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 16,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 39,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "carpeted_gallery",
+    "display_name": "carpeted gallery",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 0,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 39,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 33,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "wood_cabinet_room",
+    "display_name": "wood cabinet room",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 3,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 19,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 39,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "corner_market",
+    "display_name": "corner market",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 49,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 9,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 39,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "dark_cinema_corridor",
+    "display_name": "dark cinema corridor",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 39,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 0,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 23,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "kiosk_counter",
+    "display_name": "kiosk counter",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 19,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 29,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 3,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "timber_footbridge",
+    "display_name": "timber footbridge",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 56,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 36,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 9,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "lecture_theater",
+    "display_name": "lecture theater",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 63,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 49,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "circular_sofa_lobby",
+    "display_name": "circular sofa lobby",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 63,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 29,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "suburban_house",
+    "display_name": "suburban house",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 43,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 0,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 29,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "white_stoop_rowhouses",
+    "display_name": "white stoop rowhouses",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 43,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 3,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 33,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "loading_dock",
+    "display_name": "loading dock",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 43,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 0,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 19,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "open_meadow",
+    "display_name": "open meadow",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 53,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 59,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 29,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "elevated_road_crossing",
+    "display_name": "elevated road crossing",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 16,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 33,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 53,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "covered_glass_walkway",
+    "display_name": "covered glass walkway",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 49,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 16,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 46,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "historic_main_street",
+    "display_name": "historic main street",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 43,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 23,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "school_bus_lane",
+    "display_name": "school bus lane",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 9,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 26,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 49,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "geometric_mural",
+    "display_name": "geometric mural",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 43,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 23,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 26,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "metal_arch_installation",
+    "display_name": "metal arch installation",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 29,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 49,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 0,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "red_flower_border",
+    "display_name": "red flower border",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 46,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 59,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "spiral_stair_garden",
+    "display_name": "spiral stair garden",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 19,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 33,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 43,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "red_pump_room",
+    "display_name": "red pump room",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 3,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 49,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 26,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "real_scenes",
+    "name": "colorful_exhibition_hall",
+    "display_name": "colorful exhibition hall",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 3,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 36,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "camera_index": 0,
+        "anchor_uv": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "background": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "amber_fibula",
+    "display_name": "amber fibula",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 2,
+        "anchor_uv": [
+          0.525,
+          0.528125
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 9,
+    "crop_fraction": [
+      0.335,
+      0.33812499999999995,
+      0.7150000000000001,
+      0.7181249999999999
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "octave_virginal",
+    "display_name": "octave virginal",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 10,
+        "anchor_uv": [
+          0.496875,
+          0.55
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 9,
+    "crop_fraction": [
+      0.306875,
+      0.36000000000000004,
+      0.686875,
+      0.74
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "antonius_violin",
+    "display_name": "antonius violin",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 2,
+        "anchor_uv": [
+          0.5,
+          0.628125
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 9,
+    "crop_fraction": [
+      0.31,
+      0.43812500000000004,
+      0.69,
+      0.818125
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "guitar",
+    "display_name": "guitar",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.49375,
+          0.6125
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 9,
+    "crop_fraction": [
+      0.30375,
+      0.42250000000000004,
+      0.6837500000000001,
+      0.8025
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "spinet_organ_clock",
+    "display_name": "spinet organ clock",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 2,
+        "anchor_uv": [
+          0.496875,
+          0.5875
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 9,
+    "crop_fraction": [
+      0.306875,
+      0.3975,
+      0.686875,
+      0.7775000000000001
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "ceramic_horn",
+    "display_name": "ceramic horn",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 12,
+        "anchor_uv": [
+          0.490625,
+          0.4375
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 9,
+    "crop_fraction": [
+      0.300625,
+      0.2475,
+      0.680625,
+      0.6275
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "lidded_neck_amphora",
+    "display_name": "lidded neck amphora",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 10,
+        "anchor_uv": [
+          0.496875,
+          0.490625
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 9,
+    "crop_fraction": [
+      0.306875,
+      0.300625,
+      0.686875,
+      0.680625
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "glass_perfume_bottle",
+    "display_name": "glass perfume bottle",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 13,
+        "anchor_uv": [
+          0.465625,
+          0.678125
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 10,
+    "crop_fraction": [
+      0.275625,
+      0.488125,
+      0.655625,
+      0.868125
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "covered_sugar_bowl",
+    "display_name": "covered sugar bowl",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 3,
+        "anchor_uv": [
+          0.490625,
+          0.51875
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 10,
+    "crop_fraction": [
+      0.300625,
+      0.32875000000000004,
+      0.680625,
+      0.70875
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "bird_rim_beaker",
+    "display_name": "bird rim beaker",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 8,
+        "anchor_uv": [
+          0.5,
+          0.371875
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 10,
+    "crop_fraction": [
+      0.31,
+      0.181875,
+      0.69,
+      0.561875
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "wine_jug",
+    "display_name": "wine jug",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 11,
+        "anchor_uv": [
+          0.53125,
+          0.453125
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 10,
+    "crop_fraction": [
+      0.34125,
+      0.263125,
+      0.72125,
+      0.643125
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "xantil_deity_censer",
+    "display_name": "xantil deity censer",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 2,
+        "anchor_uv": [
+          0.515625,
+          0.596875
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 10,
+    "crop_fraction": [
+      0.325625,
+      0.40687500000000004,
+      0.705625,
+      0.786875
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "eye_idol",
+    "display_name": "eye idol",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.5,
+          0.534375
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 10,
+    "crop_fraction": [
+      0.31,
+      0.34437500000000004,
+      0.69,
+      0.724375
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "standard_finial",
+    "display_name": "standard finial",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.490625,
+          0.3875
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 10,
+    "crop_fraction": [
+      0.300625,
+      0.1975,
+      0.680625,
+      0.5775
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "philosopher_lamp_stand",
+    "display_name": "philosopher lamp stand",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 2,
+        "anchor_uv": [
+          0.509375,
+          0.4875
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 11,
+    "crop_fraction": [
+      0.319375,
+      0.2975,
+      0.6993750000000001,
+      0.6775
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "dress_ornament",
+    "display_name": "dress ornament",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 2,
+        "anchor_uv": [
+          0.509375,
+          0.46875
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 11,
+    "crop_fraction": [
+      0.319375,
+      0.27875,
+      0.6993750000000001,
+      0.65875
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "carved_pomegranate",
+    "display_name": "carved pomegranate",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 12,
+        "anchor_uv": [
+          0.496875,
+          0.521875
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 11,
+    "crop_fraction": [
+      0.306875,
+      0.331875,
+      0.686875,
+      0.711875
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "queen_canopic_jar",
+    "display_name": "queen canopic jar",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 3,
+        "anchor_uv": [
+          0.49375,
+          0.5125
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 11,
+    "crop_fraction": [
+      0.30375,
+      0.32249999999999995,
+      0.6837500000000001,
+      0.7024999999999999
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "marble_market_woman",
+    "display_name": "marble market woman",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 2,
+        "anchor_uv": [
+          0.51875,
+          0.515625
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 11,
+    "crop_fraction": [
+      0.32875000000000004,
+      0.325625,
+      0.70875,
+      0.705625
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "reclining_figure",
+    "display_name": "reclining figure",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 10,
+        "anchor_uv": [
+          0.528125,
+          0.540625
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 11,
+    "crop_fraction": [
+      0.33812499999999995,
+      0.350625,
+      0.7181249999999999,
+      0.7306250000000001
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "rooster",
+    "display_name": "rooster",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 10,
+        "anchor_uv": [
+          0.45,
+          0.45625
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 11,
+    "crop_fraction": [
+      0.26,
+      0.26625,
+      0.64,
+      0.64625
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "ceramic_llama",
+    "display_name": "ceramic llama",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 1,
+        "anchor_uv": [
+          0.4625,
+          0.53125
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 12,
+    "crop_fraction": [
+      0.2725,
+      0.34125,
+      0.6525000000000001,
+      0.72125
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "resting_bovine",
+    "display_name": "resting bovine",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 10,
+        "anchor_uv": [
+          0.5125,
+          0.565625
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 12,
+    "crop_fraction": [
+      0.32249999999999995,
+      0.37562500000000004,
+      0.7024999999999999,
+      0.755625
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "long_snouted_animal",
+    "display_name": "long snouted animal",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 13,
+        "anchor_uv": [
+          0.45,
+          0.5625
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 12,
+    "crop_fraction": [
+      0.26,
+      0.3725,
+      0.64,
+      0.7525
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "ibex",
+    "display_name": "ibex",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 2,
+        "anchor_uv": [
+          0.5625,
+          0.559375
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 12,
+    "crop_fraction": [
+      0.3725,
+      0.36937499999999995,
+      0.7525,
+      0.7493749999999999
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "lion_figure",
+    "display_name": "lion figure",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 4,
+        "anchor_uv": [
+          0.5,
+          0.471875
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 12,
+    "crop_fraction": [
+      0.31,
+      0.281875,
+      0.69,
+      0.661875
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "column_base",
+    "display_name": "column base",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 10,
+        "anchor_uv": [
+          0.490625,
+          0.534375
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 12,
+    "crop_fraction": [
+      0.300625,
+      0.34437500000000004,
+      0.680625,
+      0.724375
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "prayer_desk",
+    "display_name": "prayer desk",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 11,
+        "anchor_uv": [
+          0.509375,
+          0.609375
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 12,
+    "crop_fraction": [
+      0.319375,
+      0.419375,
+      0.6993750000000001,
+      0.799375
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "sutra_chest",
+    "display_name": "sutra chest",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 11,
+        "anchor_uv": [
+          0.521875,
+          0.484375
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 13,
+    "crop_fraction": [
+      0.331875,
+      0.294375,
+      0.711875,
+      0.674375
+    ]
+  },
+  {
+    "kind": "objects",
+    "name": "saint_george_and_dragon",
+    "display_name": "saint george and dragon",
+    "method_count": 5,
+    "views": [
+      {
+        "camera_index": 6,
+        "anchor_uv": [
+          0.48125,
+          0.4875
+        ]
+      }
+    ],
+    "background": [
+      1,
+      1,
+      1
+    ],
+    "group": 13,
+    "crop_fraction": [
+      0.29125,
+      0.2975,
+      0.67125,
+      0.6775
+    ]
+  }
+]

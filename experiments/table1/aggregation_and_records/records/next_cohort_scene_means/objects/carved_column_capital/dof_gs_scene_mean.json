@@ -1,0 +1,12 @@
+{
+  "scene": "carved_column_capital",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 31.92851372109856,
+    "ssim": 0.9890406464343858,
+    "lpips": 0.018470104783773422,
+    "flip": 0.018190408125519753
+  }
+}

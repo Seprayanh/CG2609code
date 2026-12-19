@@ -1,0 +1,12 @@
+{
+  "scene": "urban_park_steps",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 20.323105490122444,
+    "ssim": 0.8318407804103543,
+    "lpips": 0.3663764496644338,
+    "flip": 0.25410547852516174
+  }
+}

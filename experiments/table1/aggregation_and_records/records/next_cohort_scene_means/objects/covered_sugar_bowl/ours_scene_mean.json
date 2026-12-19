@@ -1,0 +1,15 @@
+{
+  "scene": "covered_sugar_bowl",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 53.94047357477562,
+    "ssim": 0.9985111092086396,
+    "lpips": 0.026065398007631302,
+    "flip": 0.005882738623768091
+  },
+  "seeds": [
+    17
+  ]
+}

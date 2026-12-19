@@ -1,0 +1,17 @@
+{
+  "scene": "covered_glass_walkway",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 39.32682751530592,
+    "ssim": 0.9348592591446463,
+    "lpips": 0.5061510999997457,
+    "flip": 0.0391709107077784
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

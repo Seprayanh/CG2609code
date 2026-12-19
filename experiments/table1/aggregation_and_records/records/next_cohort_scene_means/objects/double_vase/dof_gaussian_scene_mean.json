@@ -1,0 +1,12 @@
+{
+  "scene": "double_vase",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 34.66375626043191,
+    "ssim": 0.9950040414234054,
+    "lpips": 0.006253951229155064,
+    "flip": 0.012356840074062347
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "rooster",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 28.72229183800689,
+    "ssim": 0.9850179069322517,
+    "lpips": 0.01724032685160637,
+    "flip": 0.022089064121246338
+  }
+}

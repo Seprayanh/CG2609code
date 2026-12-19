@@ -1,0 +1,12 @@
+{
+  "scene": "temple",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 21.89790287563353,
+    "ssim": 0.8927949789372431,
+    "lpips": 0.2247497240702311,
+    "flip": 0.1964008410771688
+  }
+}

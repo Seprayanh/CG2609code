@@ -1,0 +1,12 @@
+{
+  "scene": "metal_arch_installation",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 40.332523232854115,
+    "ssim": 0.9964018521049327,
+    "lpips": 0.038855615382393204,
+    "flip": 0.03740173019468784
+  }
+}

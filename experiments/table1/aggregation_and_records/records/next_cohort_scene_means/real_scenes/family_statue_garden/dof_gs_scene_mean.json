@@ -1,0 +1,12 @@
+{
+  "scene": "family_statue_garden",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 17.563994218102977,
+    "ssim": 0.8355664705818271,
+    "lpips": 0.39507325490315753,
+    "flip": 0.3200653592745463
+  }
+}

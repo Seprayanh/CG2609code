@@ -1,0 +1,15 @@
+{
+  "scene": "octave_virginal",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 42.24550488364435,
+    "ssim": 0.9937483334206659,
+    "lpips": 0.052422069013118744,
+    "flip": 0.0103763397783041
+  },
+  "seeds": [
+    17
+  ]
+}

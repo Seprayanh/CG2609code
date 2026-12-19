@@ -1,0 +1,12 @@
+{
+  "scene": "school_bus_lane",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 20.32341354394942,
+    "ssim": 0.8662894302459883,
+    "lpips": 0.28446154793103534,
+    "flip": 0.2302992989619573
+  }
+}

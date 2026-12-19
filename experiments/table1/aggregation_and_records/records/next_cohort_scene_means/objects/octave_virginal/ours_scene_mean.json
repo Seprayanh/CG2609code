@@ -1,0 +1,15 @@
+{
+  "scene": "octave_virginal",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 49.25480905284617,
+    "ssim": 0.9968892205852073,
+    "lpips": 0.046718813478946686,
+    "flip": 0.007721115835011005
+  },
+  "seeds": [
+    17
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "hillside_park_road",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 33.22515512634555,
+    "ssim": 0.9556921014285104,
+    "lpips": 0.18401757379372916,
+    "flip": 0.0876633773247401
+  }
+}

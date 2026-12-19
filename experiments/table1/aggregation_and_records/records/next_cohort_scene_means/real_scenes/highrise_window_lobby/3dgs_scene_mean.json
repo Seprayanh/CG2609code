@@ -1,0 +1,12 @@
+{
+  "scene": "highrise_window_lobby",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 28.23207930231702,
+    "ssim": 0.873151986760609,
+    "lpips": 0.28712959090868634,
+    "flip": 0.09621851394573848
+  }
+}

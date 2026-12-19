@@ -1,0 +1,17 @@
+{
+  "scene": "green_panel_elevator_lobby",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 40.38420603277727,
+    "ssim": 0.9685614005021219,
+    "lpips": 0.4504574106799232,
+    "flip": 0.04990946418709225
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

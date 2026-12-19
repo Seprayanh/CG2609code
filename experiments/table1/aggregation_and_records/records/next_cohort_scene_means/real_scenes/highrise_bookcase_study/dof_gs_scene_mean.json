@@ -1,0 +1,12 @@
+{
+  "scene": "highrise_bookcase_study",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 23.18529409822758,
+    "ssim": 0.9237947001808264,
+    "lpips": 0.21040252844492593,
+    "flip": 0.19036569694677988
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "glass_perfume_bottle",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 31.2241904127458,
+    "ssim": 0.9909864771604558,
+    "lpips": 0.014001375064253807,
+    "flip": 0.01818656735122204
+  }
+}

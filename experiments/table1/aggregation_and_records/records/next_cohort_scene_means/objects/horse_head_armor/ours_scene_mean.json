@@ -1,0 +1,15 @@
+{
+  "scene": "horse_head_armor",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 43.52653021823424,
+    "ssim": 0.9874797573417032,
+    "lpips": 0.06584273278713226,
+    "flip": 0.00989991333335638
+  },
+  "seeds": [
+    17
+  ]
+}

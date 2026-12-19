@@ -1,0 +1,15 @@
+{
+  "scene": "saint_george_and_dragon",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 49.21426095715594,
+    "ssim": 0.9972741805159355,
+    "lpips": 0.020451664924621582,
+    "flip": 0.004577201325446367
+  },
+  "seeds": [
+    17
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scene": "yellow_panel_concourse",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 46.847934520427856,
+    "ssim": 0.9988092576368952,
+    "lpips": 0.02016186372687419,
+    "flip": 0.01747979565213124
+  }
+}

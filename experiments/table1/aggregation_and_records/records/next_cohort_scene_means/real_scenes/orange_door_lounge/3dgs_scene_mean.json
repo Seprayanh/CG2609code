@@ -1,0 +1,12 @@
+{
+  "scene": "orange_door_lounge",
+  "method": "3DGS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 37.4530159391492,
+    "ssim": 0.9749486891360769,
+    "lpips": 0.1541355848312378,
+    "flip": 0.04319239780306816
+  }
+}

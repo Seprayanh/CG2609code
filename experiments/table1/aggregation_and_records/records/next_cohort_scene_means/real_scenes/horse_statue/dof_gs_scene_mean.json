@@ -1,0 +1,12 @@
+{
+  "scene": "horse_statue",
+  "method": "Official DOF-GS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 18.64737348478007,
+    "ssim": 0.8458716665713546,
+    "lpips": 0.33638522028923035,
+    "flip": 0.28547323246796924
+  }
+}

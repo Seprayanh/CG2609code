@@ -1,0 +1,17 @@
+{
+  "scene": "brick_courtyard_steps",
+  "method": "Ours",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 37.07901018844974,
+    "ssim": 0.8954551468842524,
+    "lpips": 0.5336743659443326,
+    "flip": 0.052117335299650826
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

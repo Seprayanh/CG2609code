@@ -1,0 +1,12 @@
+{
+  "scene": "grand_piano",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 28.609018156008638,
+    "ssim": 0.9854284963443812,
+    "lpips": 0.019664693623781204,
+    "flip": 0.022075287997722626
+  }
+}

@@ -16,6 +16,7 @@ dependencies:
   - cuda-cccl
   - cuda-profiler-api
   - libcublas-dev
+  - libcurand-dev
   - cmake>=3.27
   - ninja
   - make

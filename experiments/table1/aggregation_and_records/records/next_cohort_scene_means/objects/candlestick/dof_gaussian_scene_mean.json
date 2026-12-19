@@ -1,0 +1,12 @@
+{
+  "scene": "candlestick",
+  "method": "Official DoF-Gaussian",
+  "effect": "dof16",
+  "views": 1,
+  "mean": {
+    "psnr": 34.407057410229775,
+    "ssim": 0.99451596537526,
+    "lpips": 0.005217813886702061,
+    "flip": 0.011367677710950375
+  }
+}

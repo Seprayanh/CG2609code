@@ -1,0 +1,17 @@
+{
+  "scene": "elevated_road_crossing",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 27.918043398592253,
+    "ssim": 0.8550902874683228,
+    "lpips": 0.5548330942789713,
+    "flip": 0.11150465740097894
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}

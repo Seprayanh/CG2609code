@@ -1,0 +1,17 @@
+{
+  "scene": "wooded_campus_courtyard",
+  "method": "GPS",
+  "effect": "dof16",
+  "views": 3,
+  "mean": {
+    "psnr": 23.615009940685578,
+    "ssim": 0.6274061591290419,
+    "lpips": 0.616604573196835,
+    "flip": 0.18982278638415867
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ]
+}
