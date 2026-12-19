@@ -13,6 +13,7 @@ run() { echo "== $*"; "$@" || { echo "!! FAILED: $*"; fail=1; }; }
 [ -d build/gps ] || scripts/apply_patches.sh
 run python3 tests/test_reference_cpu.py
 run python3 tests/test_pipeline_cpu.py
+run python3 tests/test_run_samples_cpu.py
 run python3 tests/test_camera_effects_parity.py --gps-src build/gps/src
 if command -v clang++ >/dev/null; then run tests/cuda_syntax/check.sh build/gps; else echo "(clang++ missing: skipping CUDA syntax check)"; fi
 if [ $FULL = 1 ]; then

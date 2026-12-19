@@ -2,7 +2,7 @@
 
 **CG 2609 course project, Group 3** — Chenhao Guan, Ruihan Su, Xiayan Lyu, Junzhe Yin, Xun Liu
 
-[Code map](docs/CODE_MAP.md) | [Method notes](docs/math.md) | [Results](results/) | [Scenes (release v1.0.0)](https://github.com/Seprayanh/CG2609code/releases/tag/v1.0.0)
+[Code map](docs/CODE_MAP.md) | [Method notes](docs/math.md) | [Results](results/) | [Scenes (release v1.0.0)](https://github.com/Seprayanh/CG2609code/releases/tag/v1.0.0) | [Sample cases (release samples-v1)](docs/samples.md)
 
 ![SCPS overview](assets/overview.jpg)
 
@@ -110,6 +110,7 @@ packs the logs, metrics and images of a re-run into one archive.
 | Early screening + warp compaction | job field `interleave_compaction` | `results/perf0008/`, `results/perf0009/` |
 | Time to quality vs. accumulation buffer | `scripts/run_ablation.sh time` | `results/e9/` |
 | Scaling to 98.1 M Gaussians | `scripts/run_scaling.sh` | `results/e4/` |
+| Sample cases of Figs. 1–4 (release `samples-v1`) | `python scripts/run_samples.py data/samples --out runs/samples` ([docs/samples.md](docs/samples.md)) | `runs/samples/summary.json` |
 | Fig. 1: bias of independent blurring (CPU) | `python prototype/test_multilayer.py`, `python prototype/test_bias.py` | `results/multilayer/`, `results/bias/` |
 | CPU checks (no GPU) | `scripts/check_cpu.sh` | — |
 
@@ -124,7 +125,7 @@ eval/               job generation, driver, metrics, plots, configs and tools
 tests/              CPU tests, CUDA / Python parity, CUDA syntax check
 scripts/            install, build, data, experiments, verification
 results/            committed results (tables, metrics, figures)
-docs/               code map, method notes, job format
+docs/               code map, method notes, job format, sample cases
 ```
 
 | Important file | Role |

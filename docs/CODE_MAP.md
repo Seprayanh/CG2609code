@@ -64,5 +64,6 @@ Every source file starts with a comment that names its module; the tags follow t
 | Early screening + warp compaction | job field `interleave_compaction`; raw timings | `results/perf0008/`, `results/perf0009/` |
 | Time to quality | `eval/configs/e9_time_to_quality.yaml`, `scripts/run_ablation.sh time` | `results/e9/`, `results/paper_figs/time_to_quality_*.png` |
 | Scaling to 98.1 M Gaussians | `eval/configs/e4_scaling_v2.yaml`, `scripts/run_scaling.sh` | `results/e4/`, `results/paper_figs/fig_scaling_ms.png` |
+| Sample cases of Figs. 1–4 (release `samples-v1`) | `scripts/run_samples.py`, [samples.md](samples.md) | `runs/samples/<case>/results.json` |
 | Fig. 1 bias (correlated visibility, CPU) | `prototype/test_multilayer.py`, `prototype/test_bias.py`, `eval/tools/paper_diagrams.py` | `results/multilayer/`, `results/bias/`, `results/paper_figs/fig_bias_1d.png` |
 | GPS prototype validation (CPU) | `prototype/test_gps_proto.py` | `results/proto/` |
