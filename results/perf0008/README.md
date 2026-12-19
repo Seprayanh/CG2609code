@@ -18,11 +18,11 @@ E1 jobs at 64 frames (warm-up 8), three repetitions, binaries alternated, `gpu_m
 
 | | c000 | c050 | c100 | criterion |
 |---|---|---|---|---|
-| pinhole 0008 / 0006 | 1.000 | 1.000 | 1.000 | ≤ 1.03 ✅ |
-| moment dof16 / mbcam48 / mbobj32, 0008 / 0006 | 0.999–1.000 | 1.000 | 1.000 | ≤ 1.03 ✅ |
-| R=2 dof16 / pinhole | 1.79 | 2.02 | 1.67 | ≤ 1.3 ❌ |
-| R=2 mbcam48 / pinhole | 1.61 | 1.73 | 1.53 | ≤ 1.3 ❌ |
-| R=2 (ld) mbobj32 / pinhole | 1.15 | 1.15 | 1.14 | ≤ 1.3 ✅ |
+| pinhole 0008 / 0006 | 1.000 | 1.000 | 1.000 | ≤ 1.03, pass |
+| moment dof16 / mbcam48 / mbobj32, 0008 / 0006 | 0.999–1.000 | 1.000 | 1.000 | ≤ 1.03, pass |
+| R=2 dof16 / pinhole | 1.79 | 2.02 | 1.67 | ≤ 1.3, fail |
+| R=2 mbcam48 / pinhole | 1.61 | 1.73 | 1.53 | ≤ 1.3, fail |
+| R=2 (ld) mbobj32 / pinhole | 1.15 | 1.15 | 1.14 | ≤ 1.3, pass |
 | R=4 dof16 / pinhole | 2.45 | 2.91 | 2.25 | report |
 | R=4 mbcam48 / pinhole | 2.15 | 2.38 | 2.00 | report |
 

@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# One-click Deployment Script for SCPS (Ours) + Reference & Evaluation Env
-# Target OS: Linux x86_64 or Windows WSL2 (Ubuntu 22.04 LTS recommended)
-# GPU Requirement: NVIDIA GPU (Compute Capability >= 7.5, Driver >= 535)
+# [Environment] One-command installation: conda environments gps (renderer build) and gpsref
+# (reference renderer, metrics), gsplat CUDA extension, build/gps/build/gps_headless, self-check.
+# Linux x86_64 or WSL2 (Ubuntu 22.04 tested); rendering needs an NVIDIA GPU (compute capability >= 7.5,
+# driver >= 535), the installation also runs without one.
 #
-# Usage:
 #   bash deploy/deploy_env.sh [REPO_DIR]      (default: the repository that contains deploy/)
-# ==============================================================================
 set -euo pipefail
 
 PKG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

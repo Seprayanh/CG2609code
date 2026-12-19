@@ -1,11 +1,10 @@
-# Conda environment for SCPS reference renderer, 3DGS pinhole baseline & evaluation
-# Usage:
-#   conda env create -f environment_scps.yml
+# [Environment] Conda environment "gpsref": reference renderer, 3DGS pinhole and evaluation.
+#   conda env create -f deploy/environment_scps.yml
 #   conda activate gpsref
 #   pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu124
 #   export CUDA_HOME=$CONDA_PREFIX
 #   pip install gsplat==1.5.3        # PyPI; CUDA kernels compile on first use with the nvcc of this env
-#   pip install -r requirements.txt
+#   pip install -r requirements.txt     # repository root
 name: gpsref
 channels:
   - conda-forge

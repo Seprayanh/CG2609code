@@ -1,5 +1,5 @@
-# Conda environment for compiling SCPS CUDA renderer (gps_headless)
-# Usage: conda env create -f environment_gps_build.yml
+# [Environment] Conda environment "gps": CUDA 12.6 toolchain that builds the renderer (gps_headless).
+#   conda env create -f deploy/environment_gps_build.yml
 name: gps
 channels:
   - conda-forge

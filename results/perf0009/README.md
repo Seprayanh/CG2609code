@@ -1,6 +1,6 @@
 # Patch 0009 (warp-cooperative compaction) on the GPU (0414, A100, 2026-10-27 PDT ~01:00–02:30)
 
-## 1. Registers (`cuobjdump --dump-resource-usage`, sm_80) ✅
+## 1. Registers (`cuobjdump --dump-resource-usage`, sm_80): pass
 
 | kernel `splatGaussianPointsKernelInterleaved<R, MOTION, COMPACT>` | REG | SHARED (static) | LOCAL |
 |---|---|---|---|

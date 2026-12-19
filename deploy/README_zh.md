@@ -1,6 +1,6 @@
 # SCPS 实验环境部署包（ArtGS 风格）
 
-本文件夹打包了论文 **SCPS: Subpixel-Consistent Point Splatting for Depth of Field and Motion Blur** 全部实验（表 1–4、采样消融、GPU 消融、大规模性能与参考图评测）的完整运行环境规范、版本号清单、一键部署脚本与环境锁文件，确保在任意具备 NVIDIA GPU 的 Linux 或 Windows WSL2 机器上可精确复现。
+本文件夹打包了论文 SCPS: Subpixel-Consistent Point Splatting for Depth of Field and Motion Blur 全部实验（表 1–4、采样消融、GPU 消融、大规模性能与参考图评测）的完整运行环境规范、版本号清单、一键部署脚本与环境锁文件，确保在任意具备 NVIDIA GPU 的 Linux 或 Windows WSL2 机器上可精确复现。
 
 ---
 
@@ -8,18 +8,18 @@
 
 | 环境名称 | 用途 | Python | CUDA 工具链 | PyTorch / 核心库 | NumPy 版本 |
 |---|---|---|---|---|---|
-| **`gps`** | 编译 SCPS (Ours) 与 GPS C++/CUDA 无头渲染器 `gps_headless` | — (纯 C++/CUDA) | `12.6.85` (`cmake 3.31.11`, `ninja 1.13.2`, `gcc/g++ 13.4.0`) | `cuda-cccl 12.6.77`, `libcublas-dev 12.6.4.1`, `libcurand-dev 10.3.7.77` | — |
-| **`gpsref`** | **主实验 Python 环境**：薄透镜/快门参考图生成、`3DGS` 针孔基线、PSNR/SSIM/LPIPS/FLIP 评测与批量调度 | `3.10.22` | `12.4.131` (PyTorch `cu124` 轮子) | `torch==2.4.1+cu124`, `torchvision==0.19.1+cu124`, `gsplat==1.5.3`, `lpips==0.1.4`, `flip-evaluator==1.7`, `scipy==1.15.3`, `scikit-image==0.24.0` | **`1.26.4`** |
-| **`dof-gaussian`** | 外部官方基线 `DoF-Gaussian` (CVPR 2025) | `3.9.23` | `12.1.105` | `torch==2.4.1+cu121`, `cupy-cuda12x==13.6.0`, `open3d==0.19.0`, `plyfile==1.1.3` | **`1.26.4`** |
-| **`dofgs`** | 外部官方基线 `DOF-GS` | `3.9.23` | `11.8.89` | `torch==2.0.1+cu118`, `kornia==0.6.12`, `torch-cluster==1.6.3+pt20cu118`, `plyfile==0.8.1` | **`1.24.1`** |
+| `gps` | 编译 SCPS (Ours) 与 GPS C++/CUDA 无头渲染器 `gps_headless` | — (纯 C++/CUDA) | `12.6.85` (`cmake 3.31.11`, `ninja 1.13.2`, `gcc/g++ 13.4.0`) | `cuda-cccl 12.6.77`, `libcublas-dev 12.6.4.1`, `libcurand-dev 10.3.7.77` | — |
+| `gpsref` | 主实验 Python 环境：薄透镜/快门参考图生成、`3DGS` 针孔基线、PSNR/SSIM/LPIPS/FLIP 评测与批量调度 | `3.10.22` | `12.4.131` (PyTorch `cu124` 轮子) | `torch==2.4.1+cu124`, `torchvision==0.19.1+cu124`, `gsplat==1.5.3`, `lpips==0.1.4`, `flip-evaluator==1.7`, `scipy==1.15.3`, `scikit-image==0.24.0` | `1.26.4` |
+| `dof-gaussian` | 外部官方基线 `DoF-Gaussian` (CVPR 2025) | `3.9.23` | `12.1.105` | `torch==2.4.1+cu121`, `cupy-cuda12x==13.6.0`, `open3d==0.19.0`, `plyfile==1.1.3` | `1.26.4` |
+| `dofgs` | 外部官方基线 `DOF-GS` | `3.9.23` | `11.8.89` | `torch==2.0.1+cu118`, `kornia==0.6.12`, `torch-cluster==1.6.3+pt20cu118`, `plyfile==0.8.1` | `1.24.1` |
 
 ### 代码仓库固定 Commit（确保逐字节可复现）
-- **操作系统与显卡验证环境**：`Ubuntu 22.04.5 LTS`（Linux x86_64 / WSL2），NVIDIA RTX 3060 (12 GB, Driver `610.88`) 及 NVIDIA A100-SXM4-80GB (Driver `535.129.03`)。
-- **Graphics 仓库**：`main` 分支 `a77c000`（PR #1 合并后），补丁集 `patches/0001`–`0005`，每个补丁对应一个模块。
+- 操作系统与显卡验证环境：`Ubuntu 22.04.5 LTS`（Linux x86_64 / WSL2），NVIDIA RTX 3060 (12 GB, Driver `610.88`) 及 NVIDIA A100-SXM4-80GB (Driver `535.129.03`)。
+- Graphics 仓库：`main` 分支 `a77c000`（PR #1 合并后），补丁集 `patches/0001`–`0005`，每个补丁对应一个模块。
   - `lockfiles/environment-check.txt` 是在合并前的 `cbccd83`（YJZ 分支，旧补丁 `0001`–`0010`）上实测记录的。新的 5 个补丁由旧的 10 个按模块重新整理而来，去掉注释后两者生成的 CUDA/C++ 代码逐字相同（只改了日志前缀和一个菜单文字），所以实测结论同样适用于 `a77c000`。
-- **GPS 上游子模块** (`JorisAR/gaussian-point-splatting`)：`54d1308ede68662c9129db5b4af61c26f69499a6`。
-- **DoF-Gaussian 官方仓库**：`a33dda66b4824121eac4127aa86452ebcd2f5771`（需打 `experiments/table1/baselines/dof-gaussian-cupy-compat.patch` 兼容 CuPy 13.6）。
-- **DOF-GS 官方仓库**：`cfd635c7d215eec1cbb104c6f6d139b29278ece7`。
+- GPS 上游子模块 (`JorisAR/gaussian-point-splatting`)：`54d1308ede68662c9129db5b4af61c26f69499a6`。
+- DoF-Gaussian 官方仓库：`a33dda66b4824121eac4127aa86452ebcd2f5771`（需打 `experiments/table1/baselines/dof-gaussian-cupy-compat.patch` 兼容 CuPy 13.6）。
+- DOF-GS 官方仓库：`cfd635c7d215eec1cbb104c6f6d139b29278ece7`。
 
 ---
 
