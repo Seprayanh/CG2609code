@@ -47,10 +47,6 @@ manual steps is [`deploy/README_zh.md`](deploy/README_zh.md), and
 | gsplat | 1.5.3 (reference renderer, 3DGS pinhole) | `requirements.txt` |
 | NumPy, SciPy, scikit-image, Matplotlib, imageio, Pillow, PyYAML, lpips, flip-evaluator | pinned (NumPy 1.26.4: torch 2.4 / gsplat 1.5 / lpips were only tested with NumPy 1) | `requirements.txt` |
 
-Tested: from a clean Miniforge on a laptop without NVIDIA GPU (WSL2); environments, GPU detection,
-rendering and the Table 3 ablation build on an RTX 3060 (WSL2); the experiments ran on an NVIDIA
-A100 (driver 535) and an RTX 3060.
-
 Alternative with a single environment: `scripts/install.sh` (uses `environment.yml`, environment
 `scps`, CUDA 12.4 for both parts) also downloads the scenes and runs the CPU checks.
 
